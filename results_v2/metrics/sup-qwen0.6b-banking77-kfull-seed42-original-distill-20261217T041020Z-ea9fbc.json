@@ -1,0 +1,85 @@
+{
+ "run_id": "sup-qwen0.6b-banking77-kfull-seed42-original-distill-20261217T041020Z-ea9fbc",
+ "config": {
+  "task": "banking77",
+  "model": "qwen0.6b",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "budget": "full",
+  "seed": 42,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 9993,
+  "teacher": {
+   "file": "banking77.jsonl",
+   "kept": 9993,
+   "dropped": 0,
+   "agreement_with_gold": 0.954
+  },
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "banking77",
+  "lr": 0.0002,
+  "epochs": 3,
+  "train_seed": 42,
+  "lora_targets_n": null,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 1.3898714571154136
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.1677092301448683
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.017800170659620793
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 370.09942626953125,
+   "head_params": [
+    "base_model.model.score.modules_to_save.default.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "7f3ac248a4bb5b2ec376a9b396712ae773aec174",
+  "utc": "2026-12-17T04:10:20.547493+00:00",
+  "host": "2240afde90f6",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/banking77/test.jsonl": "b3aaf349ec393cff19b2e9eefaba91f7c13210006c09534a78ee95b10e5bcfab",
+   "data/banking77/train_full.jsonl": "a9eaff7d4f9bc00b3aa0a5c818bd6daa7f38468f1f22215bf996bfb102d80993"
+  }
+ },
+ "metrics": {
+  "n": 1000,
+  "coverage": 1.0,
+  "macro_f1": 0.9279147506428508,
+  "accuracy": 0.928,
+  "refusals": 0,
+  "n_calibrated": 1000,
+  "ece15": 0.049650923371315034,
+  "brier": 0.11986369639599948,
+  "mean_confidence": 0.977650923371315,
+  "latency_p50_ms": 61.87593610957265,
+  "latency_p95_ms": 62.97635091468692,
+  "train_s": 413.8,
+  "load_s": 24.9,
+  "selection": null,
+  "throughput": {
+   "messages": 1000,
+   "seconds": 1.149,
+   "msg_per_s": 870.6,
+   "batch": 64
+  },
+  "peak_vram_gb": 5.4
+ }
+}

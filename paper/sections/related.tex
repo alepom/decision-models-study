@@ -3,7 +3,7 @@
 \paragraph{Few-shot text classification.} Fine-tuning sentence encoders contrastively on few labelled pairs (SetFit;
 \citealp{tunstall2022setfit}) is a strong prompt-free baseline with very few examples per class. Parameter-efficient fine-tuning
 has been reported to be both more accurate and cheaper than in-context learning in the few-shot regime \citep{liu2022tfew}.
-We use LoRA \citep{hu2022lora} and QLoRA \citep{dettmers2023qlora} to adapt decoder models with a classification head on consumer GPUs,
+We use LoRA \citep{hu2022lora} and QLoRA \citep{dettmers2023qlora} to adapt decoder models with a classification head on consumer and free cloud GPUs (version~1) and on an NVIDIA A100-SXM4 80\,GB (version~2),
 and mmBERT \citep{marone2026mmbert}, a modern multilingual encoder, as a fully fine-tuned baseline.
 
 \paragraph{Zero-shot classification with LLMs.} Reading the probability of option tokens turns a generative model into a classifier
@@ -23,5 +23,11 @@ ruled out without access to training data \citep{sainz2023contamination}, which 
 training and test data are useful but their value varies across tasks and is lower for subjective ones \citep{li2023synthetic};
 our synthetic data are written and validated by language models, which bounds what they can show (Section~\ref{sec:limitations}).
 
-\paragraph{Distillation.} Training a small student on labels produced by a larger teacher \citep{hinton2015distilling} is a common
-answer to the labelling cost; we discuss but do not validate it on real data.
+\paragraph{Distillation and cascades.} Training a small student on labels produced by a larger teacher \citep{hinton2015distilling} is a
+common answer to the labelling cost; large language models have been used as annotators for training data \citep{wang2021gpt3label}
+and found competitive with crowd workers on several annotation tasks \citep{gilardi2023chatgpt}. Cascades that call a more expensive
+model only when a cheaper one is not confident reduce the cost of LLM APIs \citep{chen2023frugalgpt}. Closest to our distillation
+experiment, \citet{pangakis2024distillation} trained classifiers on GPT-4 labels and on human labels for 14 classification tasks from
+computational social science and found them comparable. Our specific contribution is to compare, on the same messages, the direct use of
+a decision API, the supervision it provides to a local model, and its use as a fallback in a cascade, and to include a task where the
+teacher agrees poorly with the intended labels.

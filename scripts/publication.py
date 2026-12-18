@@ -27,8 +27,8 @@ IDS = PUB / "links_and_identifiers.json"
 EXPORT = PUB / "github_export"
 PKG = PUB / "packages"
 
-TITLE = "When Are Decision Models Worth It? An Empirical Comparison with Small Task-Specific Classifiers"
-SOFTWARE_TITLE = "dmstudy: code, protocol and per-example predictions for the decision-model study"
+TITLE = "Do You Still Need a Decision Model? When Local Open-Weight Models Can Take Over"  # v2: titolo scelto dall'autore il 17/12/2026 (v1: "When Are Decision Models Worth It? ...")
+SOFTWARE_TITLE = "dmstudy: code, protocols and per-example predictions for the decision-model study"
 AUTHORS = [{"family-names": "Pomaro", "given-names": "Alessio", "affiliation": "Independent Researcher",
             "email": "info@alessiopomaro.it", "orcid": "https://orcid.org/0009-0008-6975-996X"}]  # confermato dall'autore il 24/10/2026; affiliazione ed email il 26/10/2026
 
@@ -41,14 +41,20 @@ INCLUDE = ["publication/huggingface/README.md",  # scheda del dataset (i dati so
            "data/ottavo_r/build_report.json", "results/metrics/*.json", "results/predictions/*.jsonl",
            "results/selection/*.json", "results/feasibility/*.json", "results/runs_index.csv", "results/budget_openai.json",
            "results/historical/*.json", "reports/*.md", "reports/*.csv", "paper/main.tex", "paper/references.bib",
-           "paper/sections/*.tex", "paper/generated/*.tex", "paper/figures/*.pdf"]
+           "paper/sections/*.tex", "paper/generated/*.tex", "paper/figures/*.pdf",
+           # v2 (dicembre 2026)
+           "protocol_v2.md", "scripts/run_api_v2.sh", "scripts/v2_pod.sh", "scripts/v2_runpod.py", "scripts/paper_v2.py",
+           "scripts/check_numbers.py", "data/decision_train/manifest.json", "results_v2/metrics/*.json",
+           "results_v2/predictions/*.jsonl", "results_v2/gd_adapter/train_info.json",
+           "results_v2/gd_adapter/adapter_config.json", "reports_v2/*.csv", "reports_v2/*.md"]
 EXCLUDE = ["results/cache/*", "*.env", "logs/*", ".venv/*", "**/__pycache__/*"]
 FROM_PUBLICATION = {"README.md": "github/README.md", "README_reproduction.md": "github/README_reproduction.md",
                     "CHANGELOG.md": "github/CHANGELOG.md", "CITATION.cff": "github/CITATION.cff", "LICENSE": "github/LICENSE",
                     "LICENSES.md": "github/LICENSES.md", "THIRD_PARTY_NOTICES.md": "github/THIRD_PARTY_NOTICES.md",
                     ".gitignore": "github/.gitignore", ".env.example": "github/.env.example",
-                    "requirements.lock": "github/requirements.lock", "RELEASE_NOTES_v1.0.0.md": "github/RELEASE_NOTES_v1.0.0.md"}
-SECRET_PATTERNS = [r"sk-[A-Za-z0-9_-]{20,}", r"Api-Key [A-Za-z0-9]{16,}", r"BASETEN_API_KEY=[A-Za-z0-9]", r"OPENAI_API_KEY" + r"=sk"]  # spezzato per non segnalare questa riga
+                    "requirements.lock": "github/requirements.lock", "RELEASE_NOTES_v1.0.0.md": "github/RELEASE_NOTES_v1.0.0.md",
+                    "RELEASE_NOTES_v2.0.0.md": "github/RELEASE_NOTES_v2.0.0.md"}
+SECRET_PATTERNS = [r"sk-[A-Za-z0-9_-]{20,}", r"Api-Key [A-Za-z0-9]{16,}", r"AIza[0-9A-Za-z_-]{30,}", r"rpa_[A-Za-z0-9]{20,}", r"BASETEN_API_KEY=[A-Za-z0-9]", r"OPENAI_API_KEY" + r"=sk"]  # spezzato per non segnalare questa riga
 PLACEHOLDER_PATTERNS = [r"pending\]", r"zenodo\.N\b", r"zenodo\.M\b", r"\bTBD\b", r"XXXX", r"<DOI>", r"To be written from the final results"]
 
 
@@ -81,6 +87,8 @@ def cmd_set(a):
         d["github"]["repo_url"] = a.repo_url
     if a.tag:
         d["github"]["tag"] = a.tag
+    if a.version:
+        d["paper"]["version"] = d["software"]["version"] = a.version
     if a.commit:
         d["github"]["commit"] = a.commit
     if d["paper"]["doi"] and d["paper"]["doi"] == d["software"]["doi"]:
@@ -125,16 +133,21 @@ def cmd_render(a):
     gen = ROOT / "paper" / "generated"
     avail = ["Code, protocol, split manifests, category descriptions, synthetic data and per-example predictions are released "
              "under the licences listed in the repository (MIT for code; CC BY 4.0 for the paper, documentation, synthetic data and "
-             "predictions; the derived copies of Banking77 and MASSIVE keep their CC BY 4.0 licences)."]
+             "predictions; the derived copies of Banking77 and MASSIVE keep their CC BY 4.0 licences, CLINC150 its CC BY 3.0 licence, and the CFPB complaints are CC0)."]
     if repo:
-        avail.append(f"Repository: \\url{{{repo}}} (tag \\texttt{{{d['github']['tag']}}}).")
+        avail.append(f"Repository: \\url{{{repo}}} (tag \\texttt{{{d['github']['tag']}}}"
+                     + ("; version~1: tag \\texttt{v1.0.0}" if d['github']['tag'] != "v1.0.0" else "") + ").")
     if sdoi:
         avail.append(f"Archived software and materials: \\href{{https://doi.org/{sdoi}}}{{doi:{sdoi}}}.")
     avail.append("Cached API request/response bodies are not redistributed; the public data needed to recompute every reported "
-                 "metric are the per-example predictions in \\texttt{results/predictions}.")
+                 "metric are the per-example predictions in \\texttt{results/predictions} (version~1) and "
+                 "\\texttt{results\\_v2/predictions} (version~2). The block-D training set is rebuilt by "
+                 "\\texttt{python -m dmstudy.decision\\_data}; its LoRA adapter (166\\,MB) is not in the repository.")
     (gen / "availability.tex").write_text(" ".join(avail) + "\n")
     meta = (gen / "meta.tex").read_text()
-    line = f"Preprint, version {d['paper']['version']}" + (f" --- doi:{pdoi}" if pdoi else "") + " --- \\today"
+    prev = d.get("previous", {}).get("paper", {}).get("doi")
+    line = (f"Preprint, version {d['paper']['version']}" + (f" --- doi:{pdoi}" if pdoi else "")
+            + (f" (version 1.0.0: doi:{prev})" if prev and prev != pdoi else "") + " --- \\today")
     meta = re.sub(r"\\newcommand\{\\PaperVersionLine\}\{.*\}", lambda m: "\\newcommand{\\PaperVersionLine}{" + line + "}", meta)
     (gen / "meta.tex").write_text(meta)
     print("CITATION.cff, BibTeX, availability e meta del paper aggiornati")
@@ -190,7 +203,7 @@ def cmd_package(a):
     PKG.mkdir(parents=True, exist_ok=True)
     allf = [p for p in EXPORT.rglob("*") if p.is_file() and ".git" not in p.relative_to(EXPORT).parts[:1]]
     paper = [p for p in allf if str(p.relative_to(EXPORT)).startswith("paper/")]
-    results = [p for p in allf if str(p.relative_to(EXPORT)).startswith(("results/", "reports/"))]
+    results = [p for p in allf if str(p.relative_to(EXPORT)).startswith(("results/", "reports/", "results_v2/", "reports_v2/"))]
     zipdir(PKG / "paper_sources.zip", EXPORT, paper)
     zipdir(PKG / "software_release.zip", EXPORT, allf)
     zipdir(PKG / "research_results.zip", EXPORT, results)
@@ -219,7 +232,7 @@ def cmd_check(a):
     problems = []
     for base in roots:
         for p in base.rglob("*"):
-            if not p.is_file() or ".venv" in p.parts or "cache" in p.parts:
+            if not p.is_file() or ".venv" in p.parts or "cache" in p.parts or ".git" in p.parts:
                 continue
             if p.stat().st_size > 50e6:
                 problems.append(f"file grande: {p.relative_to(base)}")
@@ -240,7 +253,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("set")
-    for x in ("--paper-doi", "--software-doi", "--paper-record", "--software-record", "--repo-url", "--tag", "--commit"):
+    for x in ("--paper-doi", "--software-doi", "--paper-record", "--software-record", "--repo-url", "--tag", "--commit", "--version"):
         s.add_argument(x)
     s.add_argument("--status", choices=["reserved", "published"], default="reserved")
     for c in ("render", "export", "package", "check"):

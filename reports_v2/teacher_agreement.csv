@@ -1,0 +1,6 @@
+teacher,task,run_id,n,agreement
+gemini1,cfpb,api-gemini1-cfpb-train-N-p0-s0-full-r0-20261217T183313Z-67eaf0,6134,0.4847
+mammoth,banking77,api-mammoth-banking77-train-N-p0-s0-full-r0-20261216T204956Z-e0fa68,9993,0.954
+mammoth,cfpb,api-mammoth-cfpb-train-N-p0-s0-full-r0-20261217T014431Z-6c1aaf,6134,0.3717
+mammoth,massive_it,api-mammoth-massive_it-train-N-p0-s0-full-r0-20261216T221900Z-707642,11514,0.9072
+mammoth,ottavo,api-mammoth-ottavo-train-N-p0-s0-full-r0-20261216T184501Z-d0a009,1669,0.9724

@@ -1,0 +1,73 @@
+{
+ "run_id": "sup-qwen3.5-9b-banking77-k20-seed17-original-20261216T092240Z-04595b",
+ "config": {
+  "task": "banking77",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "20",
+  "seed": 17,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 1540,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "banking77",
+  "lr": 0.0001,
+  "epochs": 3,
+  "train_seed": 17,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 2.7873471684270092
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.3436270151238937
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.051113429782887944
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 308.70465087890625,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "efcb982c7431e92b40df930f862cbe438c96e1cf",
+  "utc": "2026-12-16T09:22:40.834559+00:00",
+  "host": "582ba444348f",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/banking77/test.jsonl": "b3aaf349ec393cff19b2e9eefaba91f7c13210006c09534a78ee95b10e5bcfab",
+   "data/banking77/train_full.jsonl": "a9eaff7d4f9bc00b3aa0a5c818bd6daa7f38468f1f22215bf996bfb102d80993"
+  }
+ },
+ "metrics": {
+  "n": 1000,
+  "coverage": 1.0,
+  "macro_f1": 0.903308160617631,
+  "accuracy": 0.904,
+  "refusals": 0,
+  "n_calibrated": 1000,
+  "ece15": 0.04059038142859936,
+  "brier": 0.15660494210288323,
+  "mean_confidence": 0.9212446558624506,
+  "latency_p50_ms": 104.16233213618398,
+  "latency_p95_ms": 106.380909611471,
+  "train_s": 98.2,
+  "load_s": 24.4,
+  "selection": null,
+  "peak_vram_gb": 34.5
+ }
+}

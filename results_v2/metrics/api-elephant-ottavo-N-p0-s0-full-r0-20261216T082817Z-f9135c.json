@@ -1,0 +1,75 @@
+{
+ "run_id": "api-elephant-ottavo-N-p0-s0-full-r0-20261216T082817Z-f9135c",
+ "config": {
+  "kind": "decision_api",
+  "task": "ottavo",
+  "provider": "elephant",
+  "requested_model": "decision-models/baseten-elephant-9b-latest",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 960,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "label_order_presented": [
+   "ordine_stato_spedizione",
+   "ordine_ritardo_reclamo",
+   "ordine_modifica_indirizzo",
+   "ordine_annullamento",
+   "recesso_ripensamento",
+   "reso_garanzia_difetto",
+   "danno_alla_consegna",
+   "articolo_errato_mancante",
+   "rimborso_stato",
+   "addebito_doppio_errato",
+   "pagamento_rifiutato",
+   "pagamento_rate",
+   "fattura_richiesta",
+   "codice_sconto",
+   "accesso_account",
+   "privacy_cancellazione_dati",
+   "disiscrizione_marketing",
+   "info_prodotto_prevendita",
+   "disponibilita_riassortimento",
+   "supporto_uso_prodotto",
+   "ritiro_in_negozio",
+   "programma_fedelta",
+   "reclamo_servizio_clienti",
+   "fuori_tema"
+  ],
+  "prompt_sha256": "0bf4fac2308ebdbc6fdf6c989238778e45e36f7854c9f6fa17f30c6f7c3fcd57",
+  "returned_models": [
+   "decision-models/baseten-elephant-9b-latest"
+  ]
+ },
+ "provenance": {
+  "git_commit": "17d318ac7031cc22222f6b5f9f76dbc3d45eb5e6-dirty",
+  "utc": "2026-12-16T08:28:17.642918+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/ottavo/test.jsonl": "f958582ee2e89f3d9f389bedf063e669f889e29a881cd1baa9823a53db0b125c",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 960,
+  "coverage": 1.0,
+  "macro_f1": 0.9513729921644328,
+  "accuracy": 0.9510416666666667,
+  "refusals": 0,
+  "n_calibrated": 960,
+  "ece15": 0.007971117479226362,
+  "brier": 0.06861314684945613,
+  "mean_confidence": 0.9551513942555613,
+  "latency_p50_ms": 190.235688991379,
+  "latency_p95_ms": 287.65705378027616,
+  "input_tokens_billed": 447661,
+  "cost_usd": 0.0157,
+  "wall_s": 69.3,
+  "errors": 0,
+  "cached": 1
+ }
+}

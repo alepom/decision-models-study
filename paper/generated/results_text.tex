@@ -1,28 +1,48 @@
-% Testo dei risultati. Ogni numero viene da reports/contrasts.csv, reports/contrasts_sensitivity_neardup.csv,
-% reports/robustness.csv, reports/selective.csv o results/runs_index.csv (solo run "used"), generati da dmstudy.analysis.
+% Testo dei risultati (versioni 1 e 2). Numeri da reports/*.csv e reports_v2/*.csv.
 
-Table~\ref{tab:main} reports macro-F1 for every system on the historical test samples; Table~\ref{tab:contrasts} lists the
-paired contrasts other than the budget families, which are in \texttt{reports/contrasts.csv}. Unless stated otherwise, intervals are
+Table~\ref{tab:main} reports macro-F1 for the version-1 systems and Table~\ref{tab:v2main} for the version-2 systems, on the same
+test messages; Tables~\ref{tab:contrasts} and~\ref{tab:v2contrasts} list the paired contrasts. Unless stated otherwise, intervals are
 paired 95\% bootstrap intervals over test messages, not adjusted for multiplicity; $p$-values are Holm-adjusted within each family;
-supervised scores are means over three seeds.
+trained scores are means over three seeds. The results are organised by question; version-1 and version-2 evidence is reported
+together, with the version in which each run was made.
 
-\subsection{RQ1: label budget and training recipe}
+\subsection{RQ1: how many labels, and how large a trained model?}
+Figure~\ref{fig:crossover} summarises the answer for the version-2 systems: with 5 or 20 labelled examples per class the best decision
+API was ahead almost everywhere, with 50 no difference was significant, and with all data the outcome depended on the task. The
+paragraphs below give the details, starting from version~1.
 
+\input{sections/float_fig_crossover}
 \paragraph{Zero-label comparison.} On Banking77 and MASSIVE-it the category descriptions (D) were written from labelled training
 examples (Section~\ref{sec:protocol}), so the comparison that uses no task label at all is with label names only (N). We report it first
-(post-hoc family P2N); the pre-declared comparison with descriptions (P2) follows. With label names the best decision model is Mammoth-1
-on all three datasets (0.934 on Banking77, 0.858 on MASSIVE-it, 0.975 on Ottavo).
+(post-hoc family P2N); the pre-declared comparison with descriptions (P2) follows. Among the version-1 decision models, the best with
+label names is Mammoth-1 on all three datasets (0.934 on Banking77, 0.858 on MASSIVE-it, 0.975 on Ottavo); in version~2 Gemini
+Decision~2 scored higher on Ottavo.
 
 \paragraph{Few labels: decision models are far ahead.} With 5 labelled examples per class the best compact classifier is SetFit on
 every dataset (0.717 on Banking77, 0.615 on MASSIVE-it, 0.766 on Ottavo). Mammoth-1 with label names is ahead by $+0.217$ [$+0.202$,
 $+0.242$], $+0.242$ [$+0.207$, $+0.276$] and $+0.209$ [$+0.189$, $+0.232$] respectively. With 20 examples per class the gap narrows but
 remains large: $+0.089$ [$+0.074$, $+0.109$] on Banking77 (vs.\ Qwen3-0.6B, 0.846), $+0.169$ [$+0.131$, $+0.196$] on MASSIVE-it and
 $+0.068$ [$+0.051$, $+0.086$] on Ottavo (vs.\ SetFit, 0.688 and 0.907). With descriptions (P2) the corresponding 5-shot differences are
-$+0.207$, $+0.249$ and $+0.224$. All these contrasts have Holm-adjusted $p<0.001$.
+$+0.207$, $+0.249$ and $+0.224$. For all these contrasts none of the 2{,}000 bootstrap differences crossed zero ($\diamond$).
+
+\input{sections/float_tab_main}
+\input{sections/float_fig_learning}
+
+\paragraph{The 5-shot collapse persists with both recipes tested.} Decoder classifiers with a newly initialised
+classification head collapse at 5 examples per class (Ottavo: 0.150 for Qwen3-0.6B, 0.236 for Qwen3-1.7B, 0.277 for Qwen3-8B).
+Re-running the exploratory recipe on the same subsets gives the same scores (corrected minus original: $+0.000$ [$-0.016$, $+0.018$]
+for Qwen3-0.6B, $+0.004$ [$-0.030$, $+0.036$] for Qwen3-8B). In cross-validation inside the 5-shot budget no configuration of the grid
+exceeded a validation macro-F1 of 0.15 for any decoder, while the training loss fell below 0.01: the models fit the 120 training
+messages and do not generalise. The selected recipe does help at 20 examples per class for Qwen3-0.6B ($+0.076$ [$+0.057$, $+0.095$]).
+Among the compact methods evaluated, SetFit, which learns from contrastive pairs instead of a fresh head, is the best at 5 examples per
+class and the only one above 0.6 macro-F1 on every dataset. These observations concern a fresh classification head with the two recipes
+and the small grid we tested; other recipes or a head that reads the descriptions might behave differently.
+Larger decoders help once enough data are available (Ottavo, 20 per class: 0.764, 0.820, 0.893 for 0.6B, 1.7B, 8B; all data: 0.913,
+0.950, 0.975). For mmBERT and for Qwen3-1.7B at 5 examples per class the cross-validation selected the longest duration in the grid.
 
 \paragraph{Full training data: compact classifiers come close, and the recipe matters.} With the full training set (130--190 examples per
 class on the public datasets, 70 on Ottavo) and the protocol recipes, Mammoth-1 with label names leads the best compact classifier by
-$+0.024$ [$+0.011$, $+0.039$] on Banking77 (Qwen3-0.6B LoRA, 0.910) and $+0.055$ [$+0.021$, $+0.081$] on MASSIVE-it (mmBERT, 0.803); on
+$+0.024$ [$+0.011$, $+0.039$] on Banking77 (Qwen3-0.6B LoRA, 0.910) and $+0.054$ [$+0.021$, $+0.081$] on MASSIVE-it (mmBERT, 0.803); on
 Ottavo the difference with Qwen3-8B QLoRA (0.975) is not resolved ($-0.001$ [$-0.012$, $+0.010$]). With descriptions the picture is
 similar: $+0.014$ [$-0.001$, $+0.030$] on Banking77 (Holm-adjusted $p=0.065$, not resolved), $+0.061$ [$+0.029$, $+0.086$] on MASSIVE-it
 (Elephant-1 vs.\ mmBERT) and $+0.015$ [$+0.007$, $+0.024$] on Ottavo, where D is the generation specification. Excluding the test messages
@@ -30,6 +50,62 @@ that have a near duplicate in the training set (cosine $\geq 0.9$ on character n
 widens every full-data gap (with label names: Banking77 $+0.028$ [$+0.013$, $+0.045$], MASSIVE-it $+0.066$ [$+0.031$, $+0.092$]): the
 supervised models benefited more from near duplicates than the zero-shot systems.
 
+
+\input{sections/float_tab_contrasts}
+
+\paragraph{Larger task-adapted models (version~2).} With 20 labelled examples per class the best decision model with names was still
+ahead of Qwen3.5-9B on Banking77, MASSIVE-it and Ottavo (by 4.2, 7.4 and 3.2 points; Table~\ref{tab:v2contrasts}); on the stress set the
+difference (1.9 points) was not resolved. Descriptively, these gaps are much smaller than those left by the compact classifiers above.
+With all training data no decision model used with label names was ahead of Qwen3.5-9B or Qwen3.5-27B in a resolved contrast on these
+four sets. On Banking77 the 9B model scored 0.950 and was above Elephant-1 (by 2.1 points with names and 3.2 with descriptions), and the
+27B model (0.954, mean of three seeds) was above Mammoth-1 (by 2.1 points with names and 3.1 with descriptions); the difference between the 9B model and the best decision model with names
+(1.7 points in its favour) had an interval excluding zero but was not resolved after adjustment, as was, in the other direction, the
+0.9-point advantage of Gemini Decision~2 over the 9B model on Ottavo ([0.1, 1.7]). On MASSIVE-it, where the compact
+classifiers left a gap of 5.4 points, no difference was resolved with all training data; the 9B model varied with the seed
+(0.825--0.872). On Ottavo with label names the 9B model was ahead of Elephant-1 on both the normal and the stress test, and the 27B model was ahead of
+Mammoth-1 on the normal test (by 1.5 points; on the stress test the difference was not resolved); with
+descriptions---on Ottavo, the generation specification itself---no difference between Elephant-1 or Mammoth-1 and the adapted models
+was resolved on normal messages, and the decision models were ahead on the lexical stress test (Elephant-1 by 1.7 points over the 9B model and Mammoth-1 by 1.3 points
+over the 27B model).
+
+\input{sections/float_tab_v2main}
+\input{sections/float_tab_v2contrasts}
+
+\paragraph{Label curve (version~2).} With 50 examples per class Qwen3.5-9B reached 0.925 on Banking77, 0.821 on MASSIVE-it and 0.979 on
+Ottavo, and no difference from the best decision model with names was resolved (Figure~\ref{fig:curve}; on MASSIVE-it the interval of
+the 3.4-point gap excludes zero but is not resolved after adjustment). With 5 examples per class it was far behind (0.642, 0.524 and
+0.443; differences of 29--55 points, all resolved). Unlike the 0.6B--8B decoders of version~1 it did not collapse, but it stayed below
+SetFit at that budget (descriptive comparison). On these tasks the difference between a fine-tuned 9B model and the best decision model
+therefore stops being resolved between 20 and 50 labelled examples per class; at 50 the observed differences still favoured the
+decision model on all four test sets (0.2--3.4 points), and on Ottavo the interval excluded zero ([0.3, 1.9], adjusted $p=0.052$).
+These data do not establish that the 9B model is as good as the decision model at 50 examples per class: losses of up to 2.1, 6.4, 1.9
+and 1.6 points remain compatible with the intervals. This budget was not run on CLINC150 and CFPB.
+
+\input{sections/float_fig_curve}
+
+\paragraph{A third benchmark and real complaints (version~2).} On CLINC150, not observed before its protocol, Mammoth-1 with label names
+(0.976) was ahead of Qwen3.5-9B trained with 20 examples per class (by 6.1 points) and, unlike on the other public sets, also of the
+same model trained on all 15{,}250 messages (by 1.6 points [0.8, 2.7], resolved); Elephant-1 and the 9B model were not resolved, and
+Qwen3-0.6B trained on all data was 4.1 points behind. In a post-hoc analysis much of Mammoth-1's advantage was tied to the
+out-of-scope messages: it assigned 86\% of them to the out-of-scope class against 74\% for the 9B model, and on the 1{,}050 in-scope
+messages alone the difference fell to 0.6 points [$-0.2$, 1.5], not resolved (\nolinkurl{reports_v2/clinc_oos.csv},
+\nolinkurl{reports_v2/clinc_inscope_posthoc.csv}). The share varied across decision models: OpenAI
+Decisions (85\%) and Gemini Decision~2 (82\%) recognised a similar share, Elephant-1 (78\%) slightly more than the 9B model, and Gemini
+Decision~1 (73\%) and Jev (71\%) fewer. On the real CFPB complaints the picture changed: every decision model stayed
+below 0.46 macro-F1 with label names (best: Gemini Decision~1, 0.453), and Qwen3.5-9B trained on all 6{,}134 training complaints was
+ahead of it by 4.2 points [1.3, 7.1] and of Mammoth-1 by 9.9 points (both resolved); Qwen3-0.6B trained on all data was not resolved
+from the best decision model, and the 9B model with 20 examples per class was 17.3 points behind it. With consumer-chosen, overlapping
+categories, a model trained on the consumers' own labels may have learned conventions that a zero-shot system reading the category
+names cannot know. Absolute scores were low for every system; noisy consumer labels are one likely reason, together with the 26 fine-grained
+product--issue classes and the truncation of long narratives. Strictly, CFPB measures agreement with the category the consumer
+selected, not whether a complaint was routed correctly; a prediction that differs from the consumer's choice could still be a
+reasonable routing decision. The trained local models read at most 256 tokens, which cuts 4.3\% of the test complaints a second time;
+in a post-hoc check restricted to the 955 complaints whose excerpts fit within the 256-token limit, the 9B model was still ahead of Gemini
+Decision~1 by 4.4 points [1.3, 7.3] (\nolinkurl{reports_v2/cfpb_truncation_posthoc.csv}). Our design cannot separate the
+explanation that the trained model learned how consumers use the categories from differences in text length, class definitions or
+retained information.
+
+\subsection{RQ1 (continued): the training recipe}
 \paragraph{Sensitivity: with the exploratory recipe the Banking77 gap is no longer resolved.} The earlier exploratory run reported 0.940 for
 Qwen3-0.6B on Banking77 with the full training set, above Mammoth-1. Under the frozen protocol the same model scored 0.910. Before
 seeing its result we declared a sensitivity run with the exploratory recipe (one-cycle schedule with annealing, 3 epochs on the whole
@@ -44,29 +120,73 @@ data (100\% vs.\ 90\%) and epoch selection; we did not separate these factors. T
 Ottavo, nor for mmBERT, which uses the same constant-rate protocol recipe: the full-data gaps reported above for these models may
 overstate what a better-tuned recipe would leave.
 
-\paragraph{The 5-shot collapse persists with both recipes tested.} Decoder classifiers with a newly initialised
-classification head collapse at 5 examples per class (Ottavo: 0.150 for Qwen3-0.6B, 0.236 for Qwen3-1.7B, 0.277 for Qwen3-8B).
-Re-running the exploratory recipe on the same subsets gives the same scores (corrected minus original: $+0.000$ [$-0.016$, $+0.018$]
-for Qwen3-0.6B, $+0.004$ [$-0.030$, $+0.036$] for Qwen3-8B). In cross-validation inside the 5-shot budget no configuration of the grid
-exceeded a validation macro-F1 of 0.15 for any decoder, while the training loss fell below 0.01: the models fit the 120 training
-messages and do not generalise. The selected recipe does help at 20 examples per class for Qwen3-0.6B ($+0.076$ [$+0.057$, $+0.096$]).
-Among the compact methods evaluated, SetFit, which learns from contrastive pairs instead of a fresh head, is the best at 5 examples per
-class and the only one above 0.6 macro-F1 on every dataset. These observations concern a fresh classification head with the two recipes
-and the small grid we tested; other recipes or a head that reads the descriptions might behave differently.
-Larger decoders help once enough data are available (Ottavo, 20 per class: 0.764, 0.820, 0.893 for 0.6B, 1.7B, 8B; all data: 0.913,
-0.950, 0.975). For mmBERT and for Qwen3-1.7B at 5 examples per class the cross-validation selected the longest duration in the grid.
 
-\subsection{RQ2: category descriptions, option order and in-context examples}
+\paragraph{Three seeds per recipe (version~2).} Both recipes were declared before the version-2 runs and, after addenda~3 and~6, each was
+run with three seeds for Qwen3.5-9B on all data. The exploratory recipe was ahead of the protocol recipe on Banking77 by 2.2 points
+[1.5, 3.3] (resolved; 2.6 points with one seed), as for Qwen3-0.6B in version~1; on MASSIVE-it (1.3 points [$-0.2$, 2.9]), Ottavo and
+the stress set the difference was not resolved. The sensitivity to the recipe found post hoc in version~1 is therefore confirmed by
+design on one of four test sets.
+
+\subsection{RQ2: combining the routes---distillation and cascades}\label{sec:rq2}
+
+\input{sections/float_tab_hybrid}
+
+\paragraph{Distillation without reference labels.} Mammoth-1 with label names agreed with the gold training labels on 95.4\% of the Banking77,
+90.7\% of the MASSIVE-it and 97.2\% of the Ottavo training messages (37.2\% of the consumer-chosen CFPB categories). Trained only on
+these labels, Qwen3.5-9B scored 0.938 on Banking77, 0.845 on MASSIVE-it, 0.978 on Ottavo and 0.971 on the stress set
+(Table~\ref{tab:hybrid}). None of its differences from the teacher was resolved ($+0.5$, $-1.1$, $+0.4$ and $+0.3$ points), nor were its
+differences from the same model trained on the gold labels ($-1.2$, $-0.7$, $-0.2$ and $-1.2$ points; on Banking77 and the stress set the
+interval excludes zero but the difference is not resolved after adjustment). The 0.6B student was behind the teacher on Ottavo
+($-4.3$ points) and the stress set ($-8.0$), both resolved, and not resolved on Banking77 ($-0.4$) and MASSIVE-it ($-4.3$). On CFPB,
+where the teacher agreed with the consumers' categories on only 37.2\% of the training complaints, the 9B student scored 0.383: its
+difference from the teacher was not resolved ($-1.2$ points [$-3.2$, $+0.7$]), and it was 11.2 points below the same model trained on
+the consumers' labels (resolved); the 0.6B student scored 0.344. The student inherited the weakness of its teacher.
+
+\paragraph{A second teacher on CFPB (exploratory, addendum~8).} Gemini Decision~1 with label names agreed with the consumers'
+categories on 48.5\% of the training complaints, against 37.2\% for Mammoth-1. A 9B student trained only on its labels scored 0.428
+(0.426--0.430 over three seeds): 4.5 points [2.4, 6.4] above the student of Mammoth-1, 2.5 points [0.6, 4.4] below its own teacher and
+6.7 points [4.3, 9.1] below the same model trained on the consumers' labels, all three significant after Holm correction within family
+T. The better teacher produced a better student, but neither student reached its teacher or the reference-trained model. This
+comparison is exploratory: Gemini Decision~1 was chosen after seeing that it had the best CFPB test score, and two teachers on one task
+cannot establish how much teacher agreement is enough. Figure~\ref{fig:teacher} puts the five teacher--student pairs side by side.
+
+\input{sections/float_fig_teacher} On the three tasks whose labels match their definitions, a 9B model trained without a single human label
+therefore showed no resolved difference from either its teacher or its gold-trained counterpart. The point differences were at most
+1.2 points, but the intervals are compatible with losses of up to 3.5 points (MASSIVE-it, student minus teacher [$-3.5$, $+2.2$]), so
+this is not evidence of equivalence; it also depends on a teacher that agrees with the gold labels on 91--97\% of the training messages.
+
+\paragraph{Cascades.} At the pre-declared operating point (Section~\ref{sec:v2systems}) no cascade was resolved below Mammoth-1 alone on
+any dataset (Table~\ref{tab:hybrid}). With Qwen3.5-9B trained on 20 examples per class the local model answered 51\% of the MASSIVE-it,
+64\% of the CLINC150, 77\% of the Banking77 and 96--97\% of the Ottavo messages (42\% of the CFPB complaints); with Qwen3-0.6B trained on all data, 53--94\% (99.9\% on CFPB). With the 9B model trained on all data the threshold rule kept 87--99.9\% of the
+messages local, and with the 9B student of Mammoth-1 97--99.8\% on Banking77, MASSIVE-it, Ottavo and its stress set but only 68\% on
+CFPB; on its own, the 9B model trained on all data was not resolved
+from Mammoth-1 on four sets and was below it on CLINC150. On CFPB, where the trained models are better than Mammoth-1, a cascade on Mammoth-1 adds nothing: the threshold rule
+kept practically every message local for the models trained on all data, and the cascade inherited their advantage; with the 9B
+student the cascade kept 68\% of the complaints local and was not resolved from Mammoth-1 alone. With 20
+labels per class, a cascade therefore moved between 42\% and 97\% of the traffic off the API without a resolved loss. Two unadjusted
+intervals excluded zero against the cascade: the 9B model with 20 examples per class on MASSIVE-it ($-0.7$ points [$-1.4$, $-0.1$]) and
+the 0.6B model on the stress set ($-1.3$ points [$-2.4$, $-0.2$]); neither was resolved after adjustment. With 20 examples per class
+every point estimate was negative ($-0.1$ to $-1.4$ points). The threshold rule targets accuracy, not macro-F1; on the evaluation halves
+the cascade's accuracy was on average 0.1--0.6 points below that of Mammoth-1 alone, and the thresholds varied widely across seeds and
+halves (for example 0.79--0.99 on Banking77; Appendix Table~\ref{tab:cascadedetail}). The thresholds are held fixed in the bootstrap, so
+the intervals do not include the uncertainty of choosing them. Choosing a threshold needs labelled messages: here, half of the test set
+for each direction (about 500 messages on Banking77, in addition to the 1{,}540 used to train the 9B model); the minimum size of such a
+calibration sample was not studied. The share answered locally is not a net saving: every message passes through the local model, and
+the rest also through the API.
+
+\subsection{RQ3: decision models, descriptions, option order and in-context examples}
 
 Figure~\ref{fig:descriptions} compares label names (N) with names plus descriptions (D) on identical messages. Descriptions help
 OpenAI Decisions on Banking77 ($+0.071$ [$+0.051$, $+0.093$]) and all three decision models on Ottavo ($+0.016$ to $+0.032$), all with
-Holm-adjusted $p<0.001$. Elsewhere the observed effects are small and mixed: on Banking77 Elephant-1 and Mammoth-1 score slightly
+no bootstrap difference crossing zero ($\diamond$). Elsewhere the observed effects are small and mixed: on Banking77 Elephant-1 and Mammoth-1 score slightly
 lower with descriptions ($-0.009$ and $-0.010$ on the historical sample, not resolved; $-0.007$ [$-0.013$, $-0.001$] and $-0.008$
 [$-0.014$, $-0.003$] on the full test, Holm-adjusted $p=0.22$ and $0.045$), and on MASSIVE-it Elephant-1 gains $+0.037$ [$+0.001$,
 $+0.060$] (Holm-adjusted $p=0.31$) while Mammoth-1 and OpenAI Decisions do not change significantly. The effect of descriptions
 therefore varies with the model and the dataset, and not every observed gain survives the correction for multiple comparisons; the exploratory claim that ``descriptions matter more than the model'' is not supported
 as a general statement. One explanation compatible with these data, which we cannot test, is that the Base Labs models have seen these
 public label inventories during training.
+
+\input{sections/float_fig_descriptions}
 
 On a frozen stratified subset of 300 messages, permuting the order of the options leaves the predictions of Elephant-1 and Mammoth-1
 unchanged (100\% agreement across three permutations on all three datasets), consistent with the order-insensitive attention described by
@@ -79,7 +199,31 @@ Adding labelled examples to the prompt (descriptions fixed, same examples as the
 taken from the same 20-per-class pool match the 20-per-class prompt ($+0.057$) at one tenth of the cost (0.11 vs.\ 1.08 USD for 300 messages).
 With 20 examples per class the prompt exceeds the 16{,}384-token input limit of Elephant-1 and Mammoth-1 on every dataset.
 
-\subsection{RQ3: how much does decision-specific post-training add?}
+\paragraph{Newer decision models and stability of the old ones (version~2).} Gemini Decision~1 and~2 had the highest observed macro-F1 on
+the synthetic Ottavo task with label names only (0.989 and 0.990); against the best version~1 model with names, Mammoth-1, the
+difference was resolved for Gemini Decision~1 only, and with descriptions or on the stress set no difference from Elephant-1 or
+Mammoth-1 was resolved. On Banking77 they were behind the Base Labs models in every contrast: with
+names, Gemini Decision~2 scored 0.816 against 0.934 for Mammoth-1 in version~1 (difference $-0.118$ [$-0.142$, $-0.100$]), and with
+descriptions the gap narrowed but remained resolved ($-0.034$). On MASSIVE-it no difference between the Gemini and the Base Labs
+models was resolved. Both Gemini models were ahead of OpenAI Decisions on MASSIVE-it and,
+with descriptions, on Banking77. Gemini Decision~2 was not uniformly better than Gemini Decision~1 (Table~\ref{tab:v2main}; for
+example 0.835 against 0.866 on MASSIVE-it with descriptions; this comparison was not pre-declared). The re-runs of OpenAI Decisions,
+Elephant-1 and Mammoth-1 were close to version~1: none of the 24 differences in macro-F1 was resolved after adjustment, the largest
+was 0.007, and OpenAI gave the same macro-F1 on all four sets. At the level of single messages, OpenAI returned identical predictions,
+and Elephant-1 and Mammoth-1 changed at most 1.1\% of their predictions (\nolinkurl{reports_v2/posthoc_drift.csv}; post hoc). The endpoints behind the requested identifiers did not change measurably between
+October and December 2026.
+
+
+\paragraph{Jev (version~2).} Jev, now publicly available (pinned to \texttt{jev-1.13.0}), was below Gemini Decision~2 with label names on
+every public and synthetic dataset (by 3.1--6.6 points, all resolved) and below Mammoth-1 on Banking77, MASSIVE-it and CLINC150
+(by 14.7, 10.5 and 8.0 points, resolved); on Ottavo and its stress set the differences from Mammoth-1 were not resolved. With
+descriptions it was below Gemini Decision~2 on Ottavo (by 1.5 points, resolved); on the other three sets the differences (0.5--1.4
+points) were not resolved. On CFPB it scored 0.370 with label names, 8.2 points below Gemini
+Decision~1 (resolved).
+
+\input{sections/float_fig_stress}
+
+\subsection{RQ4: where does the advantage of decision models come from?}
 
 Elephant-1 is post-trained from Qwen3.5-9B. Used zero-shot with the same descriptions through option-letter scoring, Qwen3.5-9B already
 reaches 0.974 on Ottavo and 0.968 on the stress test (Figure~\ref{fig:stress}, right). Elephant-1 is ahead by $+0.013$ [$+0.003$, $+0.024$]
@@ -87,10 +231,28 @@ and $+0.030$ [$+0.017$, $+0.046$]. The older Qwen3-8B, used the same way, is wel
 observed gap between Elephant-1 and a generalist is therefore much smaller when the generalist is its own base checkpoint than when it is
 an older model; the remaining gap is small and significant, and larger on the stress test. This is a comparison with the progenitor, not a causal ablation: the post-trained model
 also differs in attention mask, objective and serving stack, and we evaluate the progenitor locally at 4-bit precision.
-Fine-tuning Qwen3-8B on all 1{,}669 Ottavo examples adds $+0.033$ [$+0.019$, $+0.049$] over its own zero-shot score, but with 20 examples
+Fine-tuning Qwen3-8B on all 1{,}669 Ottavo examples adds $+0.033$ [$+0.019$, $+0.048$] over its own zero-shot score, but with 20 examples
 per class it is \emph{worse} than zero-shot ($-0.048$), and with 5 it collapses.
 
-\subsection{RQ4: lexical stress and targeted phenomena}
+\paragraph{A home-made decision model (version~2).} Training took 1{,}980 steps and 23.4 minutes on the A100. With label names only,
+the trained model scored 0.684 on Banking77, 0.719 on MASSIVE-it, 0.860 on Ottavo and 0.884 on its stress set. It was ahead of the
+untrained pointwise reference on MASSIVE-it, Ottavo and the stress set (by 8.5--11.1 points); on Banking77 the difference (2.4 points,
+[0.0, 4.9], adjusted $p=0.05$) was not resolved. It was far behind Elephant-1 with names (by 7.3--24.4 points) and behind the same checkpoint fine-tuned on the task
+(by 9.9--26.5 points). The post-hoc contrast X1 qualifies the gain over the untrained reference: in version~1 the same untrained
+checkpoint, scored on option letters with label names, reached 0.930 on Ottavo, against 0.860 for the trained model and 0.753 for
+the pre-declared pointwise control: 7.1 points above the trained model
+([$-9.3$, $-4.9$] for the trained model minus the letter scoring). The pre-declared pointwise reference was therefore a weak way of using the
+base model zero-shot, and our decision training did not reach a stronger zero-shot use of the same checkpoint on the only dataset
+where that comparison is possible (in version~1 the letter scoring with label names was run only on Ottavo). The trained model was also sensitive to option order: its four orders agreed on 77--88\% of the
+messages, and averaging them gave, descriptively, 0.8--2.6 points over the mean single order on the four main test sets
+(\nolinkurl{reports_v2/runs_v2.csv}). We did not
+investigate the reasons; plausible ones, untested, are the small and narrow training set (eight sources, one epoch), the distance
+between its label sets and fine-grained intent taxonomies such as the 77 Banking77 intents, and the fixed, untuned recipe with a
+single seed. The result shows that the decision behaviour of Elephant-1 is not reproduced by a cheap post-training of its base
+checkpoint; it does not show that a better-designed post-training could not approach it.
+
+
+\subsection{RQ5: lexical stress, targeted phenomena and out-of-scope messages}
 
 On the lexical stress set, trained on the normal Ottavo data, compact classifiers lose 1.6 (Qwen3-8B) to 6 points (SetFit, TF-IDF), while the
 decision models do not lose accuracy (Figure~\ref{fig:stress}, left). On Ottavo-R (Table~\ref{tab:robust}) the three decision models are
@@ -98,6 +260,48 @@ perfect on every closed-set phenomenon (negation, intent correction, lexical dis
 this ceiling reflects the synthetic, LLM-written test as much as the systems. Among trained systems Qwen3-8B is the most robust (0.93--0.98
 on the closed-set phenomena). For messages that should go to a human, the review threshold chosen on the dev half routes 80--90\% of
 out-of-scope messages to review for the decision models, with 14\% (OpenAI) to 30\% (Mammoth-1) of in-scope messages also routed.
+
+\input{sections/float_tab_robust}
+
+\paragraph{Version-2 systems on Ottavo-R.} On Ottavo-R (Table~\ref{tab:v2robust}) all decision models, old and new, were correct on every
+closed-set phenomenon of the test half, as in version~1. The 9B and 27B models trained on all Ottavo data were close (0.95--1.00 on
+most phenomena), the 9B model with 20 examples per class slightly lower on short colloquial messages (0.87). For routing to human
+review, Gemini Decision~2 sent 94\% of the ambiguous and 85\% of the out-of-taxonomy messages to review at the cost of 21\% of the
+in-scope ones; the 27B model sent 98\% of the out-of-taxonomy and 74\% of the ambiguous messages at a cost of 16\%, and Jev 75\% and
+78\% at a cost of 23\%. On this synthetic set the models trained on Ottavo routed more out-of-taxonomy messages to review than any decision model. These sets are small
+(17--20 messages per phenomenon in each half), so the differences are indicative.
+
+\input{sections/float_tab_v2robust} The block-D model was weaker on most phenomena and
+sent 46\% of in-scope messages to review.
+
+\subsection{Sensitivity analyses (post hoc, requested by an internal review)}
+\label{sec:posthoc}
+
+\paragraph{Choosing the decision model on separate data.} The ``best decision model'' of the contrasts is the one with the highest
+macro-F1 on the same test set, chosen retrospectively; a team that must pick a provider before seeing the correct answers faces a
+different problem, and selecting on the evaluation data favours the selected system \citep{cawley2010overfitting}. To estimate this
+effect we chose, on one half of each test set, the decision model with the highest macro-F1 with label names and evaluated it on the
+other half, in both directions (the halves of the cascades; Appendix Table~\ref{tab:selection}). The model chosen on one half was also
+the best on the other half on Banking77, MASSIVE-it, CLINC150 and CFPB; on Ottavo and its stress set the two Gemini models alternated,
+and choosing cost 0.1 points on average. At 20 examples per class, the mean gap across the two held-out halves favoured the selected
+API over the 9B model on all six test sets, ranging from 1.9 to 17.4 macro-F1 points; with all training data the sign of its difference from the 9B model was unchanged on five of six test sets. On MASSIVE-it the
+full-test gap was $+0.3$ points and the mean gap across halves $-0.4$ points, with Mammoth-1 selected in both directions (the macro-F1
+of the whole test set is not the mean of the macro-F1 of its halves). The loss from choosing is the mean over two halves of one split,
+not a bound. On CFPB, choosing the provider used about 499 labelled complaints per direction, close to the 520 needed to train the 9B
+model with 20 examples in each of the 26 classes; the selection sample is drawn from the traffic, whereas training needs examples
+spread over the classes, so the two collection costs can differ. Choosing in
+this way spends about 500 labelled messages per test set, which the budgets do not count. If instead Mammoth-1 is used everywhere
+(the teacher of the students), it scored higher than the 9B model with 20 examples per class on all six test sets; four differences
+(Banking77, MASSIVE-it, CLINC150, CFPB) were significant, while those on Ottavo ($+1.6$ points, adjusted $p=0.15$) and its stress set
+($+0.7$) were not, with Holm correction over the 20 contrasts of this post-hoc
+family (\nolinkurl{reports_v2/posthoc_mammoth_fixed.csv}). Counting the decision models one by one, with 50 examples per class two of six
+scored above the 9B model on each of the four test sets, and no single one on all four.
+
+\paragraph{Borderline results with more bootstrap replicates.} We recomputed the contrasts closest to the threshold with 20{,}000
+replicates and the same seed (\nolinkurl{reports_v2/posthoc_replicates.csv}). The Ottavo contrast at 50 examples per class stayed
+unresolved (adjusted $p=0.057$ instead of 0.052); the block-D gain over the pointwise control on Banking77 moved from adjusted $p=0.05$ to
+0.048, so that conclusion is borderline in either analysis. The main analysis is left unchanged. The macro-F1 of every seed of the three-seed
+version-2 configurations is in Appendix Table~\ref{tab:seedsv2}.
 
 \subsection{Where the systems err}
 
@@ -112,14 +316,14 @@ misclassified by both Mammoth-1 and Qwen3-0.6B, 34 only by Mammoth-1 and 49 only
 results are in Appendix~\ref{app:perclass}: on the public datasets the median class F1 of the Base Labs models is 0.90--0.93, and
 the weakest classes coincide largely with the confusions above.
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\footnotesize
 \caption{Most frequent confusions (gold $\to$ predicted, number of test messages; compact classifier: mean over three seeds).}
 \label{tab:errors}
 \input{generated/table_errors.tex}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
 \caption{Overlap of errors between the best decision model and the best compact classifier trained on all data (counts of test
 messages; compact classifier: mean over the three seeds of the per-seed overlap).}

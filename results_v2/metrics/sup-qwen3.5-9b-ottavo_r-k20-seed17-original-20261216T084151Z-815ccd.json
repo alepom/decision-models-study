@@ -1,0 +1,97 @@
+{
+ "run_id": "sup-qwen3.5-9b-ottavo_r-k20-seed17-original-20261216T084151Z-815ccd",
+ "config": {
+  "task": "ottavo_r",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "20",
+  "seed": 17,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 480,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "ottavo",
+  "lr": 0.0001,
+  "epochs": 9,
+  "train_seed": 17,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 3.4577025890350344
+   },
+   {
+    "epoch": 2,
+    "train_loss": 1.231808215379715
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.076622065253711
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.01435826897698765
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.00030404095117167647
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.011468036241907006
+   },
+   {
+    "epoch": 7,
+    "train_loss": 6.0153749836899804e-05
+   },
+   {
+    "epoch": 8,
+    "train_loss": 5.397619200569655e-05
+   },
+   {
+    "epoch": 9,
+    "train_loss": 5.373771006513077e-05
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 85.38156127929688,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "efcb982c7431e92b40df930f862cbe438c96e1cf",
+  "utc": "2026-12-16T08:41:51.459620+00:00",
+  "host": "582ba444348f",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/ottavo_r/test.jsonl": "55902e5657c6f0c61069dd8d3f361aa8d675cee704383a2b8509425e979cd616",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 312,
+  "coverage": 1.0,
+  "macro_f1": 0.6821501248074746,
+  "accuracy": 0.6506410256410257,
+  "refusals": 0,
+  "n_calibrated": 238,
+  "ece15": 0.11638538151228121,
+  "brier": 0.24940950184412689,
+  "mean_confidence": 0.9575264200943858,
+  "latency_p50_ms": 105.38886184804142,
+  "latency_p95_ms": 113.545319926925,
+  "train_s": 106.9,
+  "load_s": 23.7,
+  "selection": null,
+  "peak_vram_gb": 40.45
+ }
+}

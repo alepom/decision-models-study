@@ -1,0 +1,15 @@
+\begin{table}[!tbp]
+\centering\footnotesize
+\caption{Version~2 paired contrasts: macro-F1 difference A$-$B in points; $^{*}$significant after Holm correction within the family
+in the second column ($p<0.05$). Intervals and adjusted $p$-values are in Appendix Table~\ref{tab:v2contrastsfull}. ``Best DM (N)'': the
+decision model with the highest macro-F1 with label names on that test set, chosen retrospectively (Mammoth-1 on Banking77, MASSIVE-it
+and CLINC150, Gemini Decision~2 on Ottavo and its stress set, Gemini Decision~1 on CFPB; Section~\ref{sec:posthoc} chooses it on
+separate data instead). 9B, 27B and 0.6B rows use the exploratory recipe and three seeds, except the 0.6B model in the cascade row on
+Banking77, MASSIVE-it and Ottavo, which is the version-1 model trained with the protocol recipe. Reference labels are human labels on
+Banking77, MASSIVE-it and CLINC150, the generation labels on the synthetic Ottavo sets and the consumer-chosen categories on CFPB.
+$^{\dagger}$Exploratory (addendum~8). $^{\S}$Post hoc; exists only for Ottavo. Families V1 and J (comparisons among decision models) are
+in \nolinkurl{reports_v2/contrasts_v2.csv}.}
+\label{tab:v2contrasts}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_contrasts.tex}}
+\end{table}

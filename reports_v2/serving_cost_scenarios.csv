@@ -1,0 +1,5 @@
+scenario,usd_per_million,basis
+9B student fully used (Banking77),4.2,2.19 USD/h / (145.0 msg/s * 3600)
+9B student active 10% of paid time,42.0,illustrative: same GPU paid while idle; same active throughput
+ratio Mammoth-1 API / 9B student (Banking77),26.4,110.9 / 4.2
+ratio Elephant-1 API / 9B student (Banking77),9.2,38.8 / 4.2

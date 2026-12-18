@@ -1,0 +1,73 @@
+{
+ "run_id": "api-gemini2-ottavo-N-p0-s0-full-r0-20261216T083022Z-76fd20",
+ "config": {
+  "kind": "decision_api",
+  "task": "ottavo",
+  "provider": "gemini2",
+  "requested_model": "gemini-decision-2",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 960,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "label_order_presented": [
+   "ordine_stato_spedizione",
+   "ordine_ritardo_reclamo",
+   "ordine_modifica_indirizzo",
+   "ordine_annullamento",
+   "recesso_ripensamento",
+   "reso_garanzia_difetto",
+   "danno_alla_consegna",
+   "articolo_errato_mancante",
+   "rimborso_stato",
+   "addebito_doppio_errato",
+   "pagamento_rifiutato",
+   "pagamento_rate",
+   "fattura_richiesta",
+   "codice_sconto",
+   "accesso_account",
+   "privacy_cancellazione_dati",
+   "disiscrizione_marketing",
+   "info_prodotto_prevendita",
+   "disponibilita_riassortimento",
+   "supporto_uso_prodotto",
+   "ritiro_in_negozio",
+   "programma_fedelta",
+   "reclamo_servizio_clienti",
+   "fuori_tema"
+  ],
+  "prompt_sha256": "0b71bb7686347a765bdd7e68f35f3d1b1b0835b13ad32ba0a0143716cc6aa7eb",
+  "returned_models": []
+ },
+ "provenance": {
+  "git_commit": "17d318ac7031cc22222f6b5f9f76dbc3d45eb5e6-dirty",
+  "utc": "2026-12-16T08:30:22.983515+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/ottavo/test.jsonl": "f958582ee2e89f3d9f389bedf063e669f889e29a881cd1baa9823a53db0b125c",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 960,
+  "coverage": 1.0,
+  "macro_f1": 0.9895720180487428,
+  "accuracy": 0.9895833333333334,
+  "refusals": 0,
+  "n_calibrated": 960,
+  "ece15": 0.07807790666514229,
+  "brier": 0.030377549522133927,
+  "mean_confidence": 0.9127646547240874,
+  "latency_p50_ms": 272.1708559838589,
+  "latency_p95_ms": 420.24246040382417,
+  "input_tokens_billed": 437873,
+  "cost_usd": 0.0438,
+  "wall_s": 16.9,
+  "errors": 0,
+  "cached": 1
+ }
+}

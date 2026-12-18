@@ -1,0 +1,10 @@
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{v2_curve.pdf}
+\caption{Macro-F1 against labelled examples per class (version~2). Dashed: the best decision model with label names only, which uses no
+labelled example; line and band: Qwen3.5-9B trained on the reference labels (mean and range over three seeds); star and diamond,
+next to ``all'': Qwen3.5-9B trained on every training message with the labels assigned by Mammoth-1 (star) or, on CFPB only, by Gemini
+Decision~1 (diamond, exploratory), so with thousands of pseudo-labelled examples and no reference label; triangle: Qwen3.5-27B; dotted: the best compact classifier of version~1 (protocol
+recipe). ``All'' is about 70--300 examples per class depending on the dataset. Axes do not start at zero.}
+\label{fig:curve}
+\end{figure}

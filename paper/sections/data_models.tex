@@ -25,15 +25,37 @@ multi-intent (with a documented priority rule), clean/perturbed pairs, lexical d
 with insufficient information (gold \texttt{ambiguous}) and requests outside the taxonomy (gold \texttt{out\_of\_scope}). Each item
 is in a \emph{dev} half (used only to choose review thresholds) or a \emph{test} half.
 
+\paragraph{CLINC150} \citep{larson2019clinc} (added in version~2, addendum~4): English requests to a virtual assistant written by
+crowd workers, 150 intents in 10 domains plus an out-of-scope class (configuration ``plus'', CC BY 3.0). Training set: all 15{,}250
+messages (100 per intent and 250 out of scope). Test: a stratified sample of the official test frozen before any evaluation (seed
+20261216): 7 messages per intent and 200 out of scope, 1{,}250 in all. The out-of-scope class is an ordinary 151st option named
+``out of scope'' for every system.
+
+\paragraph{CFPB complaints} (added in version~2, addendum~7): real complaints to the U.S.\ Consumer Financial Protection Bureau about
+three retail-banking products (checking or savings account, credit card, money transfer or digital wallet). The class is the product
+and issue chosen by the consumer, so labels are noisy and categories overlap; classes with at least 60 training and 20 test complaints
+were kept (26 classes). This eligibility rule uses class frequencies of the test period, so the set of classes is not defined from
+training-period data alone. In late August 2023 (25 August in the data) the CFPB form split ``Credit card or prepaid card'' into separate products and renamed
+several issues; the 6{,}140 complaints filed under the old product name in July and August 2023 were excluded rather than recoded, so
+the credit-card classes are trained on complaints from 25 August onwards (2{,}909 of the 6{,}134 training complaints). The official bulk file no longer contains the narratives, so the texts come from a public CC0 snapshot of the
+database (February 2024, Hugging Face \texttt{BEE-spoke-data/consumer-finance-complaints}), and every complaint was checked against the
+official file (same identifier, date, product and issue; 30{,}853 of 30{,}885 candidates matched). The split is temporal: training on
+complaints received from July to October 2023 (at most 300 per class, 6{,}134 in all), test on complaints received from 1 November 2023
+to 9 February 2024 (at most 40 per class, 998 in all). Every system receives the first 1{,}000 characters of the narrative, with the CFPB
+masking kept; the trained local models then read at most 256 tokens, which cuts 4.3\% of the test complaints a second time (the
+decision models read the full 1{,}000 characters). There are no category descriptions. CLINC150 and CFPB are the only test sets of the study not observed before the
+protocol that governs them.
+
 Train--test overlap is reported in the audit: 8 exact (normalised) duplicates between train and the historical test sample for
 Banking77, 71 for MASSIVE-it and none for Ottavo (\nolinkurl{reports/audit_initial.md}).
 
 \subsection{Systems}
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
 \caption{Systems. ``Task labels'' counts labelled examples of the target task used by the system. $^*$With label names (N); the
-descriptions (D) for Banking77 and MASSIVE-it were written from labelled training examples (Section~\ref{sec:data}).}
+descriptions (D) for Banking77 and MASSIVE-it were written from labelled training examples (Section~\ref{sec:data}). Systems added in
+version~2 are described in Section~\ref{sec:v2}.}
 \label{tab:systems}
 \resizebox{\linewidth}{!}{\begin{tabular}{lllll}
 \toprule
@@ -63,3 +85,53 @@ controls list the options as letters A--X and read the next-token distribution o
 requires single-token labels and is therefore applied only to the 24-class Ottavo task \citep{qwen3,qwen35card}.
 Supervised decoders use a linear classification head trained together with LoRA adapters; this head does not read the descriptions,
 so supervised and zero-shot systems have access to different information, which is intended in a comparison of practical systems.
+
+\subsection{Systems added in version~2}
+\label{sec:v2systems}\label{sec:v2}
+
+\paragraph{Version~2, block A: newer decision models.} Gemini Decision~1 and~2 (Gemini Decisions API
+\citep{google2026decisionsdocs}), and a re-run of OpenAI Decisions, Elephant-1 and Mammoth-1 with the same requests as in version~1,
+which measures whether the endpoints changed in two months. Zero-shot, conditions N and D, canonical option order, on the historical
+test samples of all datasets. The Gemini API sorts the option keys internally before evaluation, so option-order permutations are
+not informative for Gemini and were not run.
+
+\paragraph{Blocks B and C: larger task-adapted models.} Qwen3.5-9B, the base checkpoint of Elephant-1 \citep{elephant1card}, and
+Qwen3.5-27B, fine-tuned on the task with the same kind of adapter as in version~1: LoRA ($r{=}16$, $\alpha{=}32$) on all
+language-model linear layers and a new linear head on the last-layer state of the last token, in bf16 for the 9B model and with 4-bit
+QLoRA for the 27B model. The 9B model was trained with 20 examples per class and with all training data, three seeds each, with the
+exploratory recipe of version~1 (one-cycle schedule, learning rate $10^{-4}$, $\lceil 4000/n\rceil$ epochs clamped to 3--40); the
+27B model with all data, first with seed~42 and then, after addendum~6, also with seeds 17 and 123. Version~1 showed that the recipe
+matters, so both recipes were declared in advance: the protocol recipe of version~1 (constant learning rate, epoch chosen on 10\% of
+the training data) was run on all data with seed~42, and with seeds 17 and 123 after addenda~3 and~6. Five examples per class were
+not in the first plan, since version~1 showed a collapse of decoder classifiers in that regime with both recipes; addendum~3 added 5
+and 50 examples per class for the 9B model (label curve, Section~\ref{sec:results}). All GPU
+runs used one NVIDIA A100-SXM4 80\,GB (one instance for blocks B and C, another for block D).
+
+\paragraph{Block D: a home-made decision model.} Can the decision behaviour be added to the same base checkpoint with modest means? We
+post-trained Qwen3.5-9B for decisions in general, without any intent data and without task data, and evaluated it zero-shot.
+The training set has 15{,}839 examples from eight public classification datasets that are not intent tasks (AG News, DBpedia-14,
+Yahoo Answers topics, Emotion, single-label GoEmotions, fine-grained TREC, Italian tweet sentiment, language identification; at most
+2{,}000 examples each); all intent datasets (Banking77, MASSIVE, CLINC150, HWU64, SNIPS, ATIS) and Ottavo were excluded. The model
+reads the instruction, the message and the full list of options in one input, with a marker token after each option; a shared linear
+head on the last-layer state at each marker gives the score of that option, and training minimises cross-entropy over the options,
+with the option order shuffled at every example. The recipe was fixed in advance without tuning (LoRA $r{=}16$, $\alpha{=}32$,
+learning rate $10^{-4}$, batch 8, cosine decay, one epoch, one seed). At test time the model receives the label names only (N) and the
+version~1 instruction; probabilities are averaged over the four option orders of the version~1 manifests. Because the option head does
+not exist before training, the pre-declared untrained reference is the same checkpoint scored pointwise: for each category, the
+log-probability of ``yes'' minus that of ``no'' to the question whether the category correctly classifies the message, with a softmax
+over the categories.
+
+\paragraph{Hybrids: distillation and cascades (addendum~3).} Two ways of combining the routes are tested. \emph{Distillation
+without reference labels}: Mammoth-1 with label names labels every message of the full training sets of Banking77, MASSIVE-it and Ottavo;
+Qwen3.5-9B and Qwen3-0.6B are then trained only on these labels, with the exploratory recipe and three seeds: the student sees the
+teacher's predicted class for every training message, never the reference label, which serves only to define the training messages
+and to evaluate. Addendum~7 applies the same procedure to CFPB, and addendum~8 adds, on CFPB only and as an exploratory comparison, a
+second teacher (Gemini Decision~1 with label names) with a 9B student. \emph{Cascades}: a local model answers when its top probability reaches a threshold, otherwise the message goes to
+Mammoth-1; the threshold is the lowest one whose cascade accuracy on one half of the test set is at least that of Mammoth-1 alone on
+that half, and is applied to the other half (and vice versa, the same halves as the selective analysis of Section~\ref{sec:ops}).
+\input{sections/hybrid_figure}
+
+\paragraph{Label curve and serving cost (addendum~3).} Qwen3.5-9B is also trained with 5 and 50 examples per class (three seeds), and
+the throughput of the trained 9B and 0.6B classifiers is measured on the NVIDIA A100-SXM4 80\,GB to estimate the cost per million
+messages.
+

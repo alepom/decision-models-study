@@ -1,0 +1,39 @@
+{
+ "run_id": "pw-qwen3.5-9b-ottavo_adv-N-20261216T171613Z-8bd972",
+ "config": {
+  "kind": "pointwise_zero_shot",
+  "family": "generalist",
+  "system": "qwen3.5-9b-pointwise",
+  "task": "ottavo_adv",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "subset": "full",
+  "repeat": 0,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "model_id": "Qwen/Qwen3.5-9B"
+ },
+ "provenance": {
+  "git_commit": "4385f854e04f74ca48d4d02dbe3fe49a61cf10de",
+  "utc": "2026-12-16T17:16:13.511336+00:00",
+  "host": "d8bc8f8d9c2f",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/ottavo_adv/test.jsonl": "1fa3054ba7b7cf002323ea0d084a86d07955b4f4530185ca6667b49766ad52b0",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 601,
+  "coverage": 1.0,
+  "macro_f1": 0.7729442156957689,
+  "accuracy": 0.7437603993344426,
+  "refusals": 0,
+  "n_calibrated": 601,
+  "ece15": 0.26570638089111515,
+  "brier": 0.4625171753181719,
+  "mean_confidence": 0.47986910435945174,
+  "wall_s": 124.1,
+  "pairs": 14424
+ }
+}

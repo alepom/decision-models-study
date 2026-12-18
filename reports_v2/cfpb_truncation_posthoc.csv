@@ -1,0 +1,5 @@
+analysis,a,b,n,diff,ci_lo,ci_hi,p_boot,note
+all test complaints,gemini1 N,qwen3.5-9b full expl.,998,-0.0424,-0.0711,-0.0125,0.006,post hoc
+complaints within 256 tokens,gemini1 N,qwen3.5-9b full expl.,955,-0.0442,-0.0734,-0.0125,0.004,post hoc
+all test complaints,mammoth N,qwen3.5-9b full expl.,998,-0.0994,-0.13,-0.0686,0.0,post hoc
+complaints within 256 tokens,mammoth N,qwen3.5-9b full expl.,955,-0.0993,-0.1291,-0.0687,0.0,post hoc

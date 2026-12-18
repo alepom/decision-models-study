@@ -1,0 +1,79 @@
+{
+ "run_id": "api-mammoth-cfpb-train-N-p0-s0-full-r0-20261217T014428Z-6f5d56",
+ "config": {
+  "kind": "decision_api",
+  "task": "cfpb",
+  "provider": "mammoth",
+  "requested_model": "decision-models/baseten-mammoth-27b-latest",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 6134,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "split": "train",
+  "label_order_presented": [
+   "checking or savings account: Closing an account",
+   "checking or savings account: Managing an account",
+   "checking or savings account: Opening an account",
+   "checking or savings account: Problem caused by your funds being low",
+   "checking or savings account: Problem with a lender or other company charging your account",
+   "credit card: Advertising and marketing, including promotional offers",
+   "credit card: Closing your account",
+   "credit card: Fees or interest",
+   "credit card: Getting a credit card",
+   "credit card: Improper use of your report",
+   "credit card: Incorrect information on your report",
+   "credit card: Other features, terms, or problems",
+   "credit card: Problem when making payments",
+   "credit card: Problem with a company's investigation into an existing problem",
+   "credit card: Problem with a purchase shown on your statement",
+   "credit card: Struggling to pay your bill",
+   "credit card: Trouble using your card",
+   "money transfer or digital wallet: Confusing or missing disclosures",
+   "money transfer or digital wallet: Fraud or scam",
+   "money transfer or digital wallet: Managing, opening, or closing your mobile wallet account",
+   "money transfer or digital wallet: Money was not available when promised",
+   "money transfer or digital wallet: Other transaction problem",
+   "money transfer or digital wallet: Problem with customer service",
+   "money transfer or digital wallet: Trouble accessing funds in your mobile or digital wallet",
+   "money transfer or digital wallet: Unauthorized transactions or other transaction problem",
+   "money transfer or digital wallet: Unexpected or other fees"
+  ],
+  "prompt_sha256": "e32ea06693aac6d4aeccc8e2569f912a16c7911fc34a9efe703595b48cf93886",
+  "returned_models": [
+   "decision-models/baseten-mammoth-27b-latest"
+  ]
+ },
+ "provenance": {
+  "git_commit": "3e693a3f2245d5b4a6068028b5c8efb14c2ccb7c-dirty",
+  "utc": "2026-12-17T01:44:29.056823+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/cfpb/test.jsonl": "2c1b7d4becd577739bb99d6a45a6fe2acdc12f9d0f3291dd94add90e729e61da",
+   "data/cfpb/train_full.jsonl": "b2ac74236c30b37961ea0151157f999f137eaff34d014b0e45523b39df6fcd5c"
+  }
+ },
+ "metrics": {
+  "n": 6134,
+  "coverage": 0.9998369742419302,
+  "macro_f1": 0.37127182764899047,
+  "accuracy": 0.37153570264101726,
+  "macro_f1_answered": 0.37128278532510944,
+  "refusals": 0,
+  "n_calibrated": 6133,
+  "ece15": 0.22727494285003885,
+  "brier": 0.8660959781481955,
+  "mean_confidence": 0.5988712252566913,
+  "latency_p50_ms": 218.33347599749686,
+  "latency_p95_ms": 487.2240044009214,
+  "input_tokens_billed": 5460592,
+  "cost_usd": 0.5461,
+  "wall_s": 3274.5,
+  "errors": 1,
+  "cached": 181
+ }
+}

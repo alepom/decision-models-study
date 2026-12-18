@@ -1,0 +1,10 @@
+\begin{table}[!tbp]
+\centering\scriptsize
+\caption{Route~3. Top: macro-F1 of the teachers, of the students trained only on their labels and of the same 9B model trained on
+the reference labels ($^{\dagger}$second teacher, CFPB only, exploratory). Bottom: cascades at the pre-declared operating point, macro-F1 and, in parentheses, the share of messages answered by the local
+model (the rest go to Mammoth-1); the share of API calls avoided is not a net saving, since every message also passes through
+the local model. The 0.6B cascade uses the version-1 Qwen3-0.6B (protocol recipe) on Banking77, MASSIVE-it and Ottavo
+and the version-2 one (exploratory recipe) on CLINC150 and CFPB. Means over three seeds.}
+\label{tab:hybrid}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_hybrid.tex}}
+\end{table}

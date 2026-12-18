@@ -1,0 +1,88 @@
+{
+ "seed": 20261216,
+ "per_source": 2000,
+ "excluded_on_purpose": [
+  "banking77",
+  "massive",
+  "clinc150",
+  "hwu64",
+  "snips",
+  "atis",
+  "ottavo"
+ ],
+ "sources": [
+  {
+   "name": "ag_news",
+   "dataset": "fancyzhx/ag_news",
+   "config": "default",
+   "parquet": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+   "parquet_sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+   "n": 2000,
+   "n_options": 4
+  },
+  {
+   "name": "dbpedia_14",
+   "dataset": "fancyzhx/dbpedia_14",
+   "config": "dbpedia_14",
+   "parquet": "https://huggingface.co/datasets/fancyzhx/dbpedia_14/resolve/refs%2Fconvert%2Fparquet/dbpedia_14/train/0000.parquet",
+   "parquet_sha256": "0640e4664a99cc94c47db1d7b2e01c14455d5bbecb8183ad1f93bde59f3f28ee",
+   "n": 2000,
+   "n_options": 14
+  },
+  {
+   "name": "yahoo_answers_topics",
+   "dataset": "community-datasets/yahoo_answers_topics",
+   "config": "yahoo_answers_topics",
+   "parquet": "https://huggingface.co/datasets/community-datasets/yahoo_answers_topics/resolve/refs%2Fconvert%2Fparquet/yahoo_answers_topics/train/0000.parquet",
+   "parquet_sha256": "0089bdde22f78e563c1cf21a5e87a15724845c08641154f40ca9baa8d069a42a",
+   "n": 2000,
+   "n_options": 10
+  },
+  {
+   "name": "emotion",
+   "dataset": "dair-ai/emotion",
+   "config": "split",
+   "parquet": "https://huggingface.co/datasets/dair-ai/emotion/resolve/refs%2Fconvert%2Fparquet/split/train/0000.parquet",
+   "parquet_sha256": "10817f0f2ea42358bc62f69a09dfb8bd71701727df6d5a387bea742f3ea06417",
+   "n": 2000,
+   "n_options": 6
+  },
+  {
+   "name": "go_emotions",
+   "dataset": "google-research-datasets/go_emotions",
+   "config": "simplified",
+   "parquet": "https://huggingface.co/datasets/google-research-datasets/go_emotions/resolve/refs%2Fconvert%2Fparquet/simplified/train/0000.parquet",
+   "parquet_sha256": "b7d74279616ae7c9b8374ab62ea9f9d6504d36a577bb17f745d720dc2b0d4e76",
+   "n": 2000,
+   "n_options": 28
+  },
+  {
+   "name": "trec",
+   "dataset": "SetFit/TREC-QC",
+   "config": "default",
+   "parquet": "https://huggingface.co/datasets/SetFit/TREC-QC/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+   "parquet_sha256": "4fb5ccd0e6d176b7c2e078e6e9b7433523dacaebb9a1b6cc85fe2f80e057eb4e",
+   "n": 2000,
+   "n_options": 50
+  },
+  {
+   "name": "tweet_sentiment_it",
+   "dataset": "mteb/tweet_sentiment_multilingual",
+   "config": "italian",
+   "parquet": "https://huggingface.co/datasets/mteb/tweet_sentiment_multilingual/resolve/refs%2Fconvert%2Fparquet/italian/train/0000.parquet",
+   "parquet_sha256": "5b61ef2ce48f7bfcbb801df23b9264e54ee60745338bfa181629f0f8a25a43cd",
+   "n": 1839,
+   "n_options": 3
+  },
+  {
+   "name": "language_id",
+   "dataset": "papluca/language-identification",
+   "config": "default",
+   "parquet": "https://huggingface.co/datasets/papluca/language-identification/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+   "parquet_sha256": "d6cb354cec0a91a6665e2ea37743442026c4d321e5a34f4e24717bbca93330d7",
+   "n": 2000,
+   "n_options": 20
+  }
+ ],
+ "n_total": 15839
+}

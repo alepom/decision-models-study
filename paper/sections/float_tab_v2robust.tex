@@ -1,0 +1,11 @@
+\begin{table}[!tbp]
+\centering\small
+\caption{Version~2 systems on the Ottavo-R test half, by phenomenon (columns as in Table~\ref{tab:robust}, plus macro-F1 on the whole
+set). Systems choose among the 24 Ottavo categories, so the 74 messages whose gold label is \emph{ambiguous} or \emph{out of
+scope} can never be correct: these two classes have F1 equal to zero by construction and their messages count as false positives for
+the other classes, which is why macro-F1 is 0.77--0.81 for systems that are perfect on every closed-set phenomenon. Macro-F1 uses all 312 items, including 74 ambiguous or out-of-scope cases; phenomenon and routing metrics use the 158 test items
+(20 per closed-set phenomenon, 20 out of scope, 18 with insufficient information; 120 in scope). Decision models use descriptions (D), as in Table~\ref{tab:robust}; block-D
+systems use label names. Trained rows with the exploratory recipe on all data and with 20/class are means over three seeds.}
+\label{tab:v2robust}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_robust.tex}}
+\end{table}

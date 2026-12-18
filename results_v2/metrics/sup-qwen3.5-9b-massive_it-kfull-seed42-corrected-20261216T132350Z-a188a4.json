@@ -1,0 +1,86 @@
+{
+ "run_id": "sup-qwen3.5-9b-massive_it-kfull-seed42-corrected-20261216T132350Z-a188a4",
+ "config": {
+  "task": "massive_it",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "full",
+  "seed": 42,
+  "recipe": "corrected",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 11514,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "massive_it",
+  "lr": 0.0001,
+  "epochs": 4,
+  "train_seed": 42,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.8173555281216996,
+    "val_macro_f1": 0.8353898118957541
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.3337363852936319,
+    "val_macro_f1": 0.8520462548662928
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.19577354077944462,
+    "val_macro_f1": 0.8670613746476158
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.14418549683299206,
+    "val_macro_f1": 0.8729080097776188
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 901.6422119140625,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "efcb982c7431e92b40df930f862cbe438c96e1cf",
+  "utc": "2026-12-16T13:23:50.993370+00:00",
+  "host": "582ba444348f",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/massive_it/test.jsonl": "b2adfa00cf4b7e502348ad97f660610b384094dd2c2520d30271041547ba8022",
+   "data/massive_it/train_full.jsonl": "6ae6a7107abed99d28485edc6472d702d9989498aaca3d130926ba5883b7e015"
+  }
+ },
+ "metrics": {
+  "n": 996,
+  "coverage": 1.0,
+  "macro_f1": 0.8405714228847596,
+  "accuracy": 0.8815261044176707,
+  "refusals": 0,
+  "n_calibrated": 996,
+  "ece15": 0.08283998993745298,
+  "brier": 0.20536846024931046,
+  "mean_confidence": 0.9608317890679501,
+  "latency_p50_ms": 103.83975226432085,
+  "latency_p95_ms": 105.54187023080885,
+  "train_s": 940.0,
+  "load_s": 24.8,
+  "selection": {
+   "by": "full_val",
+   "best_epoch": 4,
+   "val_macro_f1": 0.8729080097776188,
+   "trained_on": 10367
+  },
+  "peak_vram_gb": 25.99
+ }
+}

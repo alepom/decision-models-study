@@ -1,41 +1,43 @@
-\section{Calibration and Operational Trade-offs}
+\section{RQ6: Calibration, Latency and Cost}
 \label{sec:ops}
 \input{generated/ops_text.tex}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{reliability.pdf}
-\caption{Reliability diagrams on the historical test samples (decision models zero-shot with descriptions; best compact classifier
+\caption{Version~1: reliability diagrams on the historical test samples (decision models zero-shot with descriptions; best compact classifier
 trained on all data, seed 42).}
 \label{fig:reliability}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{quality_latency.pdf}
-\caption{Quality against median latency per message. API latencies include the network; local latencies were measured on a Colab T4;
+\caption{Version~1: quality against median latency per message. API latencies include the network; local latencies were measured on an NVIDIA Tesla T4;
 the two are not comparable as hardware measurements.}
 \label{fig:quality}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\small
-\caption{Cost elements with their basis. Measured values come from this study; the labelling rate is an explicit assumption. No
+\caption{Version~1 cost elements with their basis (October 2026). The OpenAI price is with names and descriptions (D) at the beta
+price; version-2 serving costs, with label names only and the December 2026 prices, are in Section~\ref{sec:ops} and
+\nolinkurl{reports_v2/serving_cost.csv}. Measured values come from this study; the labelling rate is an explicit assumption. No
 break-even volume is reported because it depends on labelling and infrastructure costs that were not measured.}
 \label{tab:costs}
 \resizebox{\linewidth}{!}{\input{generated/table_costs.tex}}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{risk_coverage.pdf}
-\caption{Risk--coverage curves: error rate among the most confident predictions as coverage grows.}
+\caption{Version~1: risk--coverage curves: error rate among the most confident predictions as coverage grows.}
 \label{fig:risk}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering\footnotesize
-\caption{Automatic acceptance with cross-fitted thresholds (decision models zero-shot with descriptions). $n$: test messages, each
+\caption{Version~1: automatic acceptance with cross-fitted thresholds (decision models zero-shot with descriptions). $n$: test messages, each
 evaluated once per run on the half not used to choose its threshold. Coverage: share of predictions accepted (range over runs in
 parentheses). Err./acc.: errors and accepted predictions, summed over runs. Error: observed error among accepted predictions, with a 95\% bootstrap interval that
 resamples messages and keeps all runs of a message together (2{,}000 replicates). Refused requests count as sent to review.}

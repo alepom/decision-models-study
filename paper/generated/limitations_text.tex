@@ -1,7 +1,8 @@
 \begin{itemize}
-\item \textbf{No real customer messages and no human gold labels.} Ottavo, its lexical stress set and Ottavo-R are synthetic and were
-written and validated by Claude models; train and normal test come from the same generators. Scores near 0.99 on these sets are upper
-bounds and show a ceiling effect. External validity rests on the two public benchmarks, which cover intent classification only.
+\item \textbf{Synthetic Italian data and no expert gold labels on real traffic.} Ottavo, its lexical stress set and Ottavo-R are
+synthetic and were written and validated by Claude models; train and normal test come from the same generators. Scores near 0.99 on these
+sets are upper bounds and show a ceiling effect. The only real messages are the English CFPB complaints, labelled by the consumers who
+wrote them; no Italian real traffic and no expert annotation were used. The tasks are single-label classification only.
 \item \textbf{Descriptions written from training data, and a post-hoc zero-label comparison.} On Banking77 and MASSIVE-it the
 descriptions (D) were written by agents that read labelled training examples, so D is not a zero-label condition there. The zero-label
 budget comparison (label names only, family P2N) was added after the main analysis, following an external review; it was not
@@ -11,24 +12,68 @@ matches the data more closely than a real specification would.
 rule out that the decision models (or the base models of every system) saw these data. The small effect of descriptions for Elephant-1
 and Mammoth-1 on Banking77 is compatible with, but not evidence of, such exposure.
 \item \textbf{Moving endpoints.} OpenAI Decisions was a public beta and the Baseten models were called through ``latest'' aliases. The
-results describe the endpoints in October 2026; one re-run of OpenAI with label names differed by 0.012 macro-F1 across days.
+results describe the endpoints in October 2026; one re-run of OpenAI with label names differed by 0.012 macro-F1 across days. The
+version~2 re-run in December 2026 was close to version~1 (largest difference 0.007, none resolved), which says nothing about later changes.
 \item \textbf{Test size.} Historical test samples have about 1{,}000 messages (601 and 312 for the Ottavo stress sets). Differences of
 about one point are often not resolved; the full official tests (3{,}076 and 2{,}974 messages) are reported for the decision models and
 the compact classifiers as a separate analysis.
 \item \textbf{Recipes.} Hyperparameters were selected by cross-validation on seed 17 and frozen for the other seeds, with a small grid
 (two learning rates, three durations). For mmBERT and Qwen3-1.7B at 5 examples per class the selected duration was the largest in the
 grid. The full-data recipe (constant learning rate, epoch chosen on 10\% of the training data) proved suboptimal for Qwen3-0.6B on
-Banking77, where the exploratory recipe scored 2.6 points higher (Section~\ref{sec:results}); the two recipes were not compared on the
-other datasets or models. Decoder classifiers use a newly initialised linear head that does not read the category
+Banking77, where the exploratory recipe scored 2.6 points higher (Section~\ref{sec:results}); in version~1 the two recipes were not
+compared on the other datasets or models, and in version~2 they were compared for Qwen3.5-9B on all data with three seeds. Decoder classifiers use a newly initialised linear head that does not read the category
 descriptions; a variant that keeps the language-model head and the descriptions during fine-tuning was not tested, so conclusions about
 fine-tuned decoders apply to this recipe only.
-\item \textbf{Hardware and software.} Supervised GPU runs used a Colab Tesla T4 (fp16 mixed precision, Qwen3-8B at 4 bit, Qwen3-1.7B with
+\item \textbf{Hardware and software.} In version~1, supervised GPU runs used an NVIDIA Tesla T4 (fp16 mixed precision, Qwen3-8B at 4 bit, Qwen3-1.7B with
 micro-batches of 4 and gradient accumulation to an effective batch of 16) and, for a few runs, an RTX 4050 laptop GPU. Library versions
-were pinned only after the first Colab jobs (zero-shot scoring, SetFit, mmBERT) had run with the then-current releases. Latencies are not
+were pinned only after the first T4 jobs (zero-shot scoring, SetFit, mmBERT) had run with the then-current releases. Latencies are not
 comparable across API and local hardware.
 \item \textbf{Generalist controls only on Ottavo.} Single-letter option scoring supports at most 26 options, so Qwen3-8B and Qwen3.5-9B were
 evaluated only on the 24-class Ottavo task. The progenitor comparison does not isolate the effect of the decision training data from the
 attention mask, the objective and the serving stack.
-\item \textbf{Not tested.} Jev (waiting-list access only); self-hosting of Elephant-1 or Mammoth-1; distillation from a decision model
-into a compact student; real-traffic costs, including the cost of labelling.
+\item \textbf{Version~2: test sets already observed, and addenda informed by results.} Except for CLINC150 and CFPB, the version~2
+systems were evaluated on test sets already observed in version~1, although no version~2 hyperparameter was selected on them.
+Addenda~3--8 (distillation, cascades, label curve, CLINC150, Jev, the extra seeds, CFPB, a second teacher) were conceived after the first version-2
+results had been seen; each was committed before its own runs, but the choice of what to test was not blind. Every trained system has three seeds except the
+home-made decision model; the 9B model varied by up to 4.7 points across seeds on MASSIVE-it.
+Addendum~1 dropped, for cost, the protocol recipe with 20 examples per class and the evaluation of the 9B and 27B models on the full
+official tests, which were not run for the Gemini models either. Keeping the 27B run on MASSIVE-it was a small deviation from the
+pre-declared budget stop rule (Section~\ref{sec:v2deviations}). GPU runs used an NVIDIA A100-SXM4 80\,GB in bf16 (27B at 4 bit), so neither training nor serving costs are comparable with version~1.
+\item \textbf{Version~2: the home-made decision model.} Block D used one training seed and a fixed recipe without tuning, a small
+training set chosen by us, and a model that reads the options left to right (mitigated by shuffling and order averaging). The
+pre-declared untrained reference (pointwise scoring) turned out to be a weak use of the base model; the stronger comparison with letter
+scoring (X1) was added after seeing the results and exists only for Ottavo, the only set on which version~1 ran that scoring with
+label names. The result bounds what a cheap post-training achieves, not
+what decision post-training can achieve.
+\item \textbf{Version~2: analyses not repeated.} Calibration, selective prediction, latency, option-order and in-context-example
+analyses (Sections~\ref{sec:results}--\ref{sec:ops}) were not repeated for the version~2 systems; per-example probabilities are
+released. Gemini Decision~2 was evaluated one day after its release.
+\item \textbf{Real complaints (CFPB).} The complaints are real, but English and limited to three financial products; the texts come
+from a public snapshot (February 2024) because the official file no longer contains narratives, and each complaint was checked against
+the official records only for its identifier, date, product and category. Labels are chosen by consumers and are noisy, so absolute
+scores are low for every system and the attainable maximum is unknown. Only the first 1{,}000 characters of each complaint were used, and the trained local models read at most 256 tokens (4.3\% of test
+complaints cut again; no effect on the main contrast in a post-hoc check). The class set was defined with a frequency threshold that
+also used the test period, and complaints filed before the August 2023 change of the credit-card taxonomy were excluded rather than
+recoded. CFPB measures agreement with the category the consumer selected; no independent judgement of the correct routing exists.
+The narratives date from 2023--2024 and may be in the pre-training data of every model; the temporal split does not prevent this.
+\item \textbf{Distillation, cascades and serving cost.} Mammoth-1 supplied hard labels on all four distillation tasks; on CFPB we also
+evaluated Gemini Decision~1 as a second teacher in an exploratory analysis. Mammoth-1 agreed with 91--97\% of the training labels on the
+three intent tasks; on CFPB, agreement was 37.2\% for Mammoth-1 and 48.5\% for Gemini Decision~1. Soft labels or descriptions might
+change the results. ``No resolved difference'' between
+student and teacher is not equivalence: no equivalence or non-inferiority margin was pre-specified, and the intervals allow losses of a
+few points; supporting non-inferiority would need a justified margin and a new evaluation planned in advance. With at most two teachers
+per task we cannot establish how much teacher agreement is sufficient. Choosing a cascade threshold needs a labelled calibration sample
+whose minimum size we did not estimate. The cascade threshold is chosen and evaluated by cross-fitting on halves
+of the test set, as in the selective analysis of version~1, not on a separate validation set. Serving costs assume a fully utilised GPU
+at the price we paid and exclude idle time, engineering and electricity.
+\item \textbf{What the intervals do not cover.} The bootstrap resamples test messages; for trained systems the statistic is the mean
+over three seeds, so the inference is conditional on those seeds, and seed-to-seed variation (up to 4.7 points for the 9B model on
+MASSIVE-it) is not in the intervals. Each decision model was called once per condition, so day-to-day drift of the endpoints (up to
+0.012 in our re-runs) is not in the intervals either. Holm's correction controls errors within each of about fifteen families, not
+across the roughly 240 contrasts of version~2; addenda~4 and~7 enlarged family W2 from 16 to 23 contrasts, which made its adjustment
+stricter. The ``best decision model'' in each comparison is the best of six chosen on the same test data, which favours the decision
+models; chosen on half of the test set instead, the choice cost at most 0.1 points on average (post hoc), but this needs labelled messages that the
+budgets do not count. The out-of-scope analysis of CLINC150 is post hoc.
+\item \textbf{Not tested.} Self-hosting of Elephant-1 or Mammoth-1; Italian real-traffic data; real-traffic costs, including the cost of
+labelling and of maintaining a trained model.
 \end{itemize}

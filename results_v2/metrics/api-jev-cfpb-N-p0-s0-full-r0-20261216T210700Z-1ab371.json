@@ -1,0 +1,78 @@
+{
+ "run_id": "api-jev-cfpb-N-p0-s0-full-r0-20261216T210700Z-1ab371",
+ "config": {
+  "kind": "decision_api",
+  "task": "cfpb",
+  "provider": "jev",
+  "requested_model": "jev-1.13.0",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 998,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "split": "test",
+  "label_order_presented": [
+   "checking or savings account: Closing an account",
+   "checking or savings account: Managing an account",
+   "checking or savings account: Opening an account",
+   "checking or savings account: Problem caused by your funds being low",
+   "checking or savings account: Problem with a lender or other company charging your account",
+   "credit card: Advertising and marketing, including promotional offers",
+   "credit card: Closing your account",
+   "credit card: Fees or interest",
+   "credit card: Getting a credit card",
+   "credit card: Improper use of your report",
+   "credit card: Incorrect information on your report",
+   "credit card: Other features, terms, or problems",
+   "credit card: Problem when making payments",
+   "credit card: Problem with a company's investigation into an existing problem",
+   "credit card: Problem with a purchase shown on your statement",
+   "credit card: Struggling to pay your bill",
+   "credit card: Trouble using your card",
+   "money transfer or digital wallet: Confusing or missing disclosures",
+   "money transfer or digital wallet: Fraud or scam",
+   "money transfer or digital wallet: Managing, opening, or closing your mobile wallet account",
+   "money transfer or digital wallet: Money was not available when promised",
+   "money transfer or digital wallet: Other transaction problem",
+   "money transfer or digital wallet: Problem with customer service",
+   "money transfer or digital wallet: Trouble accessing funds in your mobile or digital wallet",
+   "money transfer or digital wallet: Unauthorized transactions or other transaction problem",
+   "money transfer or digital wallet: Unexpected or other fees"
+  ],
+  "prompt_sha256": "1d265e7c5b440608395037a53009e970663ccf6d350f039c2ad5941fd21ee57e",
+  "returned_models": [
+   "jev-1.13.0"
+  ]
+ },
+ "provenance": {
+  "git_commit": "ed61218746fc15e8feea8906064a2d16e03206e9-dirty",
+  "utc": "2026-12-16T21:07:00.831556+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/cfpb/test.jsonl": "2c1b7d4becd577739bb99d6a45a6fe2acdc12f9d0f3291dd94add90e729e61da",
+   "data/cfpb/train_full.jsonl": "b2ac74236c30b37961ea0151157f999f137eaff34d014b0e45523b39df6fcd5c"
+  }
+ },
+ "metrics": {
+  "n": 998,
+  "coverage": 1.0,
+  "macro_f1": 0.37046476555371516,
+  "accuracy": 0.3777555110220441,
+  "refusals": 0,
+  "n_calibrated": 998,
+  "ece15": 0.3473547094188377,
+  "brier": 0.9310949899799599,
+  "mean_confidence": 0.7251102204408817,
+  "latency_p50_ms": 167.65677100192988,
+  "latency_p95_ms": 232.45303260046057,
+  "input_tokens_billed": 1225070,
+  "cost_usd": 0.0515,
+  "wall_s": 22.1,
+  "errors": 0,
+  "cached": 1
+ }
+}

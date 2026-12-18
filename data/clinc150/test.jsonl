@@ -1,0 +1,1250 @@
+{"text": "include asparagus on the list", "label": "shopping_list_update"}
+{"text": "what is the expiration month of my card", "label": "expiration_date"}
+{"text": "what interest rate does my checking account come with", "label": "interest_rate"}
+{"text": "let me know what my credit score is today", "label": "credit_score"}
+{"text": "what's the annual percentage rate for my credit card", "label": "apr"}
+{"text": "change my name to bob", "label": "change_user_name"}
+{"text": "i want an uber to take me to walmart", "label": "uber"}
+{"text": "do i have any items on my calendar for march 21st", "label": "calendar"}
+{"text": "what do you like to be called", "label": "what_is_your_name"}
+{"text": "how much gas do i have in the tank", "label": "gas"}
+{"text": "give me the status of my order", "label": "order_status"}
+{"text": "let me know what ingredients i need to make pasta", "label": "ingredients_list"}
+{"text": "can you see if i can make an appointment to have my oil changed", "label": "schedule_maintenance"}
+{"text": "how do you say dog in spanish", "label": "translate"}
+{"text": "would you call yourself a human or a computer", "label": "are_you_a_bot"}
+{"text": "what's the most i can charge on my card", "label": "credit_limit"}
+{"text": "tell me where you're from", "label": "where_are_you_from"}
+{"text": "can i substitute butter for oil", "label": "ingredient_substitution"}
+{"text": "who are the nominees for best picture this year", "label": "out_of_scope"}
+{"text": "date please", "label": "date"}
+{"text": "what is the cost of my rent and water bills", "label": "bill_balance"}
+{"text": "how is the traffic at 9:00 on the way to detroit", "label": "traffic"}
+{"text": "whats the mpg of this car", "label": "mpg"}
+{"text": "how much will my monthly bill be", "label": "bill_balance"}
+{"text": "where do you call home", "label": "where_are_you_from"}
+{"text": "my 401k, can i roll it over", "label": "rollover_401k"}
+{"text": "how do i report the card as lost", "label": "report_lost_card"}
+{"text": "stop talking", "label": "cancel"}
+{"text": "how do i plan a vacation", "label": "pto_request"}
+{"text": "how long does it take to make mashed potatoes", "label": "cook_time"}
+{"text": "please stop my account", "label": "freeze_account"}
+{"text": "can you do a coin flip for me ai", "label": "flip_coin"}
+{"text": "i need to know how busy denny's is at 6 am", "label": "how_busy"}
+{"text": "tell me which wifi network you are connected to right now", "label": "out_of_scope"}
+{"text": "can you get paired to my phone right away", "label": "sync_device"}
+{"text": "restart my newspaper delivery for monday", "label": "out_of_scope"}
+{"text": "i need hot dogs added to my shopping list please", "label": "shopping_list_update"}
+{"text": "can you tell me how much gas is in my tank", "label": "gas"}
+{"text": "alter the pin on my savings account to be 1234", "label": "pin_change"}
+{"text": "how do i order some more checks for my usaa account", "label": "order_checks"}
+{"text": "what is chase bank's routing number", "label": "routing"}
+{"text": "quieter please", "label": "change_volume"}
+{"text": "go ahead and hold a conference room for friday at 11 am, please", "label": "schedule_meeting"}
+{"text": "did i mark the mechanic's appointment on my calendar", "label": "calendar"}
+{"text": "are shots required before traveling to china", "label": "vaccines"}
+{"text": "what's the location where i am", "label": "current_location"}
+{"text": "i need to redeem my visa points", "label": "redeem_rewards"}
+{"text": "what date is it tomorrow", "label": "date"}
+{"text": "find out for me when my car is next due for an oil change", "label": "oil_change_when"}
+{"text": "is new york in mountain timezone", "label": "timezone"}
+{"text": "how long does it take to cook meal of tuscan", "label": "cook_time"}
+{"text": "do i need to get any shots before i travel to spain", "label": "vaccines"}
+{"text": "what amount is my income", "label": "income"}
+{"text": "what does anachronistic mean", "label": "definition"}
+{"text": "i would like to hear the reminders that i listed on my things to remember list, please", "label": "reminder"}
+{"text": "should i call a car maintenance", "label": "schedule_maintenance"}
+{"text": "tell me how to roll over my 401k", "label": "rollover_401k"}
+{"text": "play the next one", "label": "next_song"}
+{"text": "look up recipe time for this", "label": "cook_time"}
+{"text": "how much has microsoft's stock changed over the last year", "label": "out_of_scope"}
+{"text": "maybe it is", "label": "maybe"}
+{"text": "set a reminder for when the turkey is finished cooking", "label": "reminder_update"}
+{"text": "how many dvds do i currently have on file", "label": "out_of_scope"}
+{"text": "do i need a visa to go to colombia", "label": "international_visa"}
+{"text": "what is the information on this song", "label": "what_song"}
+{"text": "is there a vaccine for ebola", "label": "out_of_scope"}
+{"text": "how many people suffer from mental illness", "label": "out_of_scope"}
+{"text": "what's the typical wait time for mr joes pizza", "label": "how_busy"}
+{"text": "what date do i get paid", "label": "payday"}
+{"text": "later", "label": "goodbye"}
+{"text": "i bought 6 shirts at $499 each what was my total expenditure for them", "label": "calculator"}
+{"text": "i want to rollover my 401k", "label": "rollover_401k"}
+{"text": "how much is due for my water bill", "label": "bill_balance"}
+{"text": "find out where i am on the map", "label": "current_location"}
+{"text": "create emergency phone numbers list", "label": "out_of_scope"}
+{"text": "please play that song that goes, \"starships were meant to fly", "label": "play_music"}
+{"text": "what is the fee for a cash advance", "label": "out_of_scope"}
+{"text": "what is the miles per gallon", "label": "mpg"}
+{"text": "what is money used for", "label": "out_of_scope"}
+{"text": "share location with david", "label": "share_location"}
+{"text": "volume 4 set", "label": "change_volume"}
+{"text": "stop, just stop", "label": "cancel"}
+{"text": "my auto tires need to be checked out so where can i get an appointment", "label": "schedule_maintenance"}
+{"text": "i need a reminder to give the dog his medicine at ten tonight", "label": "reminder_update"}
+{"text": "\"i\"m headed out to lax and going to phl for a low price of $120 this weekend on the 12th", "label": "book_flight"}
+{"text": "i wish to know my debit card's rewards balance", "label": "rewards_balance"}
+{"text": "my bank of america visa platinum was swiped from my belongings", "label": "report_lost_card"}
+{"text": "i need to convert kilos to pounds", "label": "measurement_conversion"}
+{"text": "remove grocery shopping from todo list", "label": "todo_list_update"}
+{"text": "set an alarm for me", "label": "alarm"}
+{"text": "can i swap chili for sloppy joe mix in the recipe", "label": "ingredient_substitution"}
+{"text": "how many more miles can i drive on my current tank", "label": "gas"}
+{"text": "is it alright to switch applesauce for oil", "label": "ingredient_substitution"}
+{"text": "how many bags can i carry-on", "label": "carry_on"}
+{"text": "could you set the alarm", "label": "alarm"}
+{"text": "do i have a meeting with paul today", "label": "meeting_schedule"}
+{"text": "do you have any monkey jokes", "label": "tell_joke"}
+{"text": "is my computer free from viruses", "label": "out_of_scope"}
+{"text": "how much vacation time have i earned", "label": "pto_balance"}
+{"text": "hello there, good morning", "label": "greeting"}
+{"text": "give me restaurant reccomendations", "label": "restaurant_suggestion"}
+{"text": "what is my to-do list like today", "label": "todo_list"}
+{"text": "what are the best places to get shrimp in chicago", "label": "restaurant_suggestion"}
+{"text": "can you cancel that request, please", "label": "cancel"}
+{"text": "set an alarm for 6 am tomorrow", "label": "alarm"}
+{"text": "do you have any pets", "label": "do_you_have_pets"}
+{"text": "what things are you able to help me with", "label": "what_can_i_ask_you"}
+{"text": "please let's speak in spanish", "label": "change_language"}
+{"text": "what is your preferred name", "label": "what_is_your_name"}
+{"text": "renew gym membership", "label": "out_of_scope"}
+{"text": "who makes milky way bars", "label": "out_of_scope"}
+{"text": "how busy is cheesecake factory right now", "label": "how_busy"}
+{"text": "i'd like to hire a wedding planner and need help finding one", "label": "out_of_scope"}
+{"text": "what do i do if i need my w2 for my my taxes", "label": "w2"}
+{"text": "denver's timezone is what", "label": "timezone"}
+{"text": "i need a routing number", "label": "routing"}
+{"text": "look for me a table at carl's cabin for twelve at eight", "label": "restaurant_reservation"}
+{"text": "please add laundry to the chores", "label": "todo_list_update"}
+{"text": "walk me through the process of scheduling a meeting", "label": "schedule_meeting"}
+{"text": "how do i unlock my bank account", "label": "account_blocked"}
+{"text": "i want a fun fact about london", "label": "fun_fact"}
+{"text": "what are the best personal finance practices", "label": "out_of_scope"}
+{"text": "set an alarm for 5am", "label": "alarm"}
+{"text": "where do i see what interest my mortgage has", "label": "interest_rate"}
+{"text": "siri, book a car rental to the poconos today right now", "label": "car_rental"}
+{"text": "regards", "label": "goodbye"}
+{"text": "track my order", "label": "order_status"}
+{"text": "what are some good games for my android phone", "label": "out_of_scope"}
+{"text": "how much longer before the card is mailed to me", "label": "replacement_card_duration"}
+{"text": "my list of reminders contains what", "label": "reminder"}
+{"text": "i need the nutrition facts for ramen", "label": "nutrition_info"}
+{"text": "what is the protocol for getting new insurance", "label": "insurance_change"}
+{"text": "find directions to the sunshine car wash from my house", "label": "out_of_scope"}
+{"text": "when will george rr martin publish the next game of thrones book", "label": "out_of_scope"}
+{"text": "it could go either way", "label": "maybe"}
+{"text": "has my mastercard application gone through yet", "label": "application_status"}
+{"text": "do i need a us visa for cuba", "label": "international_visa"}
+{"text": "when is the next day we have off", "label": "next_holiday"}
+{"text": "what do i wear on my feet when it rains", "label": "out_of_scope"}
+{"text": "what’s the time in new york", "label": "time"}
+{"text": "i am traveling to paris soon and would like some suggestions of what to do and see", "label": "travel_suggestion"}
+{"text": "what's on my todo list", "label": "todo_list"}
+{"text": "which company has gone up the most today", "label": "out_of_scope"}
+{"text": "play the next song please", "label": "next_song"}
+{"text": "define antebellum", "label": "definition"}
+{"text": "put together a list of instructions for me on how to change the oil in my car", "label": "oil_change_how"}
+{"text": "tell me the time in california", "label": "time"}
+{"text": "what is the total number of calories in this pizza", "label": "calories"}
+{"text": "going to work, will there be traffic", "label": "traffic"}
+{"text": "i want my phone to be disconnected from you", "label": "sync_device"}
+{"text": "i want you to change to the male voice", "label": "change_accent"}
+{"text": "can you adjust the speed of your voice", "label": "change_speed"}
+{"text": "i am looking for a suit for work", "label": "out_of_scope"}
+{"text": "how do i order some more checks for my bank of america account", "label": "order_checks"}
+{"text": "how can i improve my golf swing", "label": "out_of_scope"}
+{"text": "what is the routing number for pnc", "label": "routing"}
+{"text": "give me my credit rating", "label": "credit_score"}
+{"text": "does my vacation have approval", "label": "pto_request_status"}
+{"text": "could you tell me how to direct deposit my check from work into nations bank", "label": "direct_deposit"}
+{"text": "i need to hire a grass treatment specialist", "label": "out_of_scope"}
+{"text": "have i recently had an oil change", "label": "last_maintenance"}
+{"text": "please can we speak in dutch", "label": "change_language"}
+{"text": "do you own the mineral rights to gold nuggets you find in your back yard", "label": "out_of_scope"}
+{"text": "detail a list of possible job openings in the miami public school system", "label": "out_of_scope"}
+{"text": "please give me the approximate amount of time i will need to go from jfk international airport to penn station", "label": "distance"}
+{"text": "\"which is the best way to improve the credit score", "label": "improve_credit_score"}
+{"text": "zip the back of the brides maid dress", "label": "out_of_scope"}
+{"text": "is anything being newscasted about the threat of famine in chadu", "label": "out_of_scope"}
+{"text": "is anything on my calendar for june 22nd", "label": "calendar"}
+{"text": "what's the first romantic movie ever made", "label": "out_of_scope"}
+{"text": "what are all the things on my reminder list", "label": "reminder"}
+{"text": "set up a reminder so i don't forget the baby shower this weekend", "label": "reminder_update"}
+{"text": "should i get a travel visa if i want to go to guyana", "label": "international_visa"}
+{"text": "which stocks have lost the least today", "label": "out_of_scope"}
+{"text": "why is there a delay on my checking account", "label": "account_blocked"}
+{"text": "you know me by what right now", "label": "user_name"}
+{"text": "call up instructables website and find article on bike assembly", "label": "out_of_scope"}
+{"text": "how soon does my credit card expire", "label": "expiration_date"}
+{"text": "look up local repair shops that work on vacuum cleaners", "label": "out_of_scope"}
+{"text": "start over using factory setting", "label": "reset_settings"}
+{"text": "what is the lowest amount i can pay for my medical bill", "label": "min_payment"}
+{"text": "how can i control where microsoft word inserts a page break", "label": "out_of_scope"}
+{"text": "can i plug in my electronics there like normal", "label": "plug_type"}
+{"text": "i need to cancel my reservation after all", "label": "cancel_reservation"}
+{"text": "did the manager approve my vacation yet", "label": "pto_request_status"}
+{"text": "place an order for my whole shopping list", "label": "order"}
+{"text": "next song, please!", "label": "next_song"}
+{"text": "what do i have planned for 3/5", "label": "calendar"}
+{"text": "when can i expect my paycheck", "label": "payday"}
+{"text": "how do i use my microwaves defrost", "label": "out_of_scope"}
+{"text": "what person is the heaviest ever recorded", "label": "out_of_scope"}
+{"text": "can you tell me how to get gum out of my rug", "label": "out_of_scope"}
+{"text": "what is harry's real name", "label": "out_of_scope"}
+{"text": "i want the interest rate for my checking account", "label": "interest_rate"}
+{"text": "what time does my ex-boss leave the office", "label": "out_of_scope"}
+{"text": "i would like to change the name on my first hawaiian bank account", "label": "pin_change"}
+{"text": "what sorts of tasks can you do", "label": "what_can_i_ask_you"}
+{"text": "change to the female voice", "label": "change_accent"}
+{"text": "revert to factory settings", "label": "reset_settings"}
+{"text": "give me a fun fact about koala", "label": "fun_fact"}
+{"text": "is it possible to reserve a table at white castle", "label": "accept_reservations"}
+{"text": "what is my checking account number", "label": "out_of_scope"}
+{"text": "my credit score stinks but i don't know how to improve it", "label": "improve_credit_score"}
+{"text": "what's the safest pet to be around toddlers", "label": "out_of_scope"}
+{"text": "explain to me the process of evaporation", "label": "out_of_scope"}
+{"text": "what type of gas should i use", "label": "gas_type"}
+{"text": "how much do i have in my savings account", "label": "balance"}
+{"text": "current location please", "label": "current_location"}
+{"text": "please track my order", "label": "order_status"}
+{"text": "can i get a sear's appliance repairman", "label": "out_of_scope"}
+{"text": "do i have calendar events on march 19th", "label": "calendar"}
+{"text": "how do you spell aaron", "label": "spelling"}
+{"text": "how much of my pto is gone", "label": "pto_used"}
+{"text": "how old is the oldest person that is in the guiness book of world records", "label": "out_of_scope"}
+{"text": "tell me how to apply for a new credit card", "label": "new_card"}
+{"text": "is it safe to go to north korea", "label": "travel_alert"}
+{"text": "how can i get a limit increase on my discover card", "label": "credit_limit_change"}
+{"text": "what's the apr on my credit card", "label": "apr"}
+{"text": "this song i'm listening to would be great on my commute playlist", "label": "update_playlist"}
+{"text": "what's the date", "label": "date"}
+{"text": "look up the email address of the local police", "label": "out_of_scope"}
+{"text": "i need you to tell me the meaning of life", "label": "meaning_of_life"}
+{"text": "find out how i can best clip my dog's nails", "label": "out_of_scope"}
+{"text": "please take all my money out of my checking account and close the account", "label": "out_of_scope"}
+{"text": "did i stick to my dinner budget", "label": "spending_history"}
+{"text": "reserve a table at tropicana for 5 people under the name martins for 8pm", "label": "restaurant_reservation"}
+{"text": "do you know when i'll receive my next paycheck", "label": "payday"}
+{"text": "what day it today", "label": "date"}
+{"text": "tell me where i am", "label": "current_location"}
+{"text": "i need to know the price of my car payment and insurance please", "label": "bill_balance"}
+{"text": "let me hear my slow songs", "label": "play_music"}
+{"text": "what's the average time to boston when riding a bus", "label": "distance"}
+{"text": "make an immediate transfer of ten thousand from money market to checking", "label": "transfer"}
+{"text": "text jean and tell him to call work", "label": "text"}
+{"text": "what are the travel conditions for haiti", "label": "travel_alert"}
+{"text": "just flip a coin", "label": "flip_coin"}
+{"text": "give me a list of ingredients for making pasta", "label": "ingredients_list"}
+{"text": "i want a cancellation of the dinner reservation for phillips at bernardin's", "label": "cancel_reservation"}
+{"text": "i am needing to know what some of your hobbies are", "label": "what_are_your_hobbies"}
+{"text": "why is my luggage not here", "label": "lost_luggage"}
+{"text": "give me examples of what to ask you", "label": "what_can_i_ask_you"}
+{"text": "send davis a text i'll be there in a few", "label": "text"}
+{"text": "what is the reason humans even exist", "label": "meaning_of_life"}
+{"text": "my name is going to be sherlock", "label": "change_user_name"}
+{"text": "find travel alerts for haiti", "label": "travel_alert"}
+{"text": "does my card ending in 1234, or any of my cards, expire soon", "label": "expiration_date"}
+{"text": "show video of hair styling tips", "label": "out_of_scope"}
+{"text": "what's the definition of luminescent", "label": "definition"}
+{"text": "what are the lowest prices of bottled water at costco", "label": "out_of_scope"}
+{"text": "affirmative", "label": "yes"}
+{"text": "what does epicurean mean", "label": "definition"}
+{"text": "how many rewards points do i have on my rewards points i have on my mastercard", "label": "rewards_balance"}
+{"text": "tell me what the point of life is", "label": "meaning_of_life"}
+{"text": "do you know when my next check is coming", "label": "payday"}
+{"text": "what would you suggest for japanese", "label": "meal_suggestion"}
+{"text": "i need a delivery tracked", "label": "order_status"}
+{"text": "confirm my reservation for joe at hoss's", "label": "confirm_reservation"}
+{"text": "read the phone number for mom in my phone contacts", "label": "out_of_scope"}
+{"text": "how do you prepare omelet", "label": "recipe"}
+{"text": "is flight dl123 delayed", "label": "flight_status"}
+{"text": "are you actually a person", "label": "are_you_a_bot"}
+{"text": "tell me how many days i took off", "label": "pto_used"}
+{"text": "i'd like to request a vacation", "label": "pto_request"}
+{"text": "say again please", "label": "repeat"}
+{"text": "what's my name on file", "label": "user_name"}
+{"text": "you have what types or kinds of pets", "label": "do_you_have_pets"}
+{"text": "is my luggage lost", "label": "lost_luggage"}
+{"text": "how do you spell \"montpelier", "label": "spelling"}
+{"text": "i need to know when my water bill is due", "label": "bill_due"}
+{"text": "please book me a place to stay in phoenix from the 5th to the 9th of march", "label": "book_hotel"}
+{"text": "would you freeze my bank account", "label": "freeze_account"}
+{"text": "i have to pay my water bill but need help doing it", "label": "pay_bill"}
+{"text": "please tell me if i still have a reservation at acero for susie", "label": "confirm_reservation"}
+{"text": "how many minutes will it take to get to the empire state building in manhattan", "label": "distance"}
+{"text": "please get connected to my phone", "label": "sync_device"}
+{"text": "i have a bogus transaction from amazon on my account", "label": "report_fraud"}
+{"text": "where is the nearest arco gas station to macdonalds", "label": "directions"}
+{"text": "will you remove the dinner with june on saturday the 4th at 7pm from my calendar", "label": "calendar_update"}
+{"text": "where is the colosseum", "label": "out_of_scope"}
+{"text": "i need to know status of my day off request", "label": "pto_request_status"}
+{"text": "how many transactions do i have on flower shops from last wednesday between 2pm and 7pm", "label": "transactions"}
+{"text": "i'd like to just confirm all of the reminders currently on my list of reminders, please", "label": "reminder"}
+{"text": "can i speak spanish to you hombre", "label": "change_language"}
+{"text": "who's your boss", "label": "who_do_you_work_for"}
+{"text": "would you please switch to the male voice", "label": "change_accent"}
+{"text": "show me a tabulation of reviews for lcd tv's on amazon", "label": "out_of_scope"}
+{"text": "can we speak in german", "label": "change_language"}
+{"text": "how long to be seated at carrabas", "label": "how_busy"}
+{"text": "please book another boat for this weekends trip", "label": "out_of_scope"}
+{"text": "i need your help to find a good reviewed hotel in washington", "label": "book_hotel"}
+{"text": "hello, how's your day", "label": "greeting"}
+{"text": "i'd like to confirm the josh reservation at moe's", "label": "confirm_reservation"}
+{"text": "i need to call sal", "label": "make_call"}
+{"text": "can you tell me the s&p average", "label": "out_of_scope"}
+{"text": "how do you say fast in spanish", "label": "translate"}
+{"text": "access my checking account and update my pin to 1234", "label": "pin_change"}
+{"text": "send a text that says hi to abby", "label": "text"}
+{"text": "how does measurement slugs convert to measurement lb", "label": "measurement_conversion"}
+{"text": "what's the name you use for me", "label": "user_name"}
+{"text": "what sort of health benefits do i have", "label": "insurance"}
+{"text": "may i increase my credit limit by 500 dollars", "label": "credit_limit_change"}
+{"text": "for this design, what company did it", "label": "who_made_you"}
+{"text": "will i require a plug converter when i visit kenya", "label": "plug_type"}
+{"text": "when was my lawn last mowed", "label": "out_of_scope"}
+{"text": "i can't use my card because it’s messed up", "label": "damaged_card"}
+{"text": "start the timer", "label": "timer"}
+{"text": "yes, ai, that is correct", "label": "yes"}
+{"text": "my name", "label": "user_name"}
+{"text": "what bands are touring in my city this week", "label": "out_of_scope"}
+{"text": "can you talk more slowly", "label": "change_speed"}
+{"text": "i'm too drunk to drive and need an uber home", "label": "uber"}
+{"text": "i'm afraid my luggage has gone missing", "label": "lost_luggage"}
+{"text": "how would i change from centimeters to inches", "label": "measurement_conversion"}
+{"text": "how do you say your name", "label": "what_is_your_name"}
+{"text": "ai pick up the dice, then drop it", "label": "roll_dice"}
+{"text": "what's the nutrition info for a cucumber", "label": "nutrition_info"}
+{"text": "take toilet paper off my shopping list", "label": "shopping_list_update"}
+{"text": "please assist me in looking for my phone", "label": "find_phone"}
+{"text": "what month is my card expired in", "label": "expiration_date"}
+{"text": "if i use my discover card in cuba are there transaction fees", "label": "international_fees"}
+{"text": "add my wife as an authorized user to checking account 20905432", "label": "out_of_scope"}
+{"text": "do you mind if i ask how old you are", "label": "how_old_are_you"}
+{"text": "my tires are how low on air", "label": "tire_pressure"}
+{"text": "do you know any jokes", "label": "tell_joke"}
+{"text": "ai is a helpful item to have in my home, thank you", "label": "thank_you"}
+{"text": "when is the expiration month for my card", "label": "expiration_date"}
+{"text": "roll a 9 sided dice", "label": "roll_dice"}
+{"text": "i was trying to use my card to get food at publix but it got declined", "label": "card_declined"}
+{"text": "sure", "label": "yes"}
+{"text": "pay my electric bill for me", "label": "pay_bill"}
+{"text": "does it take long to get to yankee stadium in the bronx", "label": "distance"}
+{"text": "what's the calorie content of chicken nuggets", "label": "calories"}
+{"text": "i am itching to travel but don't know where to go", "label": "travel_suggestion"}
+{"text": "what should i take for nausea", "label": "out_of_scope"}
+{"text": "what's the exhange rate between mxn and gbp", "label": "exchange_rate"}
+{"text": "can you find me a reputable hotel in honolulu", "label": "book_hotel"}
+{"text": "tell me my routing number at my bank, community trust", "label": "routing"}
+{"text": "please tell me what subjects you like", "label": "what_can_i_ask_you"}
+{"text": "will using a discover card in rome cause transaction fees", "label": "international_fees"}
+{"text": "is travel to monterrey safe now", "label": "travel_alert"}
+{"text": "i agree", "label": "yes"}
+{"text": "what is the lowest amount i can pay for my hospital bill", "label": "min_payment"}
+{"text": "where is my order now", "label": "order_status"}
+{"text": "please check up on my son's homework", "label": "out_of_scope"}
+{"text": "which gas type goes into this car", "label": "gas_type"}
+{"text": "what's the average rent of apartments in my city", "label": "out_of_scope"}
+{"text": "what's at movies", "label": "out_of_scope"}
+{"text": "how can i keep my credit score from falling", "label": "improve_credit_score"}
+{"text": "when was my last visit to the car shop", "label": "last_maintenance"}
+{"text": "meeting rooms open between one and three pm", "label": "schedule_meeting"}
+{"text": "what does a flashing yellow light mean", "label": "out_of_scope"}
+{"text": "add this to my rock playlist", "label": "update_playlist"}
+{"text": "was the god osiris a titan or an old god", "label": "out_of_scope"}
+{"text": "can you cancel that request", "label": "cancel"}
+{"text": "what is my card's apr rate", "label": "apr"}
+{"text": "i want to know fun facts about koala bears", "label": "fun_fact"}
+{"text": "find me an uber to the liberty bell", "label": "uber"}
+{"text": "what is amount of time it takes to get a new credit card i lost mine recently", "label": "replacement_card_duration"}
+{"text": "i would like information on the meaning of life", "label": "meaning_of_life"}
+{"text": "what is the time is central time zone", "label": "time"}
+{"text": "i'd like for this person to know my location", "label": "share_location"}
+{"text": "who set up the numbers for it", "label": "timer"}
+{"text": "adjust settings back to original factory settings immediately", "label": "reset_settings"}
+{"text": "how long does it take the irs to issue a tax refund", "label": "out_of_scope"}
+{"text": "would you repeat what you said earlier", "label": "repeat"}
+{"text": "has there been any times when lebron james was arrested", "label": "out_of_scope"}
+{"text": "is the breakfast place full in the mornings", "label": "how_busy"}
+{"text": "i would like it if you would turn the bedroom lights on low until i'm finished reading", "label": "smart_home"}
+{"text": "book me a flight to jackson, mississippi from austin texas on american airlines", "label": "book_flight"}
+{"text": "what is the status of the order i placed with you yesterday", "label": "order_status"}
+{"text": "remove laundry from my to do list", "label": "todo_list_update"}
+{"text": "how do i set the time on my tag heuer", "label": "out_of_scope"}
+{"text": "give me a list of places that serve the best wings in charlotte", "label": "restaurant_suggestion"}
+{"text": "what's the word for trees in norway", "label": "translate"}
+{"text": "can i move some money between my two accounts", "label": "transfer"}
+{"text": "what are the nutrition facts for carrots", "label": "nutrition_info"}
+{"text": "how far am i from orlando", "label": "distance"}
+{"text": "please remove current settings and go back to factory settings now", "label": "reset_settings"}
+{"text": "i need to check my rewards for my credit card", "label": "rewards_balance"}
+{"text": "if i want to go to x, do i need a travel visa", "label": "international_visa"}
+{"text": "can you calculate the square root of 172", "label": "calculator"}
+{"text": "define discontent", "label": "definition"}
+{"text": "what's up with my american airline flight will it be on time", "label": "flight_status"}
+{"text": "is my routing number on my account page", "label": "routing"}
+{"text": "open map and pin point my location", "label": "current_location"}
+{"text": "is there meaning to life", "label": "meaning_of_life"}
+{"text": "what kind of things to you like to outside of work", "label": "what_are_your_hobbies"}
+{"text": "should i go to a car maintenance", "label": "schedule_maintenance"}
+{"text": "have you seen the remote", "label": "out_of_scope"}
+{"text": "setting up direct deposit", "label": "direct_deposit"}
+{"text": "i have used how much pto so far", "label": "pto_used"}
+{"text": "i want directions to phoenix", "label": "directions"}
+{"text": "text katy and tell her i love her", "label": "text"}
+{"text": "unsure", "label": "maybe"}
+{"text": "i would like to hear something funny", "label": "tell_joke"}
+{"text": "throw a coin in the air", "label": "flip_coin"}
+{"text": "can you tell me my bank balance", "label": "balance"}
+{"text": "please start whisper mode", "label": "whisper_mode"}
+{"text": "tell me the items in my shopping list", "label": "shopping_list"}
+{"text": "instruct a list of all the brands of cereal manufactured by kelloggs", "label": "out_of_scope"}
+{"text": "the table should be reserved at 8pm at tropicana using martins name and it should be for 5 people", "label": "restaurant_reservation"}
+{"text": "what's the apr on my savings account", "label": "interest_rate"}
+{"text": "what are my benefits on the insurance", "label": "insurance"}
+{"text": "how healthy is blueberrys", "label": "nutrition_info"}
+{"text": "my tires need how much more air in them", "label": "tire_pressure"}
+{"text": "may you say that again", "label": "repeat"}
+{"text": "i sat on my credit card and broke it in half and need it replaced", "label": "damaged_card"}
+{"text": "can i use skim milk instead of 2% in the recipe", "label": "ingredient_substitution"}
+{"text": "is my apr rate good", "label": "apr"}
+{"text": "find out what gentlemen are wearing to weddings these days", "label": "out_of_scope"}
+{"text": "please start calling me bob", "label": "change_user_name"}
+{"text": "the car you are driving uses what kind of gas", "label": "gas_type"}
+{"text": "what's a good way of backing out of a parking spot", "label": "out_of_scope"}
+{"text": "how do you treat an iron skillet", "label": "out_of_scope"}
+{"text": "are there transaction fees in cuba for using my discover card", "label": "international_fees"}
+{"text": "thanks for trying", "label": "thank_you"}
+{"text": "is there more than one occult that a person can join", "label": "out_of_scope"}
+{"text": "how do i get started making homemade pizza dough", "label": "recipe"}
+{"text": "when is my car due for its next oil change", "label": "oil_change_when"}
+{"text": "how much sugar was in my urine this morning", "label": "out_of_scope"}
+{"text": "could you tell me what the weather is in austin", "label": "weather"}
+{"text": "does bill's house of chop suey accept reservations", "label": "accept_reservations"}
+{"text": "review my resume for spelling errors", "label": "out_of_scope"}
+{"text": "could i perhaps increase by credit limit by 500 dollars", "label": "credit_limit_change"}
+{"text": "my tires are filled enough or no", "label": "tire_pressure"}
+{"text": "which insurance plan to i have", "label": "insurance"}
+{"text": "i want to fly to atlanta for under 300 from pittsburgh", "label": "book_flight"}
+{"text": "which stocks gained the most today", "label": "out_of_scope"}
+{"text": "change settings to sound like a female", "label": "change_accent"}
+{"text": "give me some recommendations of good tourist attractions in montreal", "label": "travel_suggestion"}
+{"text": "why did i get rejected on my card", "label": "card_declined"}
+{"text": "heads, coin flip", "label": "flip_coin"}
+{"text": "tell me amazon's choice for a set of 4 dinner plates", "label": "out_of_scope"}
+{"text": "what is playing on the speaker at the moment", "label": "what_song"}
+{"text": "my bank needs to know about my traveling to georgia in europe", "label": "travel_notification"}
+{"text": "what is the calorie content in potatoes", "label": "calories"}
+{"text": "can you check my credit score for me", "label": "credit_score"}
+{"text": "speed up your talking", "label": "change_speed"}
+{"text": "can you find what my credit score is", "label": "credit_score"}
+{"text": "reserve table for 5 at red robin under the name sara at 3", "label": "restaurant_reservation"}
+{"text": "what do i take home", "label": "income"}
+{"text": "eleven madison park takes reservations right", "label": "accept_reservations"}
+{"text": "what is my car's mpg, please", "label": "mpg"}
+{"text": "what's the definition of unencumbered", "label": "definition"}
+{"text": "has the french laundry gotten good reviews lately", "label": "restaurant_reviews"}
+{"text": "i need to confirm the reservation for frank at chili's", "label": "confirm_reservation"}
+{"text": "cancel doctors appointment from my calendar", "label": "calendar_update"}
+{"text": "call me an uber please", "label": "uber"}
+{"text": "is garlic on my grocery list", "label": "shopping_list"}
+{"text": "can you help me understand why my card got declined", "label": "card_declined"}
+{"text": "use phone to call alexa", "label": "make_call"}
+{"text": "tell me if you are a human or are a computer", "label": "are_you_a_bot"}
+{"text": "what number of calories are in a pizza", "label": "calories"}
+{"text": "can you look up how i shoot a time lapse video on my iphone camera or is it even possible", "label": "out_of_scope"}
+{"text": "alexa, buy my grocery list", "label": "order"}
+{"text": "in tampa, i'd like to rent a sedan from 4/1 until 4/5", "label": "car_rental"}
+{"text": "how much is this years model of my car cost", "label": "out_of_scope"}
+{"text": "it is no", "label": "no"}
+{"text": "i have to make a phone call", "label": "make_call"}
+{"text": "give me the date of my last oil change", "label": "last_maintenance"}
+{"text": "may i have your name", "label": "what_is_your_name"}
+{"text": "yes, that's right", "label": "yes"}
+{"text": "when was the term \"zombie\" first used", "label": "out_of_scope"}
+{"text": "how do i order some more checks for my bank of the west account", "label": "order_checks"}
+{"text": "try to speak slowly", "label": "change_speed"}
+{"text": "in canadian dollars, what is $30", "label": "exchange_rate"}
+{"text": "how many calories does jumping up and down burn", "label": "out_of_scope"}
+{"text": "can i put in a pto request for september 1st to september 8th", "label": "pto_request"}
+{"text": "what do my pto days amount to", "label": "pto_balance"}
+{"text": "i need to know how you are doing today", "label": "greeting"}
+{"text": "i need to get a hotel room that is big enough for eleven people from march 10th to the 15th in phoenix", "label": "book_hotel"}
+{"text": "that's true", "label": "yes"}
+{"text": "where are you from originally", "label": "where_are_you_from"}
+{"text": "when does the jerky expire", "label": "food_last"}
+{"text": "can i start calling you fred", "label": "change_ai_name"}
+{"text": "which insurance plan am i enrolled in", "label": "insurance"}
+{"text": "where is your home planet", "label": "where_are_you_from"}
+{"text": "would you say i've spent too much money on chips as of late", "label": "spending_history"}
+{"text": "i have a card that needs replaced because my wine dumped wine on it", "label": "damaged_card"}
+{"text": "how many dollars have i spent on coffee this month", "label": "spending_history"}
+{"text": "fill up my water bottle for the gym", "label": "out_of_scope"}
+{"text": "i need to know the title of this song", "label": "what_song"}
+{"text": "when is the next time i'll receive a paycheck", "label": "payday"}
+{"text": "can you make the default language swedish", "label": "change_language"}
+{"text": "i need to know what the current apr is for my chase sapphire, please", "label": "apr"}
+{"text": "how much credit do i have on my discover card", "label": "credit_limit"}
+{"text": "what is the recommended interval to get my oil changed", "label": "oil_change_when"}
+{"text": "tell me how much energy i have consumed so far this year", "label": "out_of_scope"}
+{"text": "how much is my telephone bill this month", "label": "bill_balance"}
+{"text": "when is it cheapest to travel to hawaii", "label": "out_of_scope"}
+{"text": "where can i find when my car payment bill is due", "label": "bill_due"}
+{"text": "how long can i keep milk in the fridge", "label": "food_last"}
+{"text": "name the person or group that programmed you", "label": "who_made_you"}
+{"text": "what's the wait period until the next day off", "label": "next_holiday"}
+{"text": "i really want to know my todo list again thanks", "label": "todo_list"}
+{"text": "can you give me some stress management tips", "label": "out_of_scope"}
+{"text": "can you please convert $30 usd to canadian dollars", "label": "exchange_rate"}
+{"text": "what marvel movie did mark ruffalo first appear in", "label": "out_of_scope"}
+{"text": "please send my location to rob and mary", "label": "share_location"}
+{"text": "can you go to the next song", "label": "next_song"}
+{"text": "look up some christmas songs for me", "label": "out_of_scope"}
+{"text": "your speech slower it", "label": "change_speed"}
+{"text": "louder please", "label": "change_volume"}
+{"text": "what is 400 times 2", "label": "calculator"}
+{"text": "is anything on my grocery list on sale today", "label": "out_of_scope"}
+{"text": "alert my bank of my travel to dubai for the dates april 14th through april 22nd", "label": "travel_notification"}
+{"text": "how do i find the interest rate for my checking account", "label": "interest_rate"}
+{"text": "how many days later is it okay to eat curry that was in the fridge", "label": "food_last"}
+{"text": "how old will you be", "label": "how_old_are_you"}
+{"text": "i saw suspicious activity on my bank account", "label": "report_fraud"}
+{"text": "is there traffic on the way to work", "label": "traffic"}
+{"text": "bank options direct deposit", "label": "direct_deposit"}
+{"text": "please give me the time in tanzania at this moment", "label": "time"}
+{"text": "thank you ever so much for that!", "label": "thank_you"}
+{"text": "i need a flight for under 300 from pittsburgh to atlanta", "label": "book_flight"}
+{"text": "can you tell me the time zone for la", "label": "timezone"}
+{"text": "how many places in dallas can i rent a car", "label": "car_rental"}
+{"text": "what is the cost of four double a batteries", "label": "out_of_scope"}
+{"text": "give me some ideas of how to avoid my credit score lowering", "label": "improve_credit_score"}
+{"text": "can you tell me how to set up direct deposit", "label": "direct_deposit"}
+{"text": "will peas work instead of carrots", "label": "ingredient_substitution"}
+{"text": "i need to increase credit limit for my chase card", "label": "credit_limit_change"}
+{"text": "would it be okay to change your name to daphne", "label": "change_ai_name"}
+{"text": "how much do i pay the irs", "label": "taxes"}
+{"text": "can you speak quieter", "label": "change_volume"}
+{"text": "the temperature at ac is what", "label": "smart_home"}
+{"text": "what's my routing number", "label": "routing"}
+{"text": "organize my photos by date please", "label": "out_of_scope"}
+{"text": "please kindly inform my bank i'm going to be in canada from next week to two weeks after", "label": "travel_notification"}
+{"text": "how long does it take to get a divorce finalized", "label": "out_of_scope"}
+{"text": "why did a bunch of christians go off murdering muslims in the middle ages", "label": "out_of_scope"}
+{"text": "i will be traveling to lima alert my bank", "label": "travel_notification"}
+{"text": "after how much time is it still safe to drink milk that is in the fridge", "label": "food_last"}
+{"text": "can you freeze my bank account", "label": "freeze_account"}
+{"text": "vacation request please", "label": "pto_request"}
+{"text": "i need to know where the hospital closest to me is", "label": "directions"}
+{"text": "how do i redeem my visa points", "label": "redeem_rewards"}
+{"text": "your date of birth", "label": "how_old_are_you"}
+{"text": "how do i set up my direct deposit", "label": "direct_deposit"}
+{"text": "what kind of glue is used for gluing pipes together", "label": "out_of_scope"}
+{"text": "time my next run at the boston marathon", "label": "out_of_scope"}
+{"text": "i need a thai food suggestion", "label": "meal_suggestion"}
+{"text": "what did trump do todayu", "label": "out_of_scope"}
+{"text": "is there any meetings from 5 to 6 pm", "label": "meeting_schedule"}
+{"text": "how full is the gas tank", "label": "gas"}
+{"text": "what timezone do they use in arizona", "label": "timezone"}
+{"text": "how would you say fly in italian", "label": "translate"}
+{"text": "tell me where i can get the cheapest tennis balls on the internet", "label": "out_of_scope"}
+{"text": "who is it that you work for", "label": "who_do_you_work_for"}
+{"text": "forward the text i just got from henry to giselle", "label": "out_of_scope"}
+{"text": "are you doing alright", "label": "greeting"}
+{"text": "what is the current time in dallas", "label": "time"}
+{"text": "what's the spending limit on my lloyds card", "label": "credit_limit"}
+{"text": "please set an alarm", "label": "alarm"}
+{"text": "no, that is incorrect", "label": "no"}
+{"text": "give me an energy usage breakdown for march", "label": "out_of_scope"}
+{"text": "take dishes off the to do list", "label": "todo_list_update"}
+{"text": "which kinds of pets do you have", "label": "do_you_have_pets"}
+{"text": "so far how much pto have i used", "label": "pto_used"}
+{"text": "i'd like to start calling you jake", "label": "change_ai_name"}
+{"text": "what are the reviews like for l'auberge aubergine", "label": "restaurant_reviews"}
+{"text": "how many millimeters are in 21 centimeters", "label": "measurement_conversion"}
+{"text": "what gas does this car use", "label": "gas_type"}
+{"text": "what the numerical number inside my bank accounts", "label": "balance"}
+{"text": "look up how much my state taxes are", "label": "taxes"}
+{"text": "lost report card, need new one", "label": "report_lost_card"}
+{"text": "what is the nature of the big bang theory", "label": "out_of_scope"}
+{"text": "who do i contact about updating my insurance", "label": "insurance_change"}
+{"text": "how long does it take for a credit card to be reissued and mailed to me", "label": "replacement_card_duration"}
+{"text": "look up the operating hours of my local park on weekends", "label": "out_of_scope"}
+{"text": "how do you describe yourself: as a computer or a human", "label": "are_you_a_bot"}
+{"text": "what interest rate is bofi giving me on my cd", "label": "interest_rate"}
+{"text": "can you disconnect yourself from my phone", "label": "sync_device"}
+{"text": "thanks for the reply", "label": "thank_you"}
+{"text": "how long until my paycheck shows up", "label": "payday"}
+{"text": "turn on the tv on channel 6", "label": "smart_home"}
+{"text": "please tell me my todo list", "label": "todo_list"}
+{"text": "the tv turn it on", "label": "smart_home"}
+{"text": "\"where is improve the credit score", "label": "improve_credit_score"}
+{"text": "how many vacation days are remaining on my time", "label": "pto_balance"}
+{"text": "how long should i boil eggs", "label": "cook_time"}
+{"text": "can you tell me what happened to han solo in episode 4", "label": "out_of_scope"}
+{"text": "how is the weather", "label": "weather"}
+{"text": "can i swap applesauce for oil", "label": "ingredient_substitution"}
+{"text": "turn up the volume", "label": "change_volume"}
+{"text": "what is my car's mpg", "label": "mpg"}
+{"text": "how many stars does babbo have", "label": "restaurant_reviews"}
+{"text": "i need eggs; add them to my shopping list", "label": "shopping_list_update"}
+{"text": "could you create a new avatar for me", "label": "out_of_scope"}
+{"text": "am i due for an oil change yet", "label": "oil_change_when"}
+{"text": "what do i need to do to get that tax form thing from my job", "label": "w2"}
+{"text": "can you change the oil, with what and how", "label": "oil_change_how"}
+{"text": "please tell me the status of the government shutdown", "label": "out_of_scope"}
+{"text": "let me know where jim is right now", "label": "out_of_scope"}
+{"text": "bye bye then", "label": "goodbye"}
+{"text": "what's the proper way to spell \"helicopter", "label": "spelling"}
+{"text": "what's your date of birth", "label": "how_old_are_you"}
+{"text": "what time is my meeting with design team scheduled for", "label": "meeting_schedule"}
+{"text": "can you detect where i placed my wallet", "label": "out_of_scope"}
+{"text": "are there travel alerts for the us", "label": "travel_alert"}
+{"text": "what do you think my name is", "label": "user_name"}
+{"text": "whats the total of my taxes", "label": "taxes"}
+{"text": "look up pitcher stats on jake rooney", "label": "out_of_scope"}
+{"text": "my account needs to be frozen", "label": "freeze_account"}
+{"text": "should i take my car to a maintenance", "label": "schedule_maintenance"}
+{"text": "start responding to joe", "label": "change_ai_name"}
+{"text": "deny incoming phone call", "label": "out_of_scope"}
+{"text": "is it too late to wear white", "label": "out_of_scope"}
+{"text": "can you order some ointment for me", "label": "out_of_scope"}
+{"text": "i want the male voice", "label": "change_accent"}
+{"text": "make a reminder to pay the mortgage", "label": "reminder_update"}
+{"text": "tell me something interesting about bees", "label": "fun_fact"}
+{"text": "where should i report a damaged card", "label": "damaged_card"}
+{"text": "i need to know what's on my shopping list", "label": "shopping_list"}
+{"text": "did i take my car to the mechanics recently", "label": "last_maintenance"}
+{"text": "how many carry ons can i take on a flight with southwestern to tampa", "label": "carry_on"}
+{"text": "where would i get my rewards for my master card", "label": "redeem_rewards"}
+{"text": "i don't remember buying this", "label": "report_fraud"}
+{"text": "i am hoping you can put a stop on my bank account", "label": "freeze_account"}
+{"text": "i got to know how long until the next day off", "label": "next_holiday"}
+{"text": "is a socket converter necessary if i'm travelling to london", "label": "plug_type"}
+{"text": "where are you coming from", "label": "where_are_you_from"}
+{"text": "in 5 days from today, what will the date be", "label": "date"}
+{"text": "what is the time frame for sending a customer who lost their credit card a new one", "label": "replacement_card_duration"}
+{"text": "what is dog in spanish", "label": "translate"}
+{"text": "what time did i put in my first load of laundry", "label": "out_of_scope"}
+{"text": "i would like to know how long a charge is suppose to last on my phone", "label": "out_of_scope"}
+{"text": "i need help locating my phone", "label": "find_phone"}
+{"text": "exactly what time is my meeting with robin scheduled for on", "label": "meeting_schedule"}
+{"text": "can you tell me what credit cards i have open", "label": "out_of_scope"}
+{"text": "remove wrestlemania from my calendar for may 7th", "label": "calendar_update"}
+{"text": "what are some fun local experiences in canada", "label": "travel_suggestion"}
+{"text": "what is the time for a tire change", "label": "tire_change"}
+{"text": "what is the cashback rate for my credit card", "label": "out_of_scope"}
+{"text": "who created the world in greek mythology", "label": "out_of_scope"}
+{"text": "how much does it cost to get two jackets dry cleaned", "label": "out_of_scope"}
+{"text": "my online bill has some items that i didn't purchase from penneys", "label": "report_fraud"}
+{"text": "can i make a transfer between my accounts", "label": "transfer"}
+{"text": "why does us bank have a hold on my account", "label": "account_blocked"}
+{"text": "who assembled you", "label": "who_made_you"}
+{"text": "what things are on my shopping list today", "label": "shopping_list"}
+{"text": "what kind of hobbies does the ai have", "label": "what_are_your_hobbies"}
+{"text": "i need a recipe for chili", "label": "recipe"}
+{"text": "where is the nearest marijuana dispensary to kentucky fried chicken", "label": "directions"}
+{"text": "alexa, buy a new television", "label": "order"}
+{"text": "change audio settings to the whisper option", "label": "whisper_mode"}
+{"text": "how to you spend your free time", "label": "what_are_your_hobbies"}
+{"text": "please cancel the last input", "label": "cancel"}
+{"text": "how much do i have in my bank accounts", "label": "balance"}
+{"text": "what is needed to cook lasagna", "label": "ingredients_list"}
+{"text": "that isn't right", "label": "no"}
+{"text": "how long is the wait at fridays", "label": "how_busy"}
+{"text": "will you make sure ann and scott know my location", "label": "share_location"}
+{"text": "tell me my water bill please", "label": "bill_balance"}
+{"text": "many thank", "label": "thank_you"}
+{"text": "can i get some more checkbooks sent to me", "label": "order_checks"}
+{"text": "today is the day i should pay my electric bill", "label": "pay_bill"}
+{"text": "i am currently located in what town", "label": "current_location"}
+{"text": "i want to know the status of my credit card application", "label": "application_status"}
+{"text": "about how much did i spend recently", "label": "spending_history"}
+{"text": "what is the last transaction on my visa card", "label": "transactions"}
+{"text": "what is the carry-on policy for flights on jetblue", "label": "carry_on"}
+{"text": "i want you to play the next song", "label": "next_song"}
+{"text": "what's the most practiced form of mma in the world", "label": "out_of_scope"}
+{"text": "what stores are in the local mall", "label": "out_of_scope"}
+{"text": "i want some suggestions for tourist activities in dublin", "label": "travel_suggestion"}
+{"text": "find out what the maximum memory size is that i can buy in a dvd", "label": "out_of_scope"}
+{"text": "do you take your orders from me", "label": "who_do_you_work_for"}
+{"text": "what is the current weather like", "label": "weather"}
+{"text": "i need to set an alarm", "label": "alarm"}
+{"text": "pay my con edison bill using my capital one account", "label": "pay_bill"}
+{"text": "what is 48 multiplied by 4 divided by 2", "label": "calculator"}
+{"text": "what do i do to get a visa card", "label": "new_card"}
+{"text": "make the lights darker", "label": "smart_home"}
+{"text": "how much pto is gone", "label": "pto_used"}
+{"text": "do you know why my card got declined", "label": "card_declined"}
+{"text": "not sure to be honest", "label": "maybe"}
+{"text": "what is my credit card spending limit", "label": "credit_limit"}
+{"text": "is there enough air in my tires", "label": "tire_pressure"}
+{"text": "can you add this song to my country music playlist", "label": "update_playlist"}
+{"text": "what is the carry-on policy for flights on delta airlines", "label": "carry_on"}
+{"text": "from where did you originate", "label": "where_are_you_from"}
+{"text": "roll a six sided die for me and tell me the result", "label": "roll_dice"}
+{"text": "do i need a visa for south korea", "label": "international_visa"}
+{"text": "before i embark on a trip to europe should i get more shots", "label": "vaccines"}
+{"text": "what's the blue book value of my car", "label": "out_of_scope"}
+{"text": "can you switch to the male voice", "label": "change_accent"}
+{"text": "please tell me how to go about reporting a lost card", "label": "report_lost_card"}
+{"text": "tell me a joke about the subject of sailing", "label": "tell_joke"}
+{"text": "how old will you be this year", "label": "how_old_are_you"}
+{"text": "how healthy is a cheeseburger", "label": "nutrition_info"}
+{"text": "what kind of electrical outlet does that country use", "label": "plug_type"}
+{"text": "on feb 3rd i changed my tires are they still good", "label": "tire_change"}
+{"text": "tell me the full name of my health plan", "label": "insurance"}
+{"text": "how much damage did the last earthquake here do", "label": "out_of_scope"}
+{"text": "can you tell me what gas this car takes", "label": "gas_type"}
+{"text": "how would you rate the airport i am traveling to", "label": "out_of_scope"}
+{"text": "does my checking account have a pin number", "label": "pin_change"}
+{"text": "i need $360 transfered from savings to checking account", "label": "transfer"}
+{"text": "are there any new job postings in my area in the last hour for jobs on craigslist", "label": "out_of_scope"}
+{"text": "how do i request a vacation", "label": "pto_request"}
+{"text": "get me directions to phoenix", "label": "directions"}
+{"text": "can you text mary and tell her she is amazing", "label": "text"}
+{"text": "i want to find a new car under $25000", "label": "out_of_scope"}
+{"text": "are there restrictions for carrying lighters in my backpack on a plane", "label": "carry_on"}
+{"text": "any idea as to if taco bell takes reservations", "label": "accept_reservations"}
+{"text": "show me the new york times most popular book list for this week", "label": "out_of_scope"}
+{"text": "i wish to cancel my reservation for fred at red robin", "label": "cancel_reservation"}
+{"text": "you can vacuuming of my todo list", "label": "todo_list_update"}
+{"text": "please say it one more time", "label": "repeat"}
+{"text": "what is the government department that regulates emissions", "label": "out_of_scope"}
+{"text": "what should i do if i need to report my card lost", "label": "report_lost_card"}
+{"text": "can a samurai sword deflect a bullet", "label": "out_of_scope"}
+{"text": "please reserve a meeting room for 1:00 pm on tuesday", "label": "schedule_meeting"}
+{"text": "can you explain to me how i might boost my credit score", "label": "improve_credit_score"}
+{"text": "i want you to call me bailey", "label": "change_user_name"}
+{"text": "what are the amount of vacation days i have", "label": "pto_balance"}
+{"text": "did the supreme court nominee get approvedu", "label": "out_of_scope"}
+{"text": "how do i go about cooking a 10lb turkey", "label": "recipe"}
+{"text": "what are the steps to change my insurance policy", "label": "insurance_change"}
+{"text": "how can i locate my credit score", "label": "credit_score"}
+{"text": "tell me the ingredients for making tom yum", "label": "ingredients_list"}
+{"text": "what are the transaction fees associated with my discover card if i am in rome", "label": "international_fees"}
+{"text": "hello there", "label": "greeting"}
+{"text": "what do i call you, ai", "label": "what_is_your_name"}
+{"text": "if i'm in portland can i still use my card without getting charged extra", "label": "international_fees"}
+{"text": "set a timer to go off in 1 hour", "label": "timer"}
+{"text": "what are the weather conditions like in seattle", "label": "weather"}
+{"text": "thanks for that answer", "label": "thank_you"}
+{"text": "roll a die please", "label": "roll_dice"}
+{"text": "search my contacts for the auto repair place", "label": "out_of_scope"}
+{"text": "i do not actually need my reservation anymore", "label": "cancel_reservation"}
+{"text": "help me get w-2 form", "label": "w2"}
+{"text": "what's the current time", "label": "time"}
+{"text": "can you tell me the correct spelling of liaison", "label": "spelling"}
+{"text": "speak in german", "label": "change_language"}
+{"text": "how is my vacation looking", "label": "pto_request_status"}
+{"text": "how many keys does a xylophone have", "label": "out_of_scope"}
+{"text": "bake time for brownies", "label": "cook_time"}
+{"text": "can you speak louder", "label": "change_volume"}
+{"text": "please make sure the alarm is set", "label": "alarm"}
+{"text": "i need a direct deposit", "label": "direct_deposit"}
+{"text": "how many points do i have on my visa", "label": "rewards_balance"}
+{"text": "how do i locate the due date for my bug bill", "label": "bill_due"}
+{"text": "what's the cost to have a business card printed", "label": "out_of_scope"}
+{"text": "what is the shipping status of my replacement card", "label": "replacement_card_duration"}
+{"text": "find me articles on appropriate wedding attire", "label": "out_of_scope"}
+{"text": "look up articles on squealing brakes for ford f-150's", "label": "out_of_scope"}
+{"text": "use martins name to reserve a table at tropicana for 5 people at 8pm", "label": "restaurant_reservation"}
+{"text": "what is appropriate to spend on a bouquet of flowers for mother's day", "label": "out_of_scope"}
+{"text": "i want to know the status of my vacation request", "label": "pto_request_status"}
+{"text": "can i increase the credit limit on my travel rewards card", "label": "credit_limit_change"}
+{"text": "i cannot use my card cuz it's damaged", "label": "damaged_card"}
+{"text": "check to see how many miles are on my car", "label": "out_of_scope"}
+{"text": "can you order some more eggs for me since i just ran out", "label": "order"}
+{"text": "can you monitor my package's progress", "label": "order_status"}
+{"text": "can you locate the television remote", "label": "out_of_scope"}
+{"text": "let me know the date tomorrow", "label": "date"}
+{"text": "can you add eggs to my shopping list", "label": "shopping_list_update"}
+{"text": "double the speaking speed please", "label": "change_speed"}
+{"text": "help me add this song to my country music playlist", "label": "update_playlist"}
+{"text": "please alert my bank i'm traveling to europe between april 1st and 5th", "label": "travel_notification"}
+{"text": "would you understand me if i speak to you in navajo", "label": "change_language"}
+{"text": "make a 10 minute timer", "label": "timer"}
+{"text": "i want to make something from ethiopia for dinner", "label": "meal_suggestion"}
+{"text": "please unsync from my phone right now", "label": "sync_device"}
+{"text": "what is the largest transaction i have made on video games this month", "label": "transactions"}
+{"text": "should i apply for a visa if i am traveling to mexico", "label": "international_visa"}
+{"text": "where should i go for food tonight", "label": "restaurant_suggestion"}
+{"text": "how many ounces are in 4 pounds", "label": "measurement_conversion"}
+{"text": "can you tell me the score of the heat game", "label": "out_of_scope"}
+{"text": "travel alert in cuba", "label": "travel_alert"}
+{"text": "give me some feedback about the pasta at piada please", "label": "restaurant_reviews"}
+{"text": "what did you just say", "label": "repeat"}
+{"text": "review chapter 6 with my son and verify his math homework answers", "label": "out_of_scope"}
+{"text": "what is the timezone for houston", "label": "timezone"}
+{"text": "ai, call me deb", "label": "change_user_name"}
+{"text": "what are yahoo's top stories right now", "label": "out_of_scope"}
+{"text": "what is my payment going to be", "label": "income"}
+{"text": "what kind of things do i have to do today", "label": "todo_list"}
+{"text": "tell me who your maker was", "label": "who_made_you"}
+{"text": "how do i make lasagna", "label": "recipe"}
+{"text": "this process needs to stop", "label": "cancel"}
+{"text": "i wanna know how many points have i earned with my credit card", "label": "rewards_balance"}
+{"text": "tell me what my federal taxes amount to", "label": "taxes"}
+{"text": "my electric bill should be paid today", "label": "pay_bill"}
+{"text": "what company do you work for", "label": "who_do_you_work_for"}
+{"text": "what is the name of the person who made you", "label": "who_made_you"}
+{"text": "can you look at what the oldest age is someone can enlist in the army", "label": "out_of_scope"}
+{"text": "this song needs to be added to my country music playlist", "label": "update_playlist"}
+{"text": "what were my last 10 charges on my credit card", "label": "transactions"}
+{"text": "what can i call you", "label": "what_is_your_name"}
+{"text": "check to see why us bank placed a hold on my account", "label": "account_blocked"}
+{"text": "tell me what to make for dinner", "label": "meal_suggestion"}
+{"text": "when are we off work next", "label": "next_holiday"}
+{"text": "tell me some trivia about sweat", "label": "fun_fact"}
+{"text": "add 45 to 87 plus 54 plus 43 plus 22", "label": "calculator"}
+{"text": "erase all events on friday from my calendar", "label": "calendar_update"}
+{"text": "how many dollars is 20 yen worth", "label": "exchange_rate"}
+{"text": "when is my electricity due date", "label": "bill_due"}
+{"text": "do you know if i can make reservations at bj's", "label": "accept_reservations"}
+{"text": "what's the power consumption of my fridge", "label": "out_of_scope"}
+{"text": "can i use my points to pay my credit card", "label": "redeem_rewards"}
+{"text": "if you were traveling to indonesia, as i am, would you have your shots updated before your visit", "label": "vaccines"}
+{"text": "i need to know the answer to 10000 multiplied by 44", "label": "calculator"}
+{"text": "what time is it in california", "label": "time"}
+{"text": "what's a good italian meal", "label": "meal_suggestion"}
+{"text": "when will i know if my visa card application was approved", "label": "application_status"}
+{"text": "what's the status of my virgin airlines flight", "label": "flight_status"}
+{"text": "contact uber and have them pick me up", "label": "uber"}
+{"text": "when is next month's cable bill due", "label": "bill_due"}
+{"text": "i want a step by step explanation of how to change the oil in my car", "label": "oil_change_how"}
+{"text": "great talk, thanks", "label": "goodbye"}
+{"text": "is grocery shopping on my reminders list", "label": "reminder"}
+{"text": "can you look at when the next iphone is due out", "label": "out_of_scope"}
+{"text": "change audio to whisper mode", "label": "whisper_mode"}
+{"text": "are there any problems with my bank account", "label": "account_blocked"}
+{"text": "give me step by step instructions for changing my oil", "label": "oil_change_how"}
+{"text": "give me the pressure for the tires on my car", "label": "tire_pressure"}
+{"text": "are you real", "label": "are_you_a_bot"}
+{"text": "check the start time of the meeting scheduled for today", "label": "meeting_schedule"}
+{"text": "tell me the expiration date for my visa card", "label": "expiration_date"}
+{"text": "i need a w2 form from", "label": "w2"}
+{"text": "what do i currently have on my shopping list", "label": "shopping_list"}
+{"text": "please flip a coin, i choose heads!", "label": "flip_coin"}
+{"text": "ai roll the dice", "label": "roll_dice"}
+{"text": "i really need you to find me a hotel with good reviews in phoenix", "label": "book_hotel"}
+{"text": "find out where parking is close to the stadium", "label": "out_of_scope"}
+{"text": "i will rollover my 401k", "label": "rollover_401k"}
+{"text": "what plug type is used internationally", "label": "plug_type"}
+{"text": "charge my internet bill to the corporate account", "label": "pay_bill"}
+{"text": "have a good day, bye", "label": "goodbye"}
+{"text": "are there transaction fees using my discover if i'm in cuba", "label": "international_fees"}
+{"text": "please play music by acdc", "label": "play_music"}
+{"text": "delete all calendar entries on march 3", "label": "calendar_update"}
+{"text": "are more shots needed to travel to argentina", "label": "vaccines"}
+{"text": "let me know how long until the next day off", "label": "next_holiday"}
+{"text": "can applebees take reservations", "label": "accept_reservations"}
+{"text": "can you play music by led zepplin", "label": "play_music"}
+{"text": "can i fly with my razors or are there restrictions", "label": "carry_on"}
+{"text": "i think this transaction is bogus", "label": "report_fraud"}
+{"text": "please send my location to kevin and also to lucy", "label": "share_location"}
+{"text": "what do i need to make authentic kimchi", "label": "ingredients_list"}
+{"text": "what is the official language of romania", "label": "out_of_scope"}
+{"text": "can you tell me britain's timezone", "label": "timezone"}
+{"text": "this charge is bs", "label": "report_fraud"}
+{"text": "add laundry detergent to the list", "label": "shopping_list_update"}
+{"text": "tell me the minimum i can pay on my utilities bill", "label": "min_payment"}
+{"text": "i need to know what song this is that we're listening to", "label": "what_song"}
+{"text": "how about lets start calling you juliette", "label": "change_ai_name"}
+{"text": "no, you are wrong", "label": "no"}
+{"text": "how do they filter pollutants out of bottled water", "label": "out_of_scope"}
+{"text": "program my new robot to bring me snacks", "label": "out_of_scope"}
+{"text": "what is the procedure for signing up for a new allstate plan", "label": "insurance_change"}
+{"text": "put milk on my shopping list", "label": "shopping_list_update"}
+{"text": "go to upcoming song", "label": "next_song"}
+{"text": "please tell me how curiosity is spelled", "label": "spelling"}
+{"text": "how do you repel a bear when you're out on a hike", "label": "out_of_scope"}
+{"text": "i would like to know the next holiday", "label": "next_holiday"}
+{"text": "what instructions do i need to bake a cake from scratch", "label": "recipe"}
+{"text": "i must rollover my 401k", "label": "rollover_401k"}
+{"text": "does cielo have good reviews", "label": "restaurant_reviews"}
+{"text": "don't be connected to my phone anymore", "label": "sync_device"}
+{"text": "i'm going to need a coupe car in sedona from 5/1 until 5/4", "label": "car_rental"}
+{"text": "what length of time is safe for consuming leftover meatloaf stored in the fridge", "label": "food_last"}
+{"text": "is flight dl123 going to arrive on time", "label": "flight_status"}
+{"text": "schedule a flight from pittsburgh to arizona on delta", "label": "book_flight"}
+{"text": "whisper mode must be left", "label": "whisper_mode"}
+{"text": "i need to add a person to my bank account", "label": "out_of_scope"}
+{"text": "reserve a meeting room for friday, 5pm", "label": "schedule_meeting"}
+{"text": "indian cuisine suits me and i'd like a meal suggestion, please", "label": "meal_suggestion"}
+{"text": "i could not buy food using my card when i was in vietnam", "label": "card_declined"}
+{"text": "what amount of pto days do i have left", "label": "pto_balance"}
+{"text": "can i increase the credit limit on my discover card", "label": "credit_limit_change"}
+{"text": "please flip a coin for me ai", "label": "flip_coin"}
+{"text": "i would like you to repeat it", "label": "repeat"}
+{"text": "whens my insurance due and how much does it cost", "label": "bill_balance"}
+{"text": "i'm out of milk so you will order me some more", "label": "order"}
+{"text": "what's the calorie content of french fries", "label": "calories"}
+{"text": "can you let michael and julie know my location", "label": "share_location"}
+{"text": "can a robot really travel back in time", "label": "out_of_scope"}
+{"text": "i really need to jump start my car", "label": "jump_start"}
+{"text": "i want to know how to go about getting a new credit card", "label": "new_card"}
+{"text": "tell me what this song is called", "label": "what_song"}
+{"text": "can i apply here for a new card", "label": "new_card"}
+{"text": "get me a flight from barcelona to paris from jet blue", "label": "book_flight"}
+{"text": "which element on the periodic table is k", "label": "out_of_scope"}
+{"text": "tell me status of my day off request", "label": "pto_request_status"}
+{"text": "how could i get into the guiness book of world records", "label": "out_of_scope"}
+{"text": "tell me my to-do list", "label": "todo_list"}
+{"text": "timezone in salt lake city", "label": "timezone"}
+{"text": "what was my recent transaction", "label": "transactions"}
+{"text": "how bad is traffic at 9:00 going to detroit", "label": "traffic"}
+{"text": "how do i get rid of sore throat at home", "label": "out_of_scope"}
+{"text": "how do you spell \"exactly", "label": "spelling"}
+{"text": "no, that is wrong", "label": "no"}
+{"text": "how do i jump start my car", "label": "jump_start"}
+{"text": "which vaccines will i need for cuba", "label": "vaccines"}
+{"text": "what is the best reviewed laptop available on the market", "label": "out_of_scope"}
+{"text": "what exactly is my pin", "label": "pin_change"}
+{"text": "ignore the previous command", "label": "cancel"}
+{"text": "is \"cleaning the bathroom\" an item on my todo list", "label": "todo_list"}
+{"text": "what should you be called", "label": "what_is_your_name"}
+{"text": "i wanna know the carry-on rules for the flight i have", "label": "carry_on"}
+{"text": "i need to know all my spending transactions", "label": "transactions"}
+{"text": "i've lost my phone somewhere", "label": "find_phone"}
+{"text": "i want to know my reminders", "label": "reminder"}
+{"text": "how much dough do i have in my bank accounts", "label": "balance"}
+{"text": "i want a hotel in phoenix near chase field from january 4th to the 8th", "label": "book_hotel"}
+{"text": "can you tell me when my tires have to be changed", "label": "tire_change"}
+{"text": "can you please say that again", "label": "repeat"}
+{"text": "how long until my water bill is due", "label": "bill_due"}
+{"text": "describe to me how i can learn to make small talk", "label": "out_of_scope"}
+{"text": "electrical plugs used in that country", "label": "plug_type"}
+{"text": "i would like to know what you can help with", "label": "what_can_i_ask_you"}
+{"text": "tell me when today's meeting is supposed to happen", "label": "meeting_schedule"}
+{"text": "what is the timeframe for getting my tires changed", "label": "tire_change"}
+{"text": "i heard i can transfer my 401k, but don't know how, do you", "label": "rollover_401k"}
+{"text": "how would i say i am lost if i were japanese", "label": "translate"}
+{"text": "what kinds of hobbies do you have", "label": "what_are_your_hobbies"}
+{"text": "i would like to change my insurance policy", "label": "insurance_change"}
+{"text": "what is the amount of time to keep milk refrigerated", "label": "food_last"}
+{"text": "remind me of the items on my list of things to remember", "label": "reminder"}
+{"text": "can you cancel improv class from my calendar for may 7th", "label": "calendar_update"}
+{"text": "transfer $100 from my checking to saving account", "label": "transfer"}
+{"text": "what pets do you have", "label": "do_you_have_pets"}
+{"text": "how would i replace my oil and what sort of oil should i use", "label": "oil_change_how"}
+{"text": "i am a bit panicked because my luggage seems to have gone missing", "label": "lost_luggage"}
+{"text": "i want to switch to a new insurance plan", "label": "insurance_change"}
+{"text": "how many homeless people are there", "label": "out_of_scope"}
+{"text": "when does my card expire, the one ending in 1234", "label": "expiration_date"}
+{"text": "when will tofu expire if i keep it in the freezer", "label": "food_last"}
+{"text": "suggest some things for me to do while i am in los angeles", "label": "travel_suggestion"}
+{"text": "can you tell me the process for obtaining a copy of my w2 for my taxes", "label": "w2"}
+{"text": "on the way to work is there traffic", "label": "traffic"}
+{"text": "i'd say no", "label": "no"}
+{"text": "how long will i be on the bus if i rid it to seattle", "label": "distance"}
+{"text": "i spilled wine on my credit card and now its all mushy and needs to be replaced", "label": "damaged_card"}
+{"text": "i need an appointment for someone to check out my check engine light being on", "label": "schedule_maintenance"}
+{"text": "how can i up my credit score", "label": "improve_credit_score"}
+{"text": "how much money am i earning", "label": "income"}
+{"text": "i want to shop using credit card points", "label": "redeem_rewards"}
+{"text": "where would i find my luggage", "label": "lost_luggage"}
+{"text": "what's the right way to spell \"emolument", "label": "spelling"}
+{"text": "how much do i earn", "label": "income"}
+{"text": "can i edit my insurance policy", "label": "insurance_change"}
+{"text": "what's the best hand to have in texas hold em", "label": "out_of_scope"}
+{"text": "is milk one of the things i need to buy", "label": "shopping_list"}
+{"text": "whats the exchange rate for us dollars to british pounds", "label": "exchange_rate"}
+{"text": "i need some suggestions for dinner places tonight", "label": "restaurant_suggestion"}
+{"text": "what is 300 divided by 42", "label": "calculator"}
+{"text": "i want the light less bright please", "label": "smart_home"}
+{"text": "i would like to get a new credt card", "label": "new_card"}
+{"text": "what does it mean to join the occult", "label": "out_of_scope"}
+{"text": "find out the next available date and time i can go to get my oil changed please", "label": "schedule_maintenance"}
+{"text": "what name do you have for me", "label": "user_name"}
+{"text": "how come my chase account has a hold on it", "label": "account_blocked"}
+{"text": "how safe is it to consume the substance h2o", "label": "out_of_scope"}
+{"text": "could you be a person", "label": "are_you_a_bot"}
+{"text": "inform my bank i'm seeing italy", "label": "travel_notification"}
+{"text": "can you name the type of pets you have", "label": "do_you_have_pets"}
+{"text": "who teaches english near me", "label": "out_of_scope"}
+{"text": "i need you to cancel my reservation for smith at the williams diner", "label": "cancel_reservation"}
+{"text": "who do i need to contact to find out why my card got declined", "label": "card_declined"}
+{"text": "what is the minimum i can pay on my credit card bill", "label": "min_payment"}
+{"text": "what is the minimum amount i can pay on my gas bill", "label": "min_payment"}
+{"text": "when do i have to get the mmr", "label": "out_of_scope"}
+{"text": "what kinds of things are you familiar with", "label": "what_can_i_ask_you"}
+{"text": "i need a timer for 45 minutes", "label": "timer"}
+{"text": "when does this car need oil changes", "label": "oil_change_when"}
+{"text": "what veggies can i pair with mushrooms", "label": "out_of_scope"}
+{"text": "how does the etheric body operate", "label": "out_of_scope"}
+{"text": "state recent transaction", "label": "transactions"}
+{"text": "make a purchase of doritos", "label": "order"}
+{"text": "i need to lock my account right now!", "label": "freeze_account"}
+{"text": "what supplies do i need to clean my car", "label": "out_of_scope"}
+{"text": "yes is my answer", "label": "yes"}
+{"text": "how do i change the speed of your voice", "label": "change_speed"}
+{"text": "can you book me a tee time at cantigny at 2 pm on saturday", "label": "out_of_scope"}
+{"text": "i need to rent a car for may 11thto may 13th in chicago and i'd like a coupe", "label": "car_rental"}
+{"text": "see if you can find a good vegetable wash for me", "label": "out_of_scope"}
+{"text": "what type of questions can i ask you", "label": "what_can_i_ask_you"}
+{"text": "what could cause a hold on my savings account", "label": "account_blocked"}
+{"text": "what interest rate am i getting from nfcu", "label": "interest_rate"}
+{"text": "when is my meeting with jim scheduled for", "label": "meeting_schedule"}
+{"text": "make a reservation for 2 tonight at 7:00 at outback steakhouse", "label": "restaurant_reservation"}
+{"text": "there's a messed up transaction on my account from mcdonald's", "label": "report_fraud"}
+{"text": "find my cellphone for me!", "label": "find_phone"}
+{"text": "how is a vacation request done", "label": "pto_request"}
+{"text": "make a call for me to the vet", "label": "make_call"}
+{"text": "where can i have a black and white photo blown up to poster size", "label": "out_of_scope"}
+{"text": "tell me some trivia about dolphin", "label": "fun_fact"}
+{"text": "my tires should be changed when", "label": "tire_change"}
+{"text": "is there a spending limit", "label": "credit_limit"}
+{"text": "tell me some things to do in phoenix", "label": "travel_suggestion"}
+{"text": "what is the pressure of my tires", "label": "tire_pressure"}
+{"text": "please find today's most read stories from the new york times todayi", "label": "out_of_scope"}
+{"text": "what happened to my luggage", "label": "lost_luggage"}
+{"text": "how to change oil and what oil type", "label": "oil_change_how"}
+{"text": "am i in charge of you", "label": "who_do_you_work_for"}
+{"text": "is there a way to order checkbooks for a chase account", "label": "order_checks"}
+{"text": "could you send a text to bill saying no", "label": "text"}
+{"text": "add mopping to the to do list", "label": "todo_list_update"}
+{"text": "let me know the nearest gas station to glendale", "label": "directions"}
+{"text": "what's the current apr on my credit card", "label": "apr"}
+{"text": "can you roll an eight sided die and tell me what it comes up as", "label": "roll_dice"}
+{"text": "i want to hear something funny about politicsi", "label": "tell_joke"}
+{"text": "let's take a look at the weather", "label": "weather"}
+{"text": "tell me how much my state taxes amount to", "label": "taxes"}
+{"text": "when do my tires need changing after i replaced them last week", "label": "tire_change"}
+{"text": "my luggage appears to be lost", "label": "lost_luggage"}
+{"text": "what can i use to convert from centimeters to inches", "label": "measurement_conversion"}
+{"text": "could you tell me how old you are", "label": "how_old_are_you"}
+{"text": "restart your actions with the original settings you came with", "label": "reset_settings"}
+{"text": "how do i get to the train by foot", "label": "directions"}
+{"text": "do you know when our next day off is", "label": "next_holiday"}
+{"text": "can i purchase a vacation using this", "label": "pto_request"}
+{"text": "who do i need to contact to ask for a credit limit increase on my discover card", "label": "credit_limit_change"}
+{"text": "what is the minimum i can pay on my gas bill", "label": "min_payment"}
+{"text": "add color to the black and white photos", "label": "out_of_scope"}
+{"text": "do you know my state tax total", "label": "taxes"}
+{"text": "i need to to know how to report a lost card", "label": "report_lost_card"}
+{"text": "what is the weather like", "label": "weather"}
+{"text": "is there a cheaper rate with another carrier for my mobile", "label": "out_of_scope"}
+{"text": "what fuel do i put in this car", "label": "gas_type"}
+{"text": "how do i cash in my amex reward points", "label": "redeem_rewards"}
+{"text": "how much fast food have i bought recently", "label": "spending_history"}
+{"text": "can you complete an application for a new credit card for me", "label": "new_card"}
+{"text": "what are the nutrition facts for peanut butter", "label": "nutrition_info"}
+{"text": "what company designed this", "label": "who_made_you"}
+{"text": "would you consider someone else your boss", "label": "who_do_you_work_for"}
+{"text": "fill out the paperwork for tonys new daycare center", "label": "out_of_scope"}
+{"text": "am i able to order more checkbooks for my chase account", "label": "order_checks"}
+{"text": "how do i know when to get the tires changed on my car", "label": "tire_change"}
+{"text": "change the code of my savings account to be 1234", "label": "pin_change"}
+{"text": "what is the conversion of $30 in canadian dollars", "label": "exchange_rate"}
+{"text": "remind me of the address for my workplace please", "label": "out_of_scope"}
+{"text": "how much money did i spend this weekend", "label": "spending_history"}
+{"text": "how to fix walls", "label": "out_of_scope"}
+{"text": "i want you to connect to my handset", "label": "sync_device"}
+{"text": "do i have to put my mouth on theirs when doing cpr", "label": "out_of_scope"}
+{"text": "what are my benefits with this insurance", "label": "insurance"}
+{"text": "i would like to know the mpg of my car", "label": "mpg"}
+{"text": "show me a list of top rated airlines", "label": "out_of_scope"}
+{"text": "would i need a visa in taiwan", "label": "international_visa"}
+{"text": "start whisper mode", "label": "whisper_mode"}
+{"text": "does my carrier have coverage in europe", "label": "out_of_scope"}
+{"text": "i need to buy something, please", "label": "order"}
+{"text": "how do i report that i lost the card", "label": "report_lost_card"}
+{"text": "read text", "label": "out_of_scope"}
+{"text": "what do my visa points look like", "label": "rewards_balance"}
+{"text": "show me examples of cute eyeglass frames", "label": "out_of_scope"}
+{"text": "is the earth flat", "label": "out_of_scope"}
+{"text": "have i gone over my entertainment budget", "label": "spending_history"}
+{"text": "please turn on factory settings", "label": "reset_settings"}
+{"text": "send twelve dollars between cabelas and bank of london accounts, please", "label": "transfer"}
+{"text": "i wanna know who programmed you", "label": "who_made_you"}
+{"text": "could you find out if my bank charges transaction fees on my american card if use internationally", "label": "international_fees"}
+{"text": "could you set a timer", "label": "timer"}
+{"text": "i have to jump start my car", "label": "jump_start"}
+{"text": "whisper mode, please", "label": "whisper_mode"}
+{"text": "let's hear a joke from you please", "label": "tell_joke"}
+{"text": "pull up my electric bill, i want to pay it", "label": "pay_bill"}
+{"text": "i'm not completely certain", "label": "maybe"}
+{"text": "what do you think i'm called", "label": "user_name"}
+{"text": "i am unable to say", "label": "maybe"}
+{"text": "am i okay to take those vacation days", "label": "pto_request_status"}
+{"text": "are there vaccinations needed if i go there", "label": "vaccines"}
+{"text": "can i get some new checks i'm out of mine", "label": "order_checks"}
+{"text": "what are my hours this week at work", "label": "out_of_scope"}
+{"text": "is my replacement card due to arrive in the mail today", "label": "replacement_card_duration"}
+{"text": "can you tell me how long it will take to cook a lasagna", "label": "cook_time"}
+{"text": "does my shopping list have pop tarts", "label": "shopping_list"}
+{"text": "could you schedule a meeting room for 4:00 on thursday", "label": "schedule_meeting"}
+{"text": "pull up the songs under slow", "label": "play_music"}
+{"text": "modify my account pin to 1234 on my checking account", "label": "pin_change"}
+{"text": "where would the routing number for first utah be located", "label": "routing"}
+{"text": "are there any travel advisories for the us", "label": "travel_alert"}
+{"text": "clear my calendar for april 20th", "label": "calendar_update"}
+{"text": "when is boarding scheduled for my flight", "label": "flight_status"}
+{"text": "what oil should i use for an oil change and how do i do it", "label": "oil_change_how"}
+{"text": "it was great to speak with you", "label": "goodbye"}
+{"text": "is my car due for it's next oil change", "label": "oil_change_when"}
+{"text": "text mark and tell him to leave now", "label": "text"}
+{"text": "could you pull up the nsa website", "label": "out_of_scope"}
+{"text": "do sets of 25 set-ups each morning til you have completed your goal", "label": "out_of_scope"}
+{"text": "search information on how to apply foundation", "label": "out_of_scope"}
+{"text": "tell me the steps as to how to begin a career as a journalist", "label": "out_of_scope"}
+{"text": "i need some ideas for a mexican meal", "label": "meal_suggestion"}
+{"text": "i need a table for 3 at olive garden for 7", "label": "restaurant_reservation"}
+{"text": "add this song to my rock playlist", "label": "update_playlist"}
+{"text": "how many calories are in a burger", "label": "calories"}
+{"text": "i gotta know how many points i have gotten with my debit card", "label": "rewards_balance"}
+{"text": "show me some restaurants that have high reviews for eating out", "label": "restaurant_suggestion"}
+{"text": "i need you to call the phone company for me", "label": "make_call"}
+{"text": "what is the right way to say excuse me in spanish", "label": "translate"}
+{"text": "activate direct deposit to chase account", "label": "direct_deposit"}
+{"text": "is it possible to take an uber to burger king", "label": "uber"}
+{"text": "play the song called wreckless love", "label": "play_music"}
+{"text": "confirm the john reservation at applebee's", "label": "confirm_reservation"}
+{"text": "where were you processed", "label": "where_are_you_from"}
+{"text": "do they serve good tacos at the buffet", "label": "restaurant_reviews"}
+{"text": "look up which animal is represented in this year's chinese new year", "label": "out_of_scope"}
+{"text": "look up the top 3 selling post modern artists in the united states", "label": "out_of_scope"}
+{"text": "what kind of credit card apr do i get", "label": "apr"}
+{"text": "what's the best price on a gray xl ll bean men's parka", "label": "out_of_scope"}
+{"text": "is the review ned's have good", "label": "restaurant_reviews"}
+{"text": "let me know the credit card application status", "label": "application_status"}
+{"text": "is the wait more than an hour at the italian place", "label": "how_busy"}
+{"text": "right now, i need to know the meaning of life", "label": "meaning_of_life"}
+{"text": "your a bot aren't you", "label": "are_you_a_bot"}
+{"text": "stop all access to my account", "label": "freeze_account"}
+{"text": "my car needs a jump start; what do i need to do", "label": "jump_start"}
+{"text": "please tell me the types of pets you have", "label": "do_you_have_pets"}
+{"text": "do you know the price for my taxes in income", "label": "taxes"}
+{"text": "will it be ok to sub turkey for beef", "label": "ingredient_substitution"}
+{"text": "what do you like to do besides work", "label": "what_are_your_hobbies"}
+{"text": "share my location with this person", "label": "share_location"}
+{"text": "on the speaker what song is playing", "label": "what_song"}
+{"text": "show my position on the map", "label": "current_location"}
+{"text": "where can i satisfy my craving for french food in milwaukee", "label": "restaurant_suggestion"}
+{"text": "how's my gasoline how much do i have left", "label": "gas"}
+{"text": "i was trying to buy food at publix but my card got declined", "label": "card_declined"}
+{"text": "what is my current salary", "label": "income"}
+{"text": "i would like nutrition facts for spaghetti carbonara", "label": "nutrition_info"}
+{"text": "tell me my visa limit", "label": "credit_limit"}
+{"text": "check my checking balance", "label": "balance"}
+{"text": "what am i gonna need for sushi", "label": "ingredients_list"}
+{"text": "please set the temperature to 70 f", "label": "smart_home"}
+{"text": "google find out what health plan i am under", "label": "insurance"}
+{"text": "how is traffic nearest the ben franklin bridge philadelphia heading to the new jersey turnpike", "label": "traffic"}
+{"text": "when did i last take my car to the shop", "label": "last_maintenance"}
+{"text": "has my application for my visa card gone through", "label": "application_status"}
+{"text": "how much pto days do i have remaining", "label": "pto_balance"}
+{"text": "cancel my reservation for dinner this friday, please", "label": "cancel_reservation"}
+{"text": "what is the limit on my visa", "label": "credit_limit"}
+{"text": "where do i go for my credit score", "label": "credit_score"}
+{"text": "i want today's fun fact please", "label": "fun_fact"}
+{"text": "what's the average cooking time for cooking wings", "label": "cook_time"}
+{"text": "how do you unclog a toilet", "label": "out_of_scope"}
+{"text": "could you use the female voice", "label": "change_accent"}
+{"text": "when is boarding scheduled", "label": "flight_status"}
+{"text": "what is the city mpg on this car", "label": "mpg"}
+{"text": "leave whisper mode", "label": "whisper_mode"}
+{"text": "what's life mean to you", "label": "meaning_of_life"}
+{"text": "what is the phone number of the car rental place", "label": "car_rental"}
+{"text": "what is the median salary for someone with an engineering degree", "label": "out_of_scope"}
+{"text": "can you reset your factory settings", "label": "reset_settings"}
+{"text": "can you assist me to convert kilos to pounds", "label": "measurement_conversion"}
+{"text": "i don't need mowing the lawn on my to do list anymore", "label": "todo_list_update"}
+{"text": "whom do you work for", "label": "who_do_you_work_for"}
+{"text": "search up someone who plays in a movie", "label": "out_of_scope"}
+{"text": "how much time is left until we get there", "label": "distance"}
+{"text": "i wanna transfer my 401k", "label": "rollover_401k"}
+{"text": "can you look and see how many days off i have taken so far since january", "label": "pto_used"}
+{"text": "how much gas do i have here", "label": "gas"}
+{"text": "do you have cats or dogs or something else as a pet", "label": "do_you_have_pets"}
+{"text": "thanks for your help!", "label": "thank_you"}
+{"text": "put what i'm listening to on my workout playlist", "label": "update_playlist"}
+{"text": "where can i get my w2 from", "label": "w2"}
+{"text": "what is the safest model of airplane to fly in", "label": "out_of_scope"}
+{"text": "can i get reservations at applebees", "label": "accept_reservations"}
+{"text": "how much money am i making this year at work", "label": "income"}
+{"text": "tell me how you are doing", "label": "greeting"}
+{"text": "what steps should i take if i think my car battery is dead", "label": "jump_start"}
+{"text": "what type of gas do i use in this car", "label": "gas_type"}
+{"text": "can you check on what it would cost me to upgrade my iphone with t-mobile", "label": "out_of_scope"}
+{"text": "i need to rent an suv in charlestown for the first week in june who do you suggest", "label": "car_rental"}
+{"text": "give me a list of the top three landscaping companies nearby", "label": "out_of_scope"}
+{"text": "read my calendar for march 7th", "label": "calendar"}
+{"text": "what's the status of my jetblue flight", "label": "flight_status"}
+{"text": "which day is it now", "label": "date"}
+{"text": "which plug is used in japan", "label": "plug_type"}
+{"text": "what is the total number of days that i have taken off work since january", "label": "pto_used"}
+{"text": "be more quiet", "label": "change_volume"}
+{"text": "can you look up grocery coupons for me", "label": "out_of_scope"}
+{"text": "ignore call", "label": "out_of_scope"}
+{"text": "find out how many whales are currently in monterey bay", "label": "out_of_scope"}
+{"text": "i'd like to know what bitcoin means", "label": "definition"}
+{"text": "i'm afraid i don't know how to answer that", "label": "maybe"}
+{"text": "it was nice to chat", "label": "goodbye"}
+{"text": "is my oil change coming up soon", "label": "oil_change_when"}
+{"text": "i would like to make a call to sal", "label": "make_call"}
+{"text": "i want to use my credit rewards now", "label": "redeem_rewards"}
+{"text": "i'm looking for a flight from billings to cleveland on may 2 and a return on may 9", "label": "book_flight"}
+{"text": "tell me the current balance of my bank accounts", "label": "balance"}
+{"text": "look up the rate of exchange between pesos and usd", "label": "exchange_rate"}
+{"text": "where do i go to get that work tax form thing", "label": "w2"}
+{"text": "what ingredients are in tacos", "label": "ingredients_list"}
+{"text": "when's pay day for me", "label": "payday"}
+{"text": "set a reminder for me to let the plumber in tomorrow", "label": "reminder_update"}
+{"text": "can i deposit a check", "label": "out_of_scope"}
+{"text": "what is the title of this song", "label": "what_song"}
+{"text": "my card is damaged", "label": "damaged_card"}
+{"text": "must call my bank about my travel plans", "label": "travel_notification"}
+{"text": "i have to use the phone to make a call", "label": "make_call"}
+{"text": "play music by ludacris", "label": "play_music"}
+{"text": "address me as \"bailey", "label": "change_user_name"}
+{"text": "i need to know your age", "label": "how_old_are_you"}
+{"text": "what's my phone's location", "label": "find_phone"}
+{"text": "i'd like to start calling you friend", "label": "change_ai_name"}
+{"text": "i don't want to forget to call mom", "label": "reminder_update"}
+{"text": "i need to schedule meeting room for monday at 2:30 pm, please", "label": "schedule_meeting"}
+{"text": "what is the level of air pressure of my tires", "label": "tire_pressure"}
+{"text": "i need a hotel in phoenix near chase field from january 4th to the 8th", "label": "book_hotel"}
+{"text": "tell me later to call bill", "label": "reminder_update"}
+{"text": "can you please help me move $100 from my checking to saving account", "label": "transfer"}
+{"text": "how do you get a safe deposit box", "label": "out_of_scope"}
+{"text": "can you help me hunt for my missing cellphone", "label": "find_phone"}
+{"text": "i'd like to know the last time my car got looked at", "label": "last_maintenance"}
+{"text": "are there reservation for joe and will", "label": "confirm_reservation"}
+{"text": "what is the minimum i can pay on my heating bill", "label": "min_payment"}
+{"text": "is bowling on my calendar", "label": "calendar"}
+{"text": "at what age can someone get a card", "label": "out_of_scope"}
+{"text": "can you please tell me about the status of my credit card application", "label": "application_status"}
+{"text": "give me a coin toss result", "label": "flip_coin"}
+{"text": "what is the process for jump starting my car", "label": "jump_start"}
+{"text": "what movie is the line today is our independence day from", "label": "out_of_scope"}
+{"text": "what's the due date for my comcast bill", "label": "bill_due"}
+{"text": "roll five sided dice", "label": "roll_dice"}
+{"text": "sign me up for the slack employment forum", "label": "out_of_scope"}
+{"text": "who was the first person to discover cells", "label": "out_of_scope"}
+{"text": "i need to get four people to red lobster; can you order me an uber", "label": "uber"}
+{"text": "does bank of america give credit cards to people like me", "label": "new_card"}
+{"text": "can you check if my credit card application has been processed", "label": "application_status"}
+{"text": "may i suggest we go to the next song", "label": "next_song"}
+{"text": "what should i do to get my car jump started", "label": "jump_start"}
+{"text": "what do you engage in during your free time", "label": "what_are_your_hobbies"}
+{"text": "it is very much false", "label": "no"}
+{"text": "set a timer for 30 minutes", "label": "timer"}
+{"text": "tell me what the weather is looking like", "label": "weather"}
+{"text": "know any dad jokes", "label": "tell_joke"}
+{"text": "please confirm my reservation for bar les freres at 7", "label": "confirm_reservation"}
+{"text": "can you check my credit score", "label": "credit_score"}
+{"text": "show me ideas for hamburger", "label": "recipe"}
+{"text": "hey, how are you", "label": "greeting"}
+{"text": "help, i've lost my cellphone!", "label": "find_phone"}
+{"text": "is traffic good or bad at 9:00 on the way to detroit", "label": "traffic"}
+{"text": "what is the animal for this chinese new year", "label": "out_of_scope"}
+{"text": "how many days on holiday do i have", "label": "pto_balance"}
+{"text": "tell me my gas tank levels", "label": "gas"}
+{"text": "i cannot remember when i last took my car to the shop", "label": "last_maintenance"}
+{"text": "time to order and receive a new credit card", "label": "replacement_card_duration"}
+{"text": "i'd like to start calling you lover", "label": "change_ai_name"}
+{"text": "can you see how many calories are in cream of mushroom soup", "label": "calories"}
+{"text": "find engineering programs to apply to", "label": "out_of_scope"}
+{"text": "remind me what my weight loss goals are", "label": "out_of_scope"}
+{"text": "call me shane", "label": "change_user_name"}
+{"text": "mpg for this car please", "label": "mpg"}
+{"text": "i have to cancel my reservation after all, please", "label": "cancel_reservation"}

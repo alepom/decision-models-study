@@ -1,0 +1,37 @@
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  st/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=2.55cm, minimum height=1.05cm},
+  dmst/.style={st, fill=blue!12}, loc/.style={st, fill=orange!10}, msg/.style={st, fill=black!4},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=green!8, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, thick}, lab/.style={font=\scriptsize, text=black!70, align=center},
+  ttl/.style={font=\footnotesize\bfseries, anchor=west}
+]
+% distillazione
+\node[ttl] at (-0.2,1.15) {(a) Distillation without reference labels};
+\node[msg] (m1) at (1.2,0) {training messages\\ \emph{without} labels};
+\node[dmst, right=0.75cm of m1] (t1) {decision model\\ (Mammoth-1, names only)};
+\node[msg, right=0.75cm of t1] (l1) {teacher labels\\ (one per message)};
+\node[loc, right=0.75cm of l1] (s1) {local model trained\\ on teacher labels\\ (Qwen3.5-9B or 0.6B)};
+\draw[arr] (m1) -- (t1); \draw[arr] (t1) -- (l1); \draw[arr] (l1) -- (s1);
+\node[lab, below=0.12cm of s1] {serves every new message\\ locally};
+\node[lab, below=0.12cm of t1] {one paid call per\\ training message};
+
+% cascata
+\node[ttl] at (-0.2,-2.15) {(b) Cascade};
+\node[msg] (m2) at (1.2,-3.3) {new message};
+\node[loc, right=0.75cm of m2] (s2) {local model\\ (trained on the task)};
+\node[dec, right=0.55cm of s2] (d2) {top probability\\ $\geq t$?};
+\node[st, fill=orange!4, right=0.55cm of d2, yshift=0.75cm] (a2) {answer locally};
+\node[dmst, right=0.55cm of d2, yshift=-0.75cm] (b2) {ask the decision\\ model (Mammoth-1)};
+\draw[arr] (m2) -- (s2); \draw[arr] (s2) -- (d2);
+\draw[arr] (d2.north) |- node[lab, pos=0.25, left] {yes} (a2.west);
+\draw[arr] (d2.south) |- node[lab, pos=0.25, left] {no} (b2.west);
+\node[lab, below=0.15cm of b2] {$t$: the lowest threshold that matches\\ the decision model's accuracy on one half\\ of the test set, applied to the other half};
+\end{tikzpicture}
+\caption{The two combinations of route~1 and route~2 tested in this study. (a) A decision model labels the training messages once;
+a local model trained only on these labels then classifies new messages without API calls. (b) A local model answers when it is
+confident and passes the other messages to the decision model.}
+\label{fig:hybrid}
+\end{figure}

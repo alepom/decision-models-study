@@ -1,0 +1,13 @@
+system,setting,runs,macro_f1,acc_colloquial_short,acc_intent_correction,acc_lexical_distractor,acc_negation,acc_typo_pair,multi_any,multi_primary,review_ambiguous,review_inscope,review_oos,threshold,typo_consistency
+Gemini Decision 1,"zero-shot, D",1,0.7902,1.0,1.0,1.0,1.0,1.0,1.0,0.95,0.7778,0.2167,0.9,0.9362,1.0
+Gemini Decision 2,"zero-shot, D",1,0.7813,1.0,1.0,1.0,1.0,1.0,1.0,0.85,0.9444,0.2083,0.85,0.9036,1.0
+Mammoth-1,"zero-shot, D (v2 re-run)",1,0.7681,1.0,1.0,1.0,1.0,1.0,0.95,0.8,0.5556,0.3083,0.8,0.9329,1.0
+Elephant-1,"zero-shot, D (v2 re-run)",1,0.7884,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.8889,0.275,0.9,0.9885,1.0
+OpenAI Decisions,"zero-shot, D (v2 re-run)",1,0.805,1.0,1.0,1.0,1.0,1.0,1.0,0.95,0.8889,0.1417,0.9,0.88,1.0
+Jev,"zero-shot, D",1,0.7901,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7778,0.2333,0.75,1.0,1.0
+Qwen3.5-9B general decision,"zero-shot, N",1,0.7182,0.75,0.85,0.9,0.85,1.0,0.95,0.8,0.7222,0.4583,0.75,0.7551,1.0
+Qwen3.5-9B pointwise,"zero-shot, N",1,0.6106,0.65,0.6,0.7,0.8,0.95,0.4,0.15,0.8333,0.425,0.6,0.4077,0.9
+Qwen3.5-9B LoRA,"trained on Ottavo, k=20, expl.",3,0.698,0.8667,0.9667,0.9667,1.0,0.9833,0.95,0.4333,0.8519,0.1889,0.9167,0.9817,0.9667
+Qwen3.5-9B LoRA,"trained on Ottavo, full, expl.",3,0.7234,0.95,0.9667,0.9833,1.0,1.0,0.9667,0.45,0.9259,0.2083,0.95,0.9993,1.0
+Qwen3.5-9B LoRA,"trained on Ottavo, full, prot.",3,0.7397,0.9833,0.95,0.9833,1.0,1.0,0.9833,0.5667,0.8519,0.1639,0.9333,0.9993,1.0
+Qwen3.5-27B QLoRA,"trained on Ottavo, full, expl.",3,0.7264,0.95,0.9667,1.0,1.0,1.0,0.9833,0.4833,0.7407,0.1611,0.9833,0.9992,1.0

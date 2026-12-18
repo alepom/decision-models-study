@@ -32,8 +32,62 @@ MODELS = {
     # sulla T4 (niente bf16, pesi in fp32) il batch da 16 non entra: micro-batch 4 x accumulo 4 + gradient checkpointing
     "qwen1.7b": dict(id="Qwen/Qwen3-1.7B", lora=True, bs=16, lr_original=2e-4, nobf16_micro_bs=4, nobf16_grad_ckpt=True),
     "qwen8b": dict(id="Qwen/Qwen3-8B", lora=True, bs=8, lr_original=1e-4, bits4=True, grad_ckpt=True),
+    # v2 (GPU a noleggio, bf16): checkpoint multimodali ibridi senza testa di classificazione in transformers,
+    # quindi testa lineare propria sull'ultimo token del modello linguistico (lm_head=True)
+    "qwen3.5-9b": dict(id="Qwen/Qwen3.5-9B", lora=True, bs=16, lr_original=1e-4, lm_head=True),
+    "qwen3.5-27b": dict(id="Qwen/Qwen3.5-27B", lora=True, bs=8, lr_original=1e-4, bits4=True, grad_ckpt=True, lm_head=True),
 }
 MAX_LEN = 256
+
+
+class LMHeadClassifier:
+    """Modello linguistico (anche multimodale, usato solo come testo) + testa lineare sull'ultimo token non di padding.
+    Serve per i checkpoint che AutoModelForSequenceClassification non supporta (Qwen3.5). Padding a destra:
+    con l'attenzione causale (anche lineare) i token di padding non influenzano le posizioni precedenti."""
+
+    @staticmethod
+    def build(model_id, n_labels, dtype, kw):
+        import torch
+        from torch import nn
+        try:
+            from transformers import AutoModelForCausalLM
+            base = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, **kw)
+        except (ValueError, KeyError):
+            from transformers import AutoModelForMultimodalLM
+            base = AutoModelForMultimodalLM.from_pretrained(model_id, dtype=dtype, **kw)
+        hidden = base.config.get_text_config().hidden_size
+
+        class Wrapped(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.base = base
+                self.score = nn.Linear(hidden, n_labels, bias=False)
+
+            def forward(self, input_ids, attention_mask, **_):
+                kw2 = dict(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True, use_cache=False)
+                try:
+                    out = self.base(**kw2, logits_to_keep=1)  # evita di calcolare il vocabolario su tutti i token
+                except TypeError:
+                    out = self.base(**kw2)
+                h = out.hidden_states[-1]
+                last = attention_mask.sum(1) - 1
+                pooled = h[torch.arange(h.size(0), device=h.device), last]
+                from types import SimpleNamespace
+                return SimpleNamespace(logits=self.score(pooled.to(self.score.weight.dtype)))
+        return Wrapped()
+
+    @staticmethod
+    def lora_targets(model):
+        """Tutti i Linear del modello linguistico (attenzione completa, attenzione lineare, MLP); esclusi visione e lm_head."""
+        from torch import nn
+        names = set()
+        for n, m in model.named_modules():
+            if isinstance(m, nn.Linear) or m.__class__.__name__ in ("Linear4bit", "Linear8bitLt"):
+                low = n.lower()
+                if any(k in low for k in ("visual", "vision", "lm_head", "score", "merger", "patch")):
+                    continue
+                names.add(n)  # nome completo: la visione può avere moduli con lo stesso nome finale
+        return sorted(names)
 
 
 def set_seed(seed):
@@ -65,11 +119,36 @@ class Classifier:
         self.tok = AutoTokenizer.from_pretrained(cfg["id"])
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
+        if cfg.get("lm_head"):
+            self.tok.padding_side = "right"
         kw = {}
         if cfg.get("bits4") and self.dev == "cuda":
             from transformers import BitsAndBytesConfig
             kw = dict(device_map={"": 0}, quantization_config=BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=w))
+        if cfg.get("lm_head"):
+            model = LMHeadClassifier.build(cfg["id"], len(lab), w, kw)
+            if kw:
+                from peft import prepare_model_for_kbit_training
+                model.base = prepare_model_for_kbit_training(model.base, use_gradient_checkpointing=True)
+            elif grad_ckpt:
+                model.base.gradient_checkpointing_enable()
+                model.base.enable_input_require_grads()
+            from peft import LoraConfig, get_peft_model
+            targets = LMHeadClassifier.lora_targets(model.base)
+            model.base = get_peft_model(model.base, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=targets))
+            model.score.float()
+            for p in model.parameters():
+                if p.requires_grad:
+                    p.data = p.data.float()
+            self.lora_targets = targets
+            model.score.to(self.dev)
+            if not kw:
+                model.to(self.dev)
+            self.model = model
+            self.load_s = time.perf_counter() - t0
+            self.dtype = str(w)
+            return
         model = AutoModelForSequenceClassification.from_pretrained(cfg["id"], num_labels=len(lab), dtype=w, **kw)
         model.config.pad_token_id = self.tok.pad_token_id
         if kw:
@@ -209,6 +288,8 @@ def main():
     ap.add_argument("--no-timing", action="store_true")
     ap.add_argument("--train-seed", type=int, default=None, help="solo --recipe original: seed di training (default 0 come nello studio iniziale)")
     ap.add_argument("--precision", choices=["auto", "fp32"], default="auto", help="fp32: niente mixed precision (fallback per NaN)")
+    ap.add_argument("--teacher-file", help="W1: JSONL {id, label} con le etichette del maestro; sostituiscono quelle vere")
+    ap.add_argument("--throughput", action="store_true", help="W5: misura i messaggi al secondo a batch 64 sul primo test")
     args = ap.parse_args()
     if args.precision == "fp32":
         os.environ["CLS_PRECISION"] = "fp32"
@@ -217,9 +298,17 @@ def main():
     task, lab = args.task, labels(args.task)
     budget = args.budget if args.budget == "full" else int(args.budget)
     train = train_subset(task, budget, args.seed)
+    teacher = None
+    if args.teacher_file:  # distillazione: le etichette vere dell'addestramento non vengono usate
+        tl = {r["id"]: r["label"] for r in map(json.loads, open(args.teacher_file)) if r.get("label") in lab}
+        agree = sum(tl.get(r["id"]) == r["label"] for r in train)
+        n0 = len(train)
+        train = [dict(r, label=tl[r["id"]]) for r in train if r["id"] in tl]
+        teacher = dict(file=os.path.basename(args.teacher_file), kept=len(train), dropped=n0 - len(train),
+                       agreement_with_gold=round(agree / n0, 4))
     cfg = MODELS[args.model]
     base = dict(task=task, model=args.model, model_id=cfg["id"], budget=args.budget, seed=args.seed, recipe=args.recipe,
-                max_len=MAX_LEN, batch_size=cfg["bs"], train_n=len(train),
+                max_len=MAX_LEN, batch_size=cfg["bs"], train_n=len(train), teacher=teacher,
                 torch=torch.__version__, gpu=torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu")
 
     # --- selezione della ricetta: CV interna al budget
@@ -283,16 +372,34 @@ def main():
         hist, head = clf.fit(train, lr, epochs, args.recipe, seed_train)
         train_s = time.perf_counter() - t0
 
+    thr = None
+    if args.throughput:  # W5: un passaggio di riscaldamento, poi tempo totale a batch 64
+        rows0 = tests[0][1]
+        clf.predict(rows0[:256], bs=64)
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        clf.predict(rows0, bs=64)
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+        dt = time.perf_counter() - t0
+        thr = dict(messages=len(rows0), seconds=round(dt, 3), msg_per_s=round(len(rows0) / dt, 1), batch=64)
+        print(json.dumps({"throughput": thr}))
     for t, rows in tests:
         probs, lat = clf.predict(rows, timing=not args.no_timing)
         out = rows_out(probs, rows, lab, lat)
         m = evaluate(out, lab)
-        m.update(train_s=round(train_s, 1), load_s=round(clf.load_s, 1), selection=selection,
+        m.update(train_s=round(train_s, 1), load_s=round(clf.load_s, 1), selection=selection, throughput=thr,
                  peak_vram_gb=round(torch.cuda.max_memory_allocated() / 1e9, 2) if torch.cuda.is_available() else None)
         config = dict(base, kind="supervised", task=t, trained_on_task=task, lr=lr, epochs=epochs, train_seed=seed_train,
+                      lora_targets_n=len(getattr(clf, "lora_targets", [])) or None,
                       micro_batch=clf.micro_bs, grad_accumulation=math.ceil(cfg["bs"] / clf.micro_bs),
                       dtype=clf.dtype, amp=str(clf.amp), history=hist, head=head)
-        run_id = new_run_id(f"sup-{args.model}-{t}-k{args.budget}-seed{args.seed}-{args.recipe}")
+        tag = ""
+        if teacher:  # data/teacher/<task>.jsonl: Mammoth-1 (W1); <task>-<maestro>.jsonl: altro maestro (addendum 8)
+            stem = os.path.splitext(teacher["file"])[0]
+            tag = "-distill" + (f"-{stem.split('-', 1)[1]}" if "-" in stem else "")
+        run_id = new_run_id(f"sup-{args.model}-{t}-k{args.budget}-seed{args.seed}-{args.recipe}" + tag)
         save_run(run_id, config, out, m)
         print(json.dumps({"run_id": run_id, "macro_f1": m["macro_f1"], "ece15": m.get("ece15")}))
 

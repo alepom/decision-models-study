@@ -4,8 +4,14 @@
 \paragraph{Freezing.} The protocol, split manifests, descriptions and the list of primary contrasts were committed before the new
 evaluations (git tag \texttt{protocol-frozen-v1}); Ottavo-R was added and frozen before it was evaluated. All historical test sets
 had already been observed in an earlier exploratory study by the same team, whose results are kept as a separate, unverified layer.
+Throughout, ``pre-declared'' means specified in a version-controlled protocol or addendum committed to the public repository before the
+runs it governs; the protocols were not filed in an external registry.
 
-\paragraph{Label budgets.} Budgets count every task label used: $k \in \{5, 20\}$ examples per class, or the full training set. For
+\paragraph{Label budgets.} Training budgets count the reference labels used for model fitting and tuning; labels used to select a
+decision API or to calibrate a cascade threshold (Sections~\ref{sec:posthoc} and~\ref{sec:rq2}, respectively) are reported separately. The budgets are: $k \in \{5, 20\}$ examples per class in version~1, $k \in \{5, 20,
+50\}$ for Qwen3.5-9B in version~2, or the full training set. Budgets are per-class caps: each class contributes up to $k$ examples,
+fewer where the training set has fewer (at $k=50$ the subsets have 3{,}826, 2{,}831 and 1{,}200 messages on Banking77, MASSIVE-it and
+Ottavo, with 2 and 6 classes below the cap on the first two; one MASSIVE-it class has 4 training examples at every budget). For
 each seed in $\{17, 42, 123\}$ the per-class subsets are nested and identical across methods; the seed also controls training
 randomness, so seed variability combines both sources. Decision models with label names (N) use no labelled example of the task.
 With descriptions (D) this holds on Ottavo, but on Banking77 and MASSIVE-it the descriptions were written from labelled training
@@ -31,6 +37,38 @@ use a frozen stratified subset of 300 test messages (288 for Ottavo).
 are paired differences on identical examples with 95\% percentile intervals from 2{,}000 bootstrap replicates of the test examples
 \citep{efron1993bootstrap}; for supervised systems the statistic is the mean over seeds. Holm's correction \citep{holm1979} is applied
 within each family of contrasts; confidence intervals are not adjusted for multiplicity. With 2{,}000 replicates the resolution of
-$p$ is $0.0005$, and $p$-values below $0.001$ are reported as such. We do not claim equivalence for non-significant differences: a
-difference whose interval includes zero is \emph{not resolved}, not a tie. Calibration uses ECE with 15
+the one-sided tail frequencies is $0.0005$; the two-sided $p$ is twice the smaller tail, so its resolution is $0.001$. When no
+replicate falls on the other side of zero the computed $p$ is 0; in the tables we mark these cases with $\diamond$: none of the 2{,}000
+bootstrap differences fell at or beyond zero in the opposite tail. The simulation does not establish an upper bound of 0.001 on the
+Holm-adjusted $p$-value; with more replicates such values can exceed 0.001 while remaining far below 0.05. A difference is \emph{resolved} when it is significant after Holm
+correction within its family ($p<0.05$); an unresolved difference is not a tie, and we do not claim equivalence or non-inferiority, for
+which a margin would have had to be specified in advance. Calibration uses ECE with 15
 equal-width bins on the maximum class probability and the multiclass Brier score.
+
+\paragraph{Version~2: protocol, addenda and statistics.} Version~2 was run on 16 and 17 December 2026 under a second protocol
+(\nolinkurl{protocol_v2.md}, tag \texttt{protocol-frozen-v2}) with eight addenda, each committed before the runs it governs; data,
+splits, seeds, instruction, metrics and statistics of version~1 are reused unchanged. As in version~1: paired bootstrap of the macro-F1
+difference on the same messages (2{,}000 replicates), mean over seeds for trained systems, Holm adjustment within each family. The
+pre-declared families of the base protocol are V1 (each Gemini result minus each version~1 decision-model result, and each re-run minus
+its own version~1 result, N and D), V2 (best decision model with label names minus Qwen3.5-9B, per budget), V3 (Elephant-1 minus
+Qwen3.5-9B trained on all data), V4 (Mammoth-1 minus Qwen3.5-27B) and V5 (exploratory minus protocol recipe). Addendum~1 reduced the
+GPU plan (below); addendum~2 adds V6 (block D); addendum~3 adds W1 (distillation), W2 (cascades) and W3 (label curve); addendum~4 adds
+Z (CLINC150); addendum~5 adds J (Jev) and asks for V2, W3 and Z with and without Jev (Jev was never the best decision model, so the
+results are identical); addendum~6 adds the seeds that make V4 and V5 three-seed comparisons (the single-seed versions remain in the
+record); addendum~7 adds R (CFPB) and extends W2 to CLINC150 and CFPB; addendum~8, written after an internal review, adds an
+exploratory family T (a second teacher on CFPB). Addenda~3--8 were written after the first version-2 results had been seen: they fix procedures, families and operating points before the corresponding runs, but the choice of what to add was
+informed by those results. One contrast, X1, was added after seeing the block-D results and is reported as post hoc, as is the
+in-scope analysis of CLINC150 and the analyses requested by the internal review (Section~\ref{sec:posthoc}). As in version~1, a difference whose interval includes zero is reported as not resolved, never as
+equivalence.
+
+\paragraph{Version~2: deviations.}\label{sec:v2deviations} The protocol set a spending limit with stop rules. Before the GPU runs started, the planned
+lower-priced GPU instances turned out to be unavailable, so addendum~1 dropped the protocol-recipe runs with 20 examples per class,
+their cross-validation and the evaluation of the 9B and 27B models on the full official test sets. During the runs the GPU limit was
+slightly exceeded: this is a deviation from the pre-declared stop rule, which would have dropped the 27B run on MASSIVE-it first; the
+author approved keeping this run, which enters contrast V4. Mammoth-1 returned rate-limit errors on part of the Banking77 and
+MASSIVE-it requests (up to 27 of about 1{,}000 messages per run); the failed requests were repeated one at a time, with the successful
+responses reused from the cache, so every reported Mammoth-1 run covers all messages. One student run of addendum~8 stopped
+with a GPU error (CUDA ``unspecified launch failure'') before writing any result and was repeated from scratch with the same seed. Because of the same rate limit, labelling the
+training sets for the distillation took longer than planned, so the runs that did not need the teacher labels were executed first;
+only the order changed.
+

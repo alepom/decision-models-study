@@ -1,0 +1,5 @@
+check,value,note
+old-product complaints excluded (Credit card or prepaid card, 2023-07-01 to 2023-08-25),6140,from the CC0 snapshot; not recoded
+credit-card training complaints (from 2023-08-25),2909,of 6134 training complaints
+test complaints longer than 256 tokens (Qwen3.5 tokenizer),43,of 998 (4.3%)
+training complaints longer than 256 tokens (Qwen3.5 tokenizer),276,of 6134 (4.5%)

@@ -42,9 +42,15 @@ def stratified(rows, n, seed):
 
 
 def main():
-    MANIFESTS.mkdir(parents=True, exist_ok=True)
     for base, tests in [("banking77", ["banking77", "banking77_official"]), ("massive_it", ["massive_it", "massive_it_official"]),
                         ("ottavo", ["ottavo", "ottavo_adv"] + (["ottavo_r"] if (DATA / "ottavo_r" / "test.jsonl").exists() else []))]:
+        build(base, tests)
+
+
+def build(base, tests):
+    """Manifest di un dataset (v2, addendum 4: chiamata anche da prepare_clinc per il solo clinc150)."""
+    MANIFESTS.mkdir(parents=True, exist_ok=True)
+    if True:
         pool = train_pool(base)
         groups = by_class(pool)
         m = {"task": base, "label_order": labels(base), "seeds": SEEDS, "budgets": BUDGETS,

@@ -1,0 +1,10 @@
+system,runs,oos_recall,oos_precision,inscope_accuracy
+elephant N,1,0.78,0.975,0.9752
+gemini1 N,1,0.73,0.9299,0.9333
+gemini2 N,1,0.82,0.9762,0.96
+jev N,1,0.71,0.9467,0.9171
+mammoth N,1,0.86,0.9885,0.9867
+openai N,1,0.85,0.7556,0.8648
+qwen0.6b k=full original,3,0.6467,0.9871,0.9635
+qwen3.5-9b k=20 original,3,0.4117,0.9972,0.9606
+qwen3.5-9b k=full original,3,0.7417,0.9846,0.981

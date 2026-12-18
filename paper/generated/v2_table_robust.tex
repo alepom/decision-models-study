@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+System & Setting & F1 & Neg. & Corr. & Distr. & Short & Typos & Cons. & Multi & Amb.$\to$rev. & OOS$\to$rev. & In-scope$\to$rev. \\
+\midrule
+Gemini Decision 1 & zero-shot, D & 0.79 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.78 & 0.90 & 0.22 \\
+Gemini Decision 2 & zero-shot, D & 0.78 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.94 & 0.85 & 0.21 \\
+Mammoth-1 & zero-shot, D (v2 re-run) & 0.77 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.95 & 0.56 & 0.80 & 0.31 \\
+Elephant-1 & zero-shot, D (v2 re-run) & 0.79 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.89 & 0.90 & 0.28 \\
+OpenAI Decisions & zero-shot, D (v2 re-run) & 0.81 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.89 & 0.90 & 0.14 \\
+Jev & zero-shot, D & 0.79 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.78 & 0.75 & 0.23 \\
+Qwen3.5-9B general decision & zero-shot, N & 0.72 & 0.85 & 0.85 & 0.90 & 0.75 & 1.00 & 1.00 & 0.95 & 0.72 & 0.75 & 0.46 \\
+Qwen3.5-9B pointwise & zero-shot, N & 0.61 & 0.80 & 0.60 & 0.70 & 0.65 & 0.95 & 0.90 & 0.40 & 0.83 & 0.60 & 0.42 \\
+Qwen3.5-9B LoRA & trained on Ottavo, k=20, expl. & 0.70 & 1.00 & 0.97 & 0.97 & 0.87 & 0.98 & 0.97 & 0.95 & 0.85 & 0.92 & 0.19 \\
+Qwen3.5-9B LoRA & trained on Ottavo, full, expl. & 0.72 & 1.00 & 0.97 & 0.98 & 0.95 & 1.00 & 1.00 & 0.97 & 0.93 & 0.95 & 0.21 \\
+Qwen3.5-9B LoRA & trained on Ottavo, full, prot. & 0.74 & 1.00 & 0.95 & 0.98 & 0.98 & 1.00 & 1.00 & 0.98 & 0.85 & 0.93 & 0.16 \\
+Qwen3.5-27B QLoRA & trained on Ottavo, full, expl. & 0.73 & 1.00 & 0.97 & 1.00 & 0.95 & 1.00 & 1.00 & 0.98 & 0.74 & 0.98 & 0.16 \\
+\bottomrule
+\end{tabular}

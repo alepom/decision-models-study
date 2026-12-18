@@ -1,0 +1,95 @@
+{
+ "run_id": "sup-qwen3.5-9b-cfpb-k20-seed123-original-20261217T021903Z-4e5fef",
+ "config": {
+  "task": "cfpb",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "20",
+  "seed": 123,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 520,
+  "teacher": null,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "cfpb",
+  "lr": 0.0001,
+  "epochs": 8,
+  "train_seed": 123,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 3.6692225749676046
+   },
+   {
+    "epoch": 2,
+    "train_loss": 2.3443313653652487
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.3760708978542915
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.0392748527515393
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.007389564962627796
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.00047263685264624654
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.0003205946664540814
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.0002952464529348967
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 103.70703887939453,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "7f3ac248a4bb5b2ec376a9b396712ae773aec174",
+  "utc": "2026-12-17T02:19:03.161635+00:00",
+  "host": "2240afde90f6",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/cfpb/test.jsonl": "2c1b7d4becd577739bb99d6a45a6fe2acdc12f9d0f3291dd94add90e729e61da",
+   "data/cfpb/train_full.jsonl": "b2ac74236c30b37961ea0151157f999f137eaff34d014b0e45523b39df6fcd5c"
+  }
+ },
+ "metrics": {
+  "n": 998,
+  "coverage": 1.0,
+  "macro_f1": 0.25216709807944854,
+  "accuracy": 0.2665330661322645,
+  "refusals": 0,
+  "n_calibrated": 998,
+  "ece15": 0.26218079414241063,
+  "brier": 0.9619912227417138,
+  "mean_confidence": 0.5287138602746752,
+  "latency_p50_ms": 103.14355860464275,
+  "latency_p95_ms": 104.61952351033688,
+  "train_s": 292.4,
+  "load_s": 97.1,
+  "selection": null,
+  "throughput": null,
+  "peak_vram_gb": 63.57
+ }
+}

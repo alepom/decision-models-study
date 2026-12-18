@@ -19,16 +19,29 @@ the messages at a 2\% target. Letting a person review only low-confidence cases 
 for MASSIVE-it-like ones; it was not tested on real traffic.
 
 \paragraph{Latency.} Figure~\ref{fig:quality} relates quality and latency. Measured end to end from the client machine with batch size 1: Elephant-1 201--330\,ms median, Mammoth-1 258--563\,ms,
-OpenAI Decisions 330--383\,ms (95th percentiles up to about 1.1\,s). Locally, on a Colab Tesla T4 (not comparable hardware, no network):
+OpenAI Decisions 330--383\,ms (95th percentiles up to about 1.1\,s). Locally, on an NVIDIA Tesla T4 (not comparable hardware, no network):
 mmBERT 23\,ms, SetFit 11--14\,ms, Qwen3-0.6B and 1.7B about 100\,ms, Qwen3-8B (4-bit) 166\,ms; TF-IDF 2\,ms on CPU. Generalist
 zero-shot scoring with Qwen3-8B or Qwen3.5-9B took 1.1--1.3\,s per message on the T4 with our reference implementation (full prompt
 re-encoded for every message, no prefix caching), so these numbers are upper bounds for that approach.
 
 \paragraph{Cost.} OpenAI costs are computed from the input tokens reported by the API at the beta rate of 0.10 USD per million
 input tokens reported in October 2026 (not reconciled with the provider's invoice): zero-shot classification cost 0.09 USD per
-1{,}000 Ottavo messages and 0.35 USD per 1{,}000 Banking77 messages with descriptions (longer option lists cost more), and all new
-OpenAI runs together about 8.10 USD. Baseten's Elephant-1 and Mammoth-1 were free during a promotional period;
-no production price was published at the time, so we report no cost for them. Training the compact models took from 0.2 minutes
+1{,}000 Ottavo messages and 0.35 USD per 1{,}000 Banking77 messages with descriptions (longer option lists cost more). Baseten's Elephant-1 and Mammoth-1 were free during a promotional period;
+no production price was published at the time, so we report no cost for them. By December 2026 (version~2) they were billed at
+0.035 (Elephant-1) and 0.10~USD (Mammoth-1) per million input tokens. Training the compact models took from 0.2 minutes
 (TF-IDF, CPU) to about 50 minutes (Qwen3-8B QLoRA on all Ottavo data, T4, including per-epoch validation). Electricity was not
 measured. Table~\ref{tab:costs} collects the measured cost elements. A break-even between API and local inference depends on volume, on whether a GPU is already available and, above all, on the
 cost of producing labelled data, which our study does not measure; we therefore do not report a universal threshold.
+
+\paragraph{Serving cost of the trained models (version~2).} On the NVIDIA A100-SXM4 80\,GB, at batch 64 after a warm-up pass, the
+Qwen3.5-9B student classified 145 Banking77 messages per second and the Qwen3-0.6B student 871 (\nolinkurl{reports_v2/serving_cost.csv}).
+At the hourly GPU price we paid (2.19~USD) this corresponds to about 4.2 and 0.7~USD per million messages when the GPU is kept busy,
+against 38.8--115.4~USD per million Banking77 messages for the decision-model APIs with label names, at their listed prices and our
+measured input tokens (Elephant-1 38.8, Jev 71.3, OpenAI 98.7, Gemini Decision~1 110.0, Mammoth-1 110.9, Gemini Decision~2 115.4). The API
+cost grows with the length of the option list: 162.9~USD per million CLINC150 messages (151 options) for Mammoth-1. Distillation adds a
+one-off cost equal to classifying the training set once with the teacher and a few minutes of training. These estimates exclude idle GPU
+time, engineering, monitoring and electricity, and assume sustained batched inference on a fully used GPU. Utilisation matters more than
+the GPU price: if the same GPU is paid for while idle and the student is active 10\% of the time, at the same active throughput, the GPU
+cost alone is about 42~USD per million messages, above Elephant-1 (illustrative scenario). At low volume the API is the cheaper option,
+and the break-even depends on volume and on whether the GPU is shared with other work. In a cascade every message passes through the
+local model and part of them also through the API, so the share answered locally is not the share of cost saved.

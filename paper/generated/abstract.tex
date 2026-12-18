@@ -1,10 +1,16 @@
-Decision models are API endpoints that receive a text and a list of options and return a probability for each option. We compare
-three of them (OpenAI Decisions, Base Labs Elephant-1 and Mammoth-1), used zero-shot, with compact classifiers trained on 5, 20 or all
-labelled examples per class (TF-IDF, SetFit, mmBERT, Qwen3 0.6B--8B with LoRA/QLoRA) on Banking77, Italian MASSIVE and a synthetic Italian
-customer-service task, using paired bootstrap tests, three seeds and consumer-grade GPUs. With label names only, so with no labelled
-example of the task, the best decision model was 0.21--0.24 macro-F1 ahead of the best compact classifier trained on 5 examples per
-class. With the full training sets the gap shrank to 0.024 on Banking77 and 0.055 on Italian MASSIVE, and was not resolved on the synthetic
-task. On Banking77 the recipe of an earlier exploratory study raised Qwen3-0.6B from 0.910 to 0.936, and its difference from Mammoth-1 was
-no longer resolved: with many labels, the comparison depends on how the small model is trained. Elephant-1 was only 0.013 ahead of its own
-base checkpoint, Qwen3.5-9B, used zero-shot on the synthetic task. Category descriptions changed results in different directions for
-different models and datasets. Code, protocol, synthetic data and per-example predictions are released.
+Decision APIs classify a message by returning a probability for each option of a closed list, without task-specific training. When
+should they classify incoming messages, and when should they label data for a local model? We compared six such APIs with classifiers
+trained on 5 examples per class up to the full training set, from TF-IDF to Qwen3.5-27B, on three public intent benchmarks (Banking77,
+Italian MASSIVE, CLINC150), a synthetic Italian customer-service task and real consumer complaints from the U.S. Consumer Financial
+Protection Bureau (CFPB), with version-controlled protocols, three training seeds for the main comparisons and paired bootstrap tests with Holm correction. At 20 examples
+per class, Qwen3.5-9B scored below the best of six APIs given only the class names on all six test sets (significantly on five);
+in a post hoc two-fold analysis, choosing the API on one half of each test set cost at most 0.1 points on average. At 50 examples per class, gaps still favoured
+the best API by 0.2--3.4 macro-F1 points, none significant. With full training data the preferred system depended on the task: the 9B
+model led by 4.2 points on CFPB, Mammoth-1 led by 1.6 points on CLINC150, and on Banking77 the training recipe alone moved the 9B model
+by 2.2 points. Where the teacher agreed with the reference labels on 91--97\% of training messages, a 9B student trained on Mammoth-1
+predictions scored within 1.2 points of the same model trained on reference labels. On CFPB the student stayed close to its teacher
+(0.383 vs 0.396) but 11.2 points below the model trained on consumer-selected categories (0.495). In an exploratory comparison,
+switching the teacher to Gemini Decision 1 raised the student to 0.428, still below Gemini Decision 1 (0.453) and the 9B model trained
+on consumer-selected categories. A cascade with the 9B model at 20 examples per class answered 42--97\% of messages
+locally without a significant loss. These results support auditing a teacher against the intended labels before using its predictions
+for training or routing. Code, protocols, data and per-example predictions are released.

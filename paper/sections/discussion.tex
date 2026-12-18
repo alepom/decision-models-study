@@ -1,35 +1,116 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What decision models buy.} The clearest benefit is the absence of a labelled training set: even with label names only,
-no compact classifier we tested came close with 5 or 20 examples per class. The second benefit is operational: the Base Labs models gave the same answer
-for any option order, had well-calibrated probabilities and therefore supported a usable ``accept automatically or send to a human''
-policy on Banking77, with an observed error close to, though not always below, the target. Neither benefit depends on the decision models being far better than a well-trained small model when thousands of
-labels are available; in that regime the remaining gap was 0--2.4 points on two of the three datasets (5.5 on MASSIVE-it),
-and on Banking77 a different training recipe left no resolved difference.
+\begin{table}[!htb]
+\centering\small
+\caption{Choosing a classification strategy. Results apply to the single-label tasks and training recipes tested; budgets are maximum
+examples per class; API comparisons use label names only. A difference that is not significant does not establish equivalence.}
+\label{tab:guide}
+\begin{tabular}{p{2.7cm}p{5.4cm}p{6.4cm}}
+\toprule
+Situation & What to try first & What the evidence supports \\
+\midrule
+No labelled examples & Start with a names-only decision model. Collect a labelled sample before selecting a provider or estimating
+deployment quality. & The highest-scoring decision model varied by task. Its test score describes a retrospective choice; chosen on half
+of the test messages instead, it lost at most 0.1 points on average (post hoc). \\
+\addlinespace
+Up to 20 labels per class & Compare a fixed decision model with a local baseline on the same held-out messages. Keep provider selection
+separate from evaluation. & At 20 per class the observed lead of the best decision model over Qwen3.5-9B ranged from 1.9 to 17.3 points;
+the smallest was not significant after correction. Mammoth-1 alone scored higher on all six, significantly on four. \\
+\addlinespace
+About 50 labels per class & Evaluate a tuned 9B model. Decide how much performance you can afford to lose before testing it. & Observed
+gaps still favoured the best decision model by 0.2--3.4 points on four test sets from three tasks, none significant. Not tested on
+CLINC150 or CFPB. \\
+\addlinespace
+A full training set & Compare training recipes and inspect errors by class, especially for labels chosen by end users. & The 9B model
+led the best decision model by 4.2 points on CFPB; Mammoth-1 led the 9B model by 1.6 points on CLINC150. On Banking77 the recipe alone
+moved the 9B model by 2.2 points. \\
+\addlinespace
+Many unlabelled messages & Audit the teacher against reference labels on a sample, then train a student if agreement is adequate for
+the intended use. & With teacher agreement of 91--97\%, no significant difference between student and teacher or reference-trained 9B
+on three tasks. On CFPB (37\% agreement) the student was 11.2 points below the reference-trained model; a better teacher (48.5\%, exploratory) gave a
+student 4.5 points better, still 6.7 points below. \\
+\addlinespace
+A local model and an API fallback & Calibrate a routing threshold on labelled examples. Track API usage, accuracy and macro-F1 on
+held-out traffic. & The 9B model at 20 per class answered 42--97\% of messages locally against Mammoth-1, with no significant loss; every
+point estimate was slightly negative. \\
+\addlinespace
+Out-of-scope requests & Measure missed out-of-scope requests and false rejections separately; evaluate human review as a separate
+policy. & On CLINC150 Mammoth-1 detected 86\% of out-of-scope requests against 74\% for the fully trained 9B model; not all decision
+models did better. The in-scope analysis was post hoc. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The answer depends on the labels you have.} The results separate two regimes more clearly than version~1 could
+(Table~\ref{tab:guide}). At 5 or 20 examples per class, the best names-only decision API outscored Qwen3.5-9B in all ten comparisons, nine
+significantly after Holm correction, including the real complaints; in version~1 Mammoth-1 was ahead of the compact classifiers at
+these budgets in all 28 comparisons (post-hoc family P2N, all significant). The absence of a labelled training set is what decision models buy. This comparison favours the decision models, because the best of six was identified
+on the test data; chosen on half of the test messages and evaluated on the other half, the choice cost at most 0.1 points on average and
+the conclusion at 20 examples per class held (Section~\ref{sec:posthoc}), but it spent about 500 labelled messages. Even the zero-label route therefore needs a
+labelled sample, to choose the provider and to estimate the quality to expect. With 50 examples per class the
+difference from a fine-tuned 9B model was no longer resolved on any of the three datasets where this budget was run, although the
+observed differences still favoured the decision model; with all data the 9B model was ahead of Elephant-1 and the 27B model ahead of
+Mammoth-1 on Banking77, and the 9B model was ahead of every decision model on CFPB. Version~1 had left a gap of 2.4--5.4 points with
+full data; with a 9B or 27B model and the exploratory recipe that gap was no longer resolved, but model size and recipe are confounded:
+in version~1 the 0.6B model with the exploratory recipe had already left no resolved gap on Banking77, and in version~2 the recipe alone
+moved the 9B model by 2.2 points there. The exception is CLINC150, where Mammoth-1 stayed ahead of the 9B model trained on all 15{,}250
+messages; post hoc, much of its advantage was tied to out-of-scope requests. When a taxonomy has a catch-all class that the training
+data cover thinly, a zero-shot model that handles the option ``out of scope'' well can have an advantage; not every decision model did.
+
+\paragraph{Clean benchmarks and real complaints.} On the CFPB complaints every system scored below 0.52, and the decision models were
+behind the 9B model trained on the consumers' own labels. Public intent benchmarks are written to fit their categories; real customers
+write long, multi-topic messages and choose overlapping categories inconsistently. One explanation consistent with the results is that
+a trained model may learn these conventions---including the habits of the people who choose the label---while a zero-shot model applies
+the dictionary meaning of the category names; our design cannot separate it from differences in text length, class definitions or
+truncation, and CFPB measures agreement with the consumer's choice, not the correctness of a routing decision. Two practical
+consequences follow nonetheless: each system evaluated on CFPB scored lower there than on the intent benchmarks, and a decision model should be
+evaluated on a sample of one's own messages with one's own labels before it replaces a trained classifier.
+
+\paragraph{Route~3: matching the teacher is not matching the labels.} Distillation turned the decision model's main asset---no labels
+needed---into a local model: where Mammoth-1 agreed with the reference labels on 91--97\% of the training messages, a 9B student
+trained only on its labels showed no significant difference from its teacher or from the reference-trained model on three datasets
+(point differences of at most 1.2 points, with intervals that allow losses of up to 3.5 points), at a serving cost on Banking77 about
+26 times lower than Mammoth-1 via the API (about 9 times lower than Elephant-1) when the GPU is kept busy. A 0.6B student was cheaper
+still but lost up to 8 points on the harder sets. CFPB shows why both comparisons are needed: the student came close to its teacher, yet
+both trailed the same model trained on the consumers' labels by about 10 points. With a better teacher on the same task, Gemini
+Decision~1, the student improved by 4.5 points but stayed below both its teacher and the reference-trained model: the student follows
+the quality of its teacher, and on this task it does not exceed it. Matching a teacher
+and matching the intended labels are separate goals, and only an audit of the teacher on labelled messages tells them apart; with one
+or two teachers per task, we cannot say how much agreement is enough. Cascades are the low-commitment version: with only 20 labels per
+class a local model answered half or more of the messages on most datasets without a significant loss, but choosing the threshold
+needs a labelled calibration sample, and on CFPB a cascade on Mammoth-1 added nothing to a model trained on all data.
+
+\paragraph{Choosing among decision models.} The ranking of decision models depended on the dataset: Mammoth-1 was the best with
+label names on Banking77, MASSIVE-it and CLINC150, the Gemini models had the highest scores on the synthetic Italian task and on CFPB,
+and Jev was behind the best model on most sets. Gemini Decision~2 was not uniformly better than Gemini Decision~1 (a descriptive comparison, not pre-declared). A newer or larger
+decision model is not a safe default; the same paired test on a sample of one's own messages is cheap (in our runs at most about
+0.16~USD per model for 1{,}000 messages with label names, for Mammoth-1 on the 151 options of CLINC150, and up to 0.39~USD with
+descriptions). The version~1 endpoints gave results
+within 0.007 macro-F1 two months later.
 
 \paragraph{Where the advantage comes from.} Comparing Elephant-1 with Qwen3-8B suggested a large effect of decision-specific
 post-training; compared with its actual base, Qwen3.5-9B, the observed gap is much smaller. This is not a causal decomposition (the two
-also differ in attention mask, objective, precision and serving), but it shows that an older generalist is the wrong baseline.
-For a practitioner this has a practical consequence: a recent open generalist, prompted with good category descriptions and scored
-on option letters, is already a strong zero-shot classifier on a task like Ottavo, although it is slower in our unoptimised
-implementation and more sensitive to option order.
-
-\paragraph{When a small classifier is the better choice.} Our data support a compact classifier when (i) thousands of labelled
-examples exist or can be produced at an acceptable cost, (ii) the taxonomy is stable, so labels do not need to be redone, and (iii)
-volume, latency or data-residency constraints matter more than one or two points of macro-F1. Below about 20 examples per class,
-SetFit was the best compact option among those we evaluated; decoders with a new classification head collapsed with both recipes we tried.
+also differ in attention mask, objective, precision and serving), but it shows that an older generalist is the wrong baseline. The same
+base checkpoint fine-tuned on the task was ahead of Elephant-1 used with label names on Banking77 and on Ottavo: the checkpoint has the
+capacity for these tasks, and what the decision post-training adds is the ability to do without task labels. That ability was not
+reproduced by a cheap post-training of our own (15{,}839 examples from eight non-intent datasets, one epoch, 23 minutes on one NVIDIA A100-SXM4 80\,GB):
+it improved on a pointwise use of the base model on three of four test sets, but stayed far below Elephant-1 and, in a post-hoc
+comparison on Ottavo, below the letter-scoring use of the same base. What Base Labs did is not disclosed in enough detail to replicate;
+our attempt only shows that it is not trivial.
 
 \paragraph{Descriptions, prompts and evaluation practice.} Category descriptions and in-context examples are not universally helpful:
 their effect varies with the model and the dataset. Descriptions written from labelled examples also spend labels, which a fair
-comparison with trained classifiers has to count. Practitioners should measure both on their own data, using the same messages for the comparison, and
-prefer retrieved examples to long lists of examples when a prompt-based model benefits from them. More generally, evaluations that report
-a single run on a single test sample can mislead in both directions. The exploratory result that motivated this study (a small model
-beating a decision model on Banking77) looked refuted under our frozen protocol, which scored the small model 2.6 points lower; the
-exploratory recipe, re-run with four seeds, reproduced the original score, with no resolved difference from the decision model. A frozen protocol protects
-against choosing a recipe on the test set, not against a recipe that is simply worse: comparisons of fine-tuned models with API systems
-should report how sensitive they are to the training recipe.
+comparison with trained classifiers has to count. Practitioners should measure both on their own data, using the same messages for the
+comparison, and prefer retrieved examples to long lists of examples when a prompt-based model benefits from them. More generally,
+evaluations that report a single run on a single test sample can mislead in both directions. The exploratory result that motivated this
+study (a small model beating a decision model on Banking77) looked refuted under our frozen protocol, which scored the small model 2.6
+points lower; the exploratory recipe, re-run with four seeds, reproduced the original score, with no resolved difference from the decision
+model. A frozen protocol protects against choosing a recipe on the test set, not against a recipe that is simply worse: comparisons of
+fine-tuned models with API systems should report how sensitive they are to the training recipe. Version~2 confirmed this by design, with
+three seeds per recipe: for Qwen3.5-9B on Banking77 the two recipes differed by 2.2 points.
 
 \paragraph{Errors are partly complementary.} Decision models and compact classifiers trained on all data share only part of their errors
-(Table~\ref{tab:overlap}). This suggests, without testing it, that a combination---for example a compact classifier that defers to a decision
-model when it is unsure---might outperform both; the teacher--student and cascade designs discussed in the literature are natural next steps.
+(Table~\ref{tab:overlap}). The cascades of Section~\ref{sec:results} exploit this only through the local model's confidence; combinations
+that also use the decision model's probabilities, or that ask the decision model only about specific confusable classes, are natural
+next steps.

@@ -1,0 +1,32 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+System & Labels used & Banking77 & MASSIVE-it & Ottavo & Ottavo stress & CLINC150 & CFPB \\
+\midrule
+Gemini Decision 1 (N) & 0 & 0.797 & 0.814 & 0.989 & 0.979 & 0.912 & 0.453 \\
+Gemini Decision 1 (D) & 0$^\dagger$ & 0.875 & 0.866 & 0.994 & 0.993 & -- & -- \\
+Gemini Decision 2 (N) & 0 & 0.816 & 0.817 & 0.990 & 0.980 & 0.944 & 0.438 \\
+Gemini Decision 2 (D) & 0$^\dagger$ & 0.890 & 0.835 & 0.997 & 0.996 & -- & -- \\
+Jev (N) & 0 & 0.786 & 0.751 & 0.958 & 0.948 & 0.895 & 0.370 \\
+Jev (D) & 0$^\dagger$ & 0.882 & 0.821 & 0.982 & 0.992 & -- & -- \\
+OpenAI Decisions (re-run) (N) & 0 & 0.769 & 0.748 & 0.965 & 0.965 & 0.868 & 0.398 \\
+OpenAI Decisions (re-run) (D) & 0$^\dagger$ & 0.840 & 0.771 & 0.990 & 0.985 & -- & -- \\
+Elephant-1 (re-run) (N) & 0 & 0.929 & 0.826 & 0.951 & 0.958 & 0.958 & 0.341 \\
+Elephant-1 (re-run) (D) & 0$^\dagger$ & 0.918 & 0.862 & 0.987 & 1.000 & -- & -- \\
+Mammoth-1 (re-run) (N) & 0 & 0.932 & 0.856 & 0.974 & 0.968 & 0.976 & 0.396 \\
+Mammoth-1 (re-run) (D) & 0$^\dagger$ & 0.923 & 0.856 & 0.992 & 0.997 & -- & -- \\
+\midrule
+Qwen3.5-9B, post-trained for decisions (N) & 0 & 0.684 & 0.719 & 0.860 & 0.884 & -- & -- \\
+Qwen3.5-9B, untrained, pointwise (N) & 0 & 0.660 & 0.634 & 0.753 & 0.773 & -- & -- \\
+\midrule
+Qwen3.5-9B student of Mammoth-1 & 0$^\ddagger$ & 0.938 & 0.845 & 0.978 & 0.971 & -- & 0.383 \\
+Qwen3-0.6B student of Mammoth-1 & 0$^\ddagger$ & 0.928 & 0.813 & 0.931 & 0.887 & -- & 0.344 \\
+\midrule
+Qwen3.5-9B LoRA, exploratory recipe & 5/class & 0.642 & 0.524 & 0.443 & 0.514 & -- & -- \\
+Qwen3.5-9B LoRA, exploratory recipe & 20/class & 0.891 & 0.782 & 0.958 & 0.961 & 0.914 & 0.279 \\
+Qwen3.5-9B LoRA, exploratory recipe & 50/class & 0.925 & 0.821 & 0.979 & 0.978 & -- & -- \\
+Qwen3.5-9B LoRA, exploratory recipe & full & 0.950 & 0.853 & 0.981 & 0.983 & 0.960 & 0.495 \\
+Qwen3.5-9B LoRA, protocol recipe & full & 0.927 & 0.839 & 0.983 & 0.981 & -- & -- \\
+Qwen3.5-27B QLoRA, exploratory recipe & full & 0.954 & 0.865 & 0.989 & 0.984 & -- & -- \\
+Qwen3-0.6B LoRA, exploratory recipe & full & -- & -- & -- & -- & 0.934 & 0.464 \\
+\bottomrule
+\end{tabular}

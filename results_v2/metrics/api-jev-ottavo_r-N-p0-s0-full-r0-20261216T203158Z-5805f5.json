@@ -1,0 +1,76 @@
+{
+ "run_id": "api-jev-ottavo_r-N-p0-s0-full-r0-20261216T203158Z-5805f5",
+ "config": {
+  "kind": "decision_api",
+  "task": "ottavo_r",
+  "provider": "jev",
+  "requested_model": "jev-1.13.0",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 312,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "split": "test",
+  "label_order_presented": [
+   "ordine_stato_spedizione",
+   "ordine_ritardo_reclamo",
+   "ordine_modifica_indirizzo",
+   "ordine_annullamento",
+   "recesso_ripensamento",
+   "reso_garanzia_difetto",
+   "danno_alla_consegna",
+   "articolo_errato_mancante",
+   "rimborso_stato",
+   "addebito_doppio_errato",
+   "pagamento_rifiutato",
+   "pagamento_rate",
+   "fattura_richiesta",
+   "codice_sconto",
+   "accesso_account",
+   "privacy_cancellazione_dati",
+   "disiscrizione_marketing",
+   "info_prodotto_prevendita",
+   "disponibilita_riassortimento",
+   "supporto_uso_prodotto",
+   "ritiro_in_negozio",
+   "programma_fedelta",
+   "reclamo_servizio_clienti",
+   "fuori_tema"
+  ],
+  "prompt_sha256": "8658c1eec9496e84653c960f94a1090d2f5704ab0f1bf2040afa2fea086964c2",
+  "returned_models": [
+   "jev-1.13.0"
+  ]
+ },
+ "provenance": {
+  "git_commit": "2e2872e7d1320bd2d9dbd174dbdcaefc0d1d7627-dirty",
+  "utc": "2026-12-16T20:31:58.692914+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/ottavo_r/test.jsonl": "55902e5657c6f0c61069dd8d3f361aa8d675cee704383a2b8509425e979cd616",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 312,
+  "coverage": 1.0,
+  "macro_f1": 0.7801617388947965,
+  "accuracy": 0.7275641025641025,
+  "refusals": 0,
+  "n_calibrated": 238,
+  "ece15": 0.02302521008403365,
+  "brier": 0.07148739495798319,
+  "mean_confidence": 0.9409243697478992,
+  "latency_p50_ms": 165.9921430000395,
+  "latency_p95_ms": 232.470016499974,
+  "input_tokens_billed": 255937,
+  "cost_usd": 0.0107,
+  "wall_s": 6.9,
+  "errors": 0,
+  "cached": 1
+ }
+}

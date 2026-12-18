@@ -1,4 +1,4 @@
-"""Decision model via API (OpenAI Decisions, Baseten System One) con predizioni per esempio.
+"""Decision model via API (OpenAI Decisions, Baseten System One, Gemini Decisions) con predizioni per esempio.
 
   python -m dmstudy.decisions --provider openai --task ottavo --labels D [--perm 1] [--shots 5|20|r10]
                               [--subset api] [--repeat 1] [--dry-run]
@@ -13,6 +13,10 @@
 Le risposte sono in cache (results/cache), con chiave = provider + modello + corpo della richiesta + repeat:
 una chiamata identica non viene mai ripagata. Le probabilità sono salvate nell'ordine canonico delle classi,
 qualunque sia l'ordine presentato. Il campo `confidence` delle API è salvato ma NON usato come probabilità.
+
+v2: i run della seconda versione usano CLS_RESULTS=results_v2, quindi cache, metriche e predizioni restano separate dalla v1
+(una richiesta identica alla v1 viene ripetuta, non letta dalla cache: serve a misurare la deriva degli endpoint).
+La spesa di tutte le API a pagamento è sommata in budget_api.json, con un tetto unico (API_CAP_USD).
 """
 import argparse
 import asyncio
@@ -24,20 +28,28 @@ import time
 import httpx
 
 from .common import (RESULTS, descriptions, labels, manifest, new_run_id, read_jsonl, save_run, test_set,
-                     train_subset)
+                     train_pool, train_subset)
 from .metrics import evaluate
 
 PROVIDERS = {
     "openai": dict(url="https://api.openai.com/v1/decisions", model="gpt-6-luna", key="OPENAI_API_KEY",
                    auth="Bearer", concurrency=16, usd_per_m_input=0.10),
     "elephant": dict(url="https://inference.baseten.co/v1/systemone", model="decision-models/baseten-elephant-9b-latest",
-                     key="BASETEN_API_KEY", auth="Api-Key", concurrency=4, usd_per_m_input=None),
+                     key="BASETEN_API_KEY", auth="Api-Key", concurrency=4, usd_per_m_input=0.035),
     "mammoth": dict(url="https://inference.baseten.co/v1/systemone", model="decision-models/baseten-mammoth-27b-latest",
-                    key="BASETEN_API_KEY", auth="Api-Key", concurrency=4, usd_per_m_input=None),
+                    key="BASETEN_API_KEY", auth="Api-Key", concurrency=4, usd_per_m_input=0.10),
+    # addendum 5: Jev di TypeSafe AI, stessa interfaccia System One; versione fissata (jev-latest -> jev-1.13.0 il 16/12/2026)
+    "jev": dict(url="https://api.typesafe.ai/v1/systemone", model="jev-1.13.0", key="TYPESAFE_API_KEY", auth="Bearer",
+                concurrency=8, usd_per_m_input=0.042),
+    # Gemini Decisions API: la chiave va nell'header x-goog-api-key; le opzioni sono ordinate dall'API (ordine non informativo)
+    "gemini1": dict(url="https://generativelanguage.googleapis.com/v1beta/decisions", model="gemini-decision-1",
+                    key="GOOGLE_API_KEY", auth="x-goog-api-key", concurrency=16, usd_per_m_input=0.10),
+    "gemini2": dict(url="https://generativelanguage.googleapis.com/v1beta/decisions", model="gemini-decision-2",
+                    key="GOOGLE_API_KEY", auth="x-goog-api-key", concurrency=16, usd_per_m_input=0.10),
 }
 INSTRUCTION = "Classify the user's message into the single most appropriate intent."
-BUDGET_FILE = RESULTS / "budget_openai.json"
-CAP_USD = float(os.environ.get("OPENAI_CAP_USD", "10"))
+BUDGET_FILE = RESULTS / ("budget_openai.json" if RESULTS.name == "results" else "budget_api.json")  # v1: solo OpenAI
+CAP_USD = float(os.environ.get("API_CAP_USD") or os.environ.get("OPENAI_CAP_USD") or "10")
 
 
 def examples_block(examples):
@@ -63,6 +75,9 @@ def build_body(provider, order, desc, text, examples):
         return {"model": PROVIDERS[provider]["model"], "input": text, "questions": [{
             "name": "intent", "type": "choice", "instructions": instr,
             "choices": [{"value": l, "description": desc[l]} for l in order]}]}
+    if provider.startswith("gemini"):
+        return {"model": PROVIDERS[provider]["model"], "input": text, "questions": {
+            "intent": {"type": "choice", "instructions": instr, "criteria": {l: desc[l] for l in order}}}}
     return {"model": PROVIDERS[provider]["model"], "state": {"message": text}, "questions": {
         "intent": {"type": "choice", "instructions": instr, "criteria": {l: desc[l] for l in order}}}}
 
@@ -81,6 +96,11 @@ def parse(provider, body):
     if isinstance(probs, list):
         probs = {p["value"]: p["probability"] for p in probs}
     return a["choice"], probs, a.get("confidence"), "ok"
+
+
+def input_tokens(body):
+    u = body.get("usage") or {}
+    return u.get("input_tokens") or u.get("total_input_tokens") or 0
 
 
 def cache_path(key):
@@ -129,9 +149,14 @@ def spent():
     return json.load(open(BUDGET_FILE))["usd"] if BUDGET_FILE.exists() else 0.0
 
 
-def add_spent(usd):
+def add_spent(usd, provider=None):
     BUDGET_FILE.parent.mkdir(parents=True, exist_ok=True)
-    json.dump({"usd": round(spent() + usd, 6), "updated": time.strftime("%Y-%m-%d %H:%M:%S")}, open(BUDGET_FILE, "w"))
+    d = json.load(open(BUDGET_FILE)) if BUDGET_FILE.exists() else {"usd": 0.0}
+    d["usd"] = round(d["usd"] + usd, 6)
+    if provider:
+        d.setdefault("by_provider", {})[provider] = round(d.get("by_provider", {}).get(provider, 0.0) + usd, 6)
+    d["updated"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    json.dump(d, open(BUDGET_FILE, "w"), indent=1)
 
 
 async def run(args):
@@ -140,7 +165,7 @@ async def run(args):
     m = manifest(task)
     order = m["permutations"][str(args.perm)]
     desc = descriptions(task, args.labels)
-    tests = test_set(task)
+    tests = test_set(task) if args.split == "test" else train_pool(task)  # train: etichette del maestro (addendum 3, W1)
     if args.subset == "api":
         keep = set(m["api_subset"][task])
         tests = [r for r in tests if r["id"] in keep]
@@ -160,12 +185,15 @@ async def run(args):
     bodies = [build_body(args.provider, order, desc, r["text"], top(r["text"]) if top else pool) for r in tests]
     config = dict(kind="decision_api", task=task, provider=args.provider, requested_model=cfg["model"],
                   labels=args.labels, perm=args.perm, shots=shots, shot_seed=args.shot_seed if shots != "0" else None,
-                  subset=args.subset, repeat=args.repeat, n=len(tests), instruction=INSTRUCTION,
+                  subset=args.subset, repeat=args.repeat, n=len(tests), instruction=INSTRUCTION, split=args.split,
                   label_order_presented=order, prompt_sha256=hashlib.sha256(json.dumps(bodies[0], sort_keys=True).encode()).hexdigest())
 
-    headers = {"Authorization": f"{cfg['auth']} {os.environ[cfg['key']]}", "Content-Type": "application/json"}
+    if cfg["auth"] == "x-goog-api-key":
+        headers = {"x-goog-api-key": os.environ[cfg["key"]], "Content-Type": "application/json"}
+    else:
+        headers = {"Authorization": f"{cfg['auth']} {os.environ[cfg['key']]}", "Content-Type": "application/json"}
     async with httpx.AsyncClient(headers=headers, timeout=180) as client:
-        sem = asyncio.Semaphore(cfg["concurrency"])
+        sem = asyncio.Semaphore(int(os.environ.get("DM_CONCURRENCY") or cfg["concurrency"]))  # più basso dopo errori 429
         # stima del costo e controllo del contesto su una prima chiamata
         code, body, *_ = await call(client, sem, args.provider, bodies[0], args.repeat)
         if code == 422:
@@ -176,7 +204,7 @@ async def run(args):
         if code != 200:
             raise SystemExit(f"prima chiamata fallita: {code} {json.dumps(body)[:300]}")
         if cfg["usd_per_m_input"]:
-            est = body["usage"]["input_tokens"] * len(bodies) / 1e6 * cfg["usd_per_m_input"]
+            est = input_tokens(body) * len(bodies) / 1e6 * cfg["usd_per_m_input"]
             print(f"stima costo: {est:.3f} $  (spesi finora {spent():.3f} $, tetto {CAP_USD} $)")
             if spent() + est > CAP_USD and not args.force:
                 raise SystemExit("oltre il tetto di budget: rilancia con --force solo se autorizzato")
@@ -192,23 +220,24 @@ async def run(args):
         status = f"http_{code}"
         if code == 200:
             choice, probs, conf, status = parse(args.provider, body)
-            tokens += (body.get("usage") or {}).get("input_tokens", 0) if not cached else 0
+            tokens += input_tokens(body) if not cached else 0
             returned.add(body.get("model"))
         vec, psum = None, None
         if probs:
             psum = sum(probs.get(l, 0.0) for l in lab)
             vec = [probs.get(l, 0.0) / psum for l in lab] if psum > 0 else None
-        rows.append(dict(example_id=r["id"], split=task, gold_label=r["label"], predicted_label=choice,
+        rows.append(dict(example_id=r["id"], split=task if args.split == "test" else f"{task}-train", gold_label=r["label"], predicted_label=choice,
                          probs=vec, prob_sum_raw=psum, api_confidence=conf, latency_ms=lat if not cached else None,
                          attempts=attempts, status=status, cached=cached))
     cost = tokens / 1e6 * cfg["usd_per_m_input"] if cfg["usd_per_m_input"] else 0.0
     if cost:
-        add_spent(cost)
+        add_spent(cost, args.provider)
     config["returned_models"] = sorted(x for x in returned if x)
     metrics = evaluate(rows, lab)
     metrics.update(input_tokens_billed=tokens, cost_usd=round(cost, 4), wall_s=round(wall, 1),
                    errors=sum(r["status"] != "ok" for r in rows), cached=sum(r["cached"] for r in rows))
-    run_id = new_run_id(f"api-{args.provider}-{task}-{args.labels}-p{args.perm}-s{shots}-{args.subset}-r{args.repeat}")
+    tag = "" if args.split == "test" else "-train"
+    run_id = new_run_id(f"api-{args.provider}-{task}{tag}-{args.labels}-p{args.perm}-s{shots}-{args.subset}-r{args.repeat}")
     save_run(run_id, config, rows, metrics)
     print(json.dumps({"run_id": run_id, **{k: metrics[k] for k in ("n", "coverage", "macro_f1", "accuracy", "cost_usd", "errors")},
                       "ece15": metrics.get("ece15")}, ensure_ascii=False))
@@ -223,6 +252,7 @@ def main():
     ap.add_argument("--shots", default="0")
     ap.add_argument("--shot-seed", type=int, default=42)
     ap.add_argument("--subset", choices=["full", "api"], default="full")
+    ap.add_argument("--split", choices=["test", "train"], default="test", help="train: etichetta l'insieme di addestramento (W1)")
     ap.add_argument("--repeat", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")

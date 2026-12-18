@@ -1,0 +1,39 @@
+{
+ "run_id": "pw-qwen3.5-9b-banking77-N-20261216T172458Z-8e25d1",
+ "config": {
+  "kind": "pointwise_zero_shot",
+  "family": "generalist",
+  "system": "qwen3.5-9b-pointwise",
+  "task": "banking77",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "subset": "full",
+  "repeat": 0,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "model_id": "Qwen/Qwen3.5-9B"
+ },
+ "provenance": {
+  "git_commit": "4385f854e04f74ca48d4d02dbe3fe49a61cf10de",
+  "utc": "2026-12-16T17:24:58.070975+00:00",
+  "host": "d8bc8f8d9c2f",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/banking77/test.jsonl": "b3aaf349ec393cff19b2e9eefaba91f7c13210006c09534a78ee95b10e5bcfab",
+   "data/banking77/train_full.jsonl": "a9eaff7d4f9bc00b3aa0a5c818bd6daa7f38468f1f22215bf996bfb102d80993"
+  }
+ },
+ "metrics": {
+  "n": 1000,
+  "coverage": 1.0,
+  "macro_f1": 0.6600565054170914,
+  "accuracy": 0.664,
+  "refusals": 0,
+  "n_calibrated": 1000,
+  "ece15": 0.34261515234292284,
+  "brier": 0.6206309788216758,
+  "mean_confidence": 0.3213848476570772,
+  "wall_s": 464.4,
+  "pairs": 77000
+ }
+}

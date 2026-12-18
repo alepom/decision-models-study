@@ -1,7 +1,7 @@
 {
- "source_commit": "8e75470e3272a22e50e4ae8c567e9d0d5afaca4a",
- "created_utc": "2026-10-26T15:28:00+00:00",
- "files": 1180,
+ "source_commit": "e1319714f6e6ed1d2a168177bac5dc0ac2dc85b7",
+ "created_utc": "2026-12-18T12:38:17+00:00",
+ "files": 1742,
  "include": [
   "publication/huggingface/README.md",
   "dmstudy/*.py",
@@ -36,7 +36,20 @@
   "paper/references.bib",
   "paper/sections/*.tex",
   "paper/generated/*.tex",
-  "paper/figures/*.pdf"
+  "paper/figures/*.pdf",
+  "protocol_v2.md",
+  "scripts/run_api_v2.sh",
+  "scripts/v2_pod.sh",
+  "scripts/v2_runpod.py",
+  "scripts/paper_v2.py",
+  "scripts/check_numbers.py",
+  "data/decision_train/manifest.json",
+  "results_v2/metrics/*.json",
+  "results_v2/predictions/*.jsonl",
+  "results_v2/gd_adapter/train_info.json",
+  "results_v2/gd_adapter/adapter_config.json",
+  "reports_v2/*.csv",
+  "reports_v2/*.md"
  ],
  "exclude": [
   "results/cache/*",

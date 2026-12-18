@@ -1,0 +1,79 @@
+{
+ "run_id": "api-openai-cfpb-N-p0-s0-full-r0-20261216T210637Z-f844e0",
+ "config": {
+  "kind": "decision_api",
+  "task": "cfpb",
+  "provider": "openai",
+  "requested_model": "gpt-6-luna",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 998,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "split": "test",
+  "label_order_presented": [
+   "checking or savings account: Closing an account",
+   "checking or savings account: Managing an account",
+   "checking or savings account: Opening an account",
+   "checking or savings account: Problem caused by your funds being low",
+   "checking or savings account: Problem with a lender or other company charging your account",
+   "credit card: Advertising and marketing, including promotional offers",
+   "credit card: Closing your account",
+   "credit card: Fees or interest",
+   "credit card: Getting a credit card",
+   "credit card: Improper use of your report",
+   "credit card: Incorrect information on your report",
+   "credit card: Other features, terms, or problems",
+   "credit card: Problem when making payments",
+   "credit card: Problem with a company's investigation into an existing problem",
+   "credit card: Problem with a purchase shown on your statement",
+   "credit card: Struggling to pay your bill",
+   "credit card: Trouble using your card",
+   "money transfer or digital wallet: Confusing or missing disclosures",
+   "money transfer or digital wallet: Fraud or scam",
+   "money transfer or digital wallet: Managing, opening, or closing your mobile wallet account",
+   "money transfer or digital wallet: Money was not available when promised",
+   "money transfer or digital wallet: Other transaction problem",
+   "money transfer or digital wallet: Problem with customer service",
+   "money transfer or digital wallet: Trouble accessing funds in your mobile or digital wallet",
+   "money transfer or digital wallet: Unauthorized transactions or other transaction problem",
+   "money transfer or digital wallet: Unexpected or other fees"
+  ],
+  "prompt_sha256": "7f04976c6bd475b5370f068b1aff341e9e065ab11aeed2962f0a8c20d4c35e47",
+  "returned_models": [
+   "gpt-6-luna"
+  ]
+ },
+ "provenance": {
+  "git_commit": "ed61218746fc15e8feea8906064a2d16e03206e9-dirty",
+  "utc": "2026-12-16T21:06:37.419335+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/cfpb/test.jsonl": "2c1b7d4becd577739bb99d6a45a6fe2acdc12f9d0f3291dd94add90e729e61da",
+   "data/cfpb/train_full.jsonl": "b2ac74236c30b37961ea0151157f999f137eaff34d014b0e45523b39df6fcd5c"
+  }
+ },
+ "metrics": {
+  "n": 998,
+  "coverage": 0.998997995991984,
+  "macro_f1": 0.39760581973000253,
+  "accuracy": 0.39478957915831664,
+  "macro_f1_answered": 0.39794075330151085,
+  "refusals": 1,
+  "n_calibrated": 997,
+  "ece15": 0.4023069207622869,
+  "brier": 0.9666316950852558,
+  "mean_confidence": 0.7974924774322968,
+  "latency_p50_ms": 157.0159449984203,
+  "latency_p95_ms": 300.5001223980798,
+  "input_tokens_billed": 866614,
+  "cost_usd": 0.0867,
+  "wall_s": 12.7,
+  "errors": 1,
+  "cached": 1
+ }
+}

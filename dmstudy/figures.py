@@ -210,8 +210,8 @@ def tex_table_main(runs):
 
 
 def fmt_p(p):
-    """2.000 repliche bootstrap: risoluzione 0,0005, quindi i valori nulli si riportano come < 0.001."""
-    return "$<$0.001" if p < 0.001 else f"{p:.3f}"
+    """2.000 repliche bootstrap: un p nullo vuol dire coda vuota; si segna con il simbolo diamond (nessun limite superiore garantito)."""
+    return "$\\diamond$" if p < 0.001 else f"{p:.3f}"
 
 
 def tex_contrasts(con):

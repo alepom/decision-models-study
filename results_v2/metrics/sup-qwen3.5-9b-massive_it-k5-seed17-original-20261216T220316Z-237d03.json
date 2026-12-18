@@ -1,0 +1,119 @@
+{
+ "run_id": "sup-qwen3.5-9b-massive_it-k5-seed17-original-20261216T220316Z-237d03",
+ "config": {
+  "task": "massive_it",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "5",
+  "seed": 17,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 299,
+  "teacher": null,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "massive_it",
+  "lr": 0.0001,
+  "epochs": 14,
+  "train_seed": 17,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 4.706925374608375
+   },
+   {
+    "epoch": 2,
+    "train_loss": 2.826393564409237
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.39729472167515834
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.0380258649948947
+   },
+   {
+    "epoch": 5,
+    "train_loss": 0.0075504255728690226
+   },
+   {
+    "epoch": 6,
+    "train_loss": 0.0003156703797049889
+   },
+   {
+    "epoch": 7,
+    "train_loss": 0.00015599283958780564
+   },
+   {
+    "epoch": 8,
+    "train_loss": 0.00011614113933672307
+   },
+   {
+    "epoch": 9,
+    "train_loss": 9.86759354004926e-05
+   },
+   {
+    "epoch": 10,
+    "train_loss": 8.896651057165153e-05
+   },
+   {
+    "epoch": 11,
+    "train_loss": 8.413471247168433e-05
+   },
+   {
+    "epoch": 12,
+    "train_loss": 8.092403598168684e-05
+   },
+   {
+    "epoch": 13,
+    "train_loss": 7.965119611464105e-05
+   },
+   {
+    "epoch": 14,
+    "train_loss": 7.866418177871669e-05
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 214.11090087890625,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "7f3ac248a4bb5b2ec376a9b396712ae773aec174",
+  "utc": "2026-12-16T22:03:16.813637+00:00",
+  "host": "2240afde90f6",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/massive_it/test.jsonl": "b2adfa00cf4b7e502348ad97f660610b384094dd2c2520d30271041547ba8022",
+   "data/massive_it/train_full.jsonl": "6ae6a7107abed99d28485edc6472d702d9989498aaca3d130926ba5883b7e015"
+  }
+ },
+ "metrics": {
+  "n": 996,
+  "coverage": 1.0,
+  "macro_f1": 0.5303312718380141,
+  "accuracy": 0.5512048192771084,
+  "refusals": 0,
+  "n_calibrated": 996,
+  "ece15": 0.12563720672395096,
+  "brier": 0.6246191782237442,
+  "mean_confidence": 0.6713219600613697,
+  "latency_p50_ms": 100.43610259890556,
+  "latency_p95_ms": 104.8219307558611,
+  "train_s": 94.5,
+  "load_s": 100.0,
+  "selection": null,
+  "throughput": null,
+  "peak_vram_gb": 22.6
+ }
+}

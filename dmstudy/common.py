@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MANIFESTS = DATA / "manifests"
 RESULTS = Path(os.environ.get("CLS_RESULTS", ROOT / "results"))  # CLS_RESULTS: cartella alternativa per le prove
-TASKS = ["banking77", "massive_it", "ottavo", "ottavo_adv", "ottavo_r", "banking77_official", "massive_it_official"]
+TASKS = ["banking77", "massive_it", "ottavo", "ottavo_adv", "ottavo_r", "banking77_official", "massive_it_official",
+         "clinc150", "cfpb"]  # clinc150: v2, addendum 4; cfpb: addendum 7
 # ottavo_r: set di robustezza E07 (fenomeni specifici, casi ambigui e fuori tassonomia), sintetico, aggiunto il 24/10/2026
 # ottavo_adv è la condizione "stress lessicale" dello stesso task Ottavo: stesso train, altro test.
 # *_official: test ufficiali completi (versione MTEB), analisi distinta dai campioni storici da ~1.000.

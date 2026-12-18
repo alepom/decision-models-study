@@ -1,0 +1,79 @@
+{
+ "run_id": "sup-qwen3.5-9b-ottavo_r-k50-seed17-original-20261216T212904Z-f39b3b",
+ "config": {
+  "task": "ottavo_r",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "50",
+  "seed": 17,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 1200,
+  "teacher": null,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "ottavo",
+  "lr": 0.0001,
+  "epochs": 4,
+  "train_seed": 17,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 2.204793794353803
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.11881870052932451
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.01216177876734946
+   },
+   {
+    "epoch": 4,
+    "train_loss": 0.00014575919859150115
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 91.90486145019531,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "7f3ac248a4bb5b2ec376a9b396712ae773aec174",
+  "utc": "2026-12-16T21:29:04.804852+00:00",
+  "host": "2240afde90f6",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/ottavo_r/test.jsonl": "55902e5657c6f0c61069dd8d3f361aa8d675cee704383a2b8509425e979cd616",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 312,
+  "coverage": 1.0,
+  "macro_f1": 0.770033671462007,
+  "accuracy": 0.7147435897435898,
+  "refusals": 0,
+  "n_calibrated": 238,
+  "ece15": 0.05813326780535591,
+  "brier": 0.11624276882567987,
+  "mean_confidence": 0.9810023034821037,
+  "latency_p50_ms": 101.82530363090336,
+  "latency_p95_ms": 103.23657137341797,
+  "train_s": 112.8,
+  "load_s": 94.7,
+  "selection": null,
+  "throughput": null,
+  "peak_vram_gb": 40.52
+ }
+}

@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+System & Banking77 & MASSIVE-it & Ottavo & Ottavo stress & CLINC150 & CFPB \\
+\midrule
+Mammoth-1 (N), teacher & 0.932 & 0.856 & 0.974 & 0.968 & 0.976 & 0.396 \\
+Qwen3.5-9B student (no reference labels) & 0.938 & 0.845 & 0.978 & 0.971 & -- & 0.383 \\
+Qwen3-0.6B student (no reference labels) & 0.928 & 0.813 & 0.931 & 0.887 & -- & 0.344 \\
+Gemini Decision~1 (N), second teacher$^{\dagger}$ & -- & -- & -- & -- & -- & 0.453 \\
+Qwen3.5-9B student of Gemini Decision~1$^{\dagger}$ & -- & -- & -- & -- & -- & 0.428 \\
+Qwen3.5-9B on reference labels, all data & 0.950 & 0.853 & 0.981 & 0.983 & 0.960 & 0.495 \\
+\midrule
+Cascade: 9B 20/class + Mammoth-1 & 0.930 (77\%) & 0.849 (51\%) & 0.972 (96\%) & 0.966 (97\%) & 0.975 (64\%) & 0.381 (42\%) \\
+Cascade: 0.6B all data + Mammoth-1 & 0.932 (94\%) & 0.849 (57\%) & 0.971 (66\%) & 0.955 (53\%) & 0.974 (59\%) & 0.464 (99.9\%) \\
+\bottomrule
+\end{tabular}

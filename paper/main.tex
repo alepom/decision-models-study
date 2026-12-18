@@ -13,14 +13,17 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{figures/}}
 \input{generated/meta.tex}
+\newcommand{\PENDING}[1]{\textcolor{red}{[#1]}}
 
-\title{When Are Decision Models Worth It?\\
-\large An Empirical Comparison with Small Task-Specific Classifiers}
+\title{Do You Still Need a Decision Model?\\
+\large When Local Open-Weight Models Can Take Over}
 \author{\PaperAuthors}
 \date{\PaperVersionLine}
 
@@ -47,9 +50,9 @@
 \input{sections/ai_statement}
 
 \section*{Funding and competing interests}
-This study received no external funding. The OpenAI API costs (about 8 USD) were paid by the author; Elephant-1 and Mammoth-1 were
-used during a free promotional period offered by Baseten. The author has no financial or other relationship with OpenAI, Base Labs,
-Baseten or the Qwen team.
+This study received no external funding. API calls and GPU time were paid by the author, except Elephant-1 and Mammoth-1 in
+version~1, which were used during a free promotional period offered by Baseten. The author has no financial or other relationship with
+Google, OpenAI, Base Labs, Baseten or the Qwen team.
 
 \section*{Code and data availability}
 \input{generated/availability.tex}

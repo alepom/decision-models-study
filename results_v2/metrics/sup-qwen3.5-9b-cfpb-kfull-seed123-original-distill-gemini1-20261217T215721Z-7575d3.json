@@ -1,0 +1,80 @@
+{
+ "run_id": "sup-qwen3.5-9b-cfpb-kfull-seed123-original-distill-gemini1-20261217T215721Z-7575d3",
+ "config": {
+  "task": "cfpb",
+  "model": "qwen3.5-9b",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "budget": "full",
+  "seed": 123,
+  "recipe": "original",
+  "max_len": 256,
+  "batch_size": 16,
+  "train_n": 6134,
+  "teacher": {
+   "file": "cfpb-gemini1.jsonl",
+   "kept": 6134,
+   "dropped": 0,
+   "agreement_with_gold": 0.4847
+  },
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "kind": "supervised",
+  "trained_on_task": "cfpb",
+  "lr": 0.0001,
+  "epochs": 3,
+  "train_seed": 123,
+  "lora_targets_n": 248,
+  "micro_batch": 16,
+  "grad_accumulation": 1,
+  "dtype": "torch.bfloat16",
+  "amp": "torch.bfloat16",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 1.6489907716904084
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.44775298190186846
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.05513476770935093
+   }
+  ],
+  "head": {
+   "head_param_change_l1": 176.20785522460938,
+   "head_params": [
+    "score.weight"
+   ]
+  }
+ },
+ "provenance": {
+  "git_commit": "677b2802c015f156b8193b93498360f48f5ebf28",
+  "utc": "2026-12-17T21:57:21.779957+00:00",
+  "host": "ad62c10aa1ef",
+  "python": "3.12.3",
+  "data_sha256": {
+   "data/cfpb/test.jsonl": "2c1b7d4becd577739bb99d6a45a6fe2acdc12f9d0f3291dd94add90e729e61da",
+   "data/cfpb/train_full.jsonl": "b2ac74236c30b37961ea0151157f999f137eaff34d014b0e45523b39df6fcd5c"
+  }
+ },
+ "metrics": {
+  "n": 998,
+  "coverage": 1.0,
+  "macro_f1": 0.4270045724682471,
+  "accuracy": 0.4468937875751503,
+  "refusals": 0,
+  "n_calibrated": 998,
+  "ece15": 0.46918882950692475,
+  "brier": 0.999156963427575,
+  "mean_confidence": 0.9160826170820751,
+  "latency_p50_ms": 99.39232400029141,
+  "latency_p95_ms": 101.14696099999492,
+  "train_s": 1283.0,
+  "load_s": 32.5,
+  "selection": null,
+  "throughput": null,
+  "peak_vram_gb": 63.57
+ }
+}

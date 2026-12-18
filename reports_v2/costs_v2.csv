@@ -1,0 +1,5 @@
+item,value
+gpu_price_usd_per_h,2.19
+block_D_train_examples,15839
+block_D_steps,1980
+block_D_train_minutes,23.4

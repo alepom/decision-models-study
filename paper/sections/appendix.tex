@@ -1,2 +1,71 @@
 \section{Prompts, configurations and data}
 \input{generated/appendix_text.tex}
+
+\subsection*{A.7 Version 2 configurations}
+\textbf{Gemini Decisions API.} \texttt{POST v1beta/decisions} with body
+\nolinkurl{{model, input, questions: {intent: {type: "choice", instructions, criteria: {label: description}}}}}, the same instruction
+and option texts as for the other decision models; the per-option probabilities of \texttt{answers.intent.probabilities} are
+renormalised over the valid options, and \texttt{confidence} is stored but not used. Billing uses \texttt{usage.total\_input\_tokens}.
+
+\textbf{Blocks B and C.} Qwen3.5 checkpoints are loaded as causal language models; the classifier reads the last-layer hidden state of
+the last non-padding token through a new linear head. LoRA targets are all linear layers of the language model (not the vision tower).
+Batch 16 (9B, bf16) and 8 (27B, NF4 with gradient checkpointing), maximum length as in version~1. Library versions are pinned in
+\nolinkurl{scripts/v2_pod.sh}.
+
+\textbf{Block D.} Input: \texttt{<instruction>\textbackslash n\textbackslash nMessage: <text>\textbackslash n\textbackslash nOptions:}
+followed, for each option, by \texttt{\textbackslash n- <option>} and a marker token (\texttt{<|box\_end|>}); messages are truncated to
+256 tokens. Training instructions are dataset-specific (\nolinkurl{dmstudy/decision_data.py}); evaluation uses the version~1
+instruction. Pointwise reference: chat template with thinking disabled, user turn \emph{``<instruction>\textbackslash n\textbackslash
+nMessage: <text>\textbackslash nCategory: <name>\textbackslash nDoes this category correctly classify the message? Answer yes or
+no.''}; score $\log\sum P(\text{yes},\text{Yes}) - \log\sum P(\text{no},\text{No})$ for the first answer token.
+
+\textbf{Jev, CLINC150 and CFPB.} Jev receives the same System One request as Elephant-1 and Mammoth-1 (\nolinkurl{v1/systemone} of
+TypeSafe AI, model \texttt{jev-1.13.0}). CLINC150 and CFPB use label names only; CFPB class names are the product (``checking or savings
+account'', ``credit card'', ``money transfer or digital wallet'') followed by the issue chosen by the consumer, as in
+\nolinkurl{data/cfpb/labels.json}. Distilled students are trained with \texttt{-{}-teacher-file}, which replaces the training labels with
+the teacher's predictions (\nolinkurl{data/teacher/}; \nolinkurl{cfpb-gemini1.jsonl} for the second teacher of addendum~8); throughput is
+measured with \texttt{-{}-throughput} (batch 64, one warm-up pass). CFPB sources: the official Consumer Complaint Database
+(\url{https://www.consumerfinance.gov/data-research/consumer-complaints/}, bulk file downloaded on 16 December 2026) and the Hugging Face
+snapshot \texttt{BEE-spoke-data/consumer-finance-complaints} (configuration \texttt{has-text}); the SHA-256 of every downloaded file is
+recorded in \nolinkurl{data/cfpb/source.json}. The identifier, date, product and issue of each complaint were checked against the
+official file; the narrative texts could not be checked, because the official file no longer contains them.
+
+\clearpage
+\subsection*{A.8 Version 2: full contrasts, seeds and post-hoc analyses}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Version~2 contrasts of Table~\ref{tab:v2contrasts} with 95\% bootstrap intervals (nominal) and Holm-adjusted $p$ within the
+family; differences in macro-F1 points, A$-$B. Banking77, MASSIVE-it and Ottavo.}
+\label{tab:v2contrastsfull}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_contrasts_full_a.tex}}
+
+\vspace{0.6em}
+\caption*{Ottavo stress, CLINC150 and CFPB.}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_contrasts_full_b.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Macro-F1 of each seed (17/42/123) of the version-2 trained systems. $^{\dagger}$Exploratory (addendum~8).}
+\label{tab:seedsv2}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_seeds.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Post hoc: the decision model (label names) chosen on one half of each test set and evaluated on the other, in both directions.
+``Loss from choosing'': macro-F1 points lost against the best decision model of the evaluation half; differences from Qwen3.5-9B in
+points on the evaluation half; means over the two halves.}
+\label{tab:selection}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_selection.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Post hoc: cascades with Qwen3.5-9B trained on 20 examples per class, by test set. Threshold range over three seeds and two
+halves; accuracy and macro-F1 on the evaluation halves (means over seeds and halves, so they differ slightly from the whole-set values
+of Table~\ref{tab:hybrid}).}
+\label{tab:cascadedetail}
+\resizebox{\linewidth}{!}{\input{generated/v2_table_cascade_detail.tex}}
+\end{table}

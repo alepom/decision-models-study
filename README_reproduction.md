@@ -67,3 +67,33 @@ one evaluated in the paper. The paper's numbers are reproducible from the saved 
 
 Not distributed: the cache of raw API request/response bodies (`results/cache/`, contains message texts and full responses)
 and model weights (downloaded from Hugging Face at run time).
+
+## 4. Version 2 (December 2026)
+
+**Tables and figures (no GPU, no API).**
+
+```bash
+.venv/bin/python -m dmstudy.analysis_v2          # all version-2 families (V1-V6, W1-W3, Z, J, R, T, X1), main table -> reports_v2/
+.venv/bin/python -m dmstudy.analysis_v2 robust   # Ottavo-R by phenomenon -> reports_v2/robustness_v2.csv
+PYTHONPATH=. .venv/bin/python scripts/review_posthoc.py   # post-hoc analyses of the internal reviews -> reports_v2/posthoc_*.csv
+.venv/bin/python scripts/paper_v2.py             # LaTeX tables and figures, per-run, seed and cost tables
+.venv/bin/python scripts/check_numbers.py        # every decimal number in the paper text must appear in a source file
+```
+
+**Decision APIs (block A).** `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `BASETEN_API_KEY` and, for Jev, `TYPESAFE_API_KEY` in the
+environment, then `scripts/run_api_v2.sh` and `scripts/run_jev.sh` (results go to `results_v2/`; spend is tracked per provider in `results_v2/budget_api.json`, cap set by
+`API_CAP_USD`).
+
+**NVIDIA A100 (blocks B, C, D).** `scripts/v2_pod.sh` runs on any Linux machine with the GPU; `scripts/v2_runpod.py` is the helper
+we used to create and control the cloud instance (`RUNPOD_API_KEY` in the environment;
+`create`, `push`, `run <step>`, `pull`, `stop`, `terminate`); `scripts/v2_pod.sh` runs on the pod (`setup` installs the pinned
+versions: transformers 5.20.2, peft 0.21.2, accelerate 1.15.0, bitsandbytes 0.50.2, kernels 0.19.1; `queue` runs the 24 jobs of
+blocks B and C; `dall` runs block D: a short code test with Qwen3.5-0.8B, then training, evaluation and the pointwise reference).
+Later addenda use `queue3` (CLINC150, CFPB, label curve, extra seeds, distilled students; the students start when
+`data/teacher/*.jsonl` exist) and `queue4` (the students of the second teacher on CFPB). Teacher labels are produced with
+`python -m dmstudy.decisions --provider mammoth --task <task> --labels N --split train` and exported with
+`python scripts/export_teacher.py [--provider gemini1] <task>`. The pod stops itself at the end of each queue. Measured: about 0.6 s per training step for the 9B model in bf16 on an A100-SXM4 80 GB.
+
+**Block-D training set.** `python -m dmstudy.decision_data` downloads the eight public sources (Hugging Face parquet conversions),
+samples at most 2,000 examples each with seed 20261216 and writes `data/decision_train/train.jsonl`; compare the hashes with
+`data/decision_train/manifest.json`. The set is not redistributed because several sources do not state a licence.

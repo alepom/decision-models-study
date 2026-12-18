@@ -1,0 +1,74 @@
+{
+ "run_id": "api-mammoth-ottavo-train-N-p0-s0-full-r0-20261216T184501Z-d0a009",
+ "config": {
+  "kind": "decision_api",
+  "task": "ottavo",
+  "provider": "mammoth",
+  "requested_model": "decision-models/baseten-mammoth-27b-latest",
+  "labels": "N",
+  "perm": 0,
+  "shots": "0",
+  "shot_seed": null,
+  "subset": "full",
+  "repeat": 0,
+  "n": 1669,
+  "instruction": "Classify the user's message into the single most appropriate intent.",
+  "split": "train",
+  "label_order_presented": [
+   "ordine_stato_spedizione",
+   "ordine_ritardo_reclamo",
+   "ordine_modifica_indirizzo",
+   "ordine_annullamento",
+   "recesso_ripensamento",
+   "reso_garanzia_difetto",
+   "danno_alla_consegna",
+   "articolo_errato_mancante",
+   "rimborso_stato",
+   "addebito_doppio_errato",
+   "pagamento_rifiutato",
+   "pagamento_rate",
+   "fattura_richiesta",
+   "codice_sconto",
+   "accesso_account",
+   "privacy_cancellazione_dati",
+   "disiscrizione_marketing",
+   "info_prodotto_prevendita",
+   "disponibilita_riassortimento",
+   "supporto_uso_prodotto",
+   "ritiro_in_negozio",
+   "programma_fedelta",
+   "reclamo_servizio_clienti",
+   "fuori_tema"
+  ],
+  "prompt_sha256": "05b4169a406364d1ebaaf0291cf22ba85bc69b9c4f70ea7d375919195e990ace",
+  "returned_models": [
+   "decision-models/baseten-mammoth-27b-latest"
+  ]
+ },
+ "provenance": {
+  "git_commit": "7f3ac248a4bb5b2ec376a9b396712ae773aec174-dirty",
+  "utc": "2026-12-16T18:45:01.965550+00:00",
+  "host": "PCAlessio",
+  "python": "3.13.5",
+  "data_sha256": {
+   "data/ottavo/test.jsonl": "f958582ee2e89f3d9f389bedf063e669f889e29a881cd1baa9823a53db0b125c",
+   "data/ottavo/train_full.jsonl": "eceb9bd1ad2170e0a48e136ebe525cdb186b0372a01efa1e7e726d5025d98e62"
+  }
+ },
+ "metrics": {
+  "n": 1669,
+  "coverage": 1.0,
+  "macro_f1": 0.9720474214630631,
+  "accuracy": 0.9724385859796285,
+  "refusals": 0,
+  "n_calibrated": 1669,
+  "ece15": 0.02177872466692231,
+  "brier": 0.04603785634018098,
+  "mean_confidence": 0.956032028637681,
+  "input_tokens_billed": 0,
+  "cost_usd": 0.0,
+  "wall_s": 0.3,
+  "errors": 0,
+  "cached": 1669
+ }
+}

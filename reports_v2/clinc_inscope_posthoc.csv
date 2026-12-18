@@ -1,0 +1,4 @@
+analysis,a,b,n,diff,ci_lo,ci_hi,p_boot,note
+in-scope classes only (oos messages kept),mammoth N,qwen3.5-9b full expl.,1250,0.0157,0.0079,0.0262,0.000,post hoc; macro-F1 over the 150 in-scope classes
+in-scope classes only (oos messages kept),elephant N,qwen3.5-9b full expl.,1250,-0.0016,-0.0114,0.0079,0.715,post hoc
+in-scope messages only,mammoth N,qwen3.5-9b full expl.,1050,0.0061,-0.0015,0.0148,0.109,post hoc; 200 out-of-scope messages removed
